@@ -1,0 +1,301 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1400" height="420" viewBox="0 0 1400 420" role="img" aria-labelledby="bannerTitle bannerDesc" data-theme="national">
+<title id="bannerTitle">ZWART — Unofficial pixel art inspired by AI companions</title>
+<desc id="bannerDesc">Clawd climbs the Z. Codex types on a laptop, Gemini lights up, Muse builds a pixel heart, and a DeepSeek whale leaps out of the water.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#121417"/><stop offset="1" stop-color="#0e1013"/></linearGradient>
+  <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e9eaec"/></linearGradient>
+  <clipPath id="clip"><rect width="1400" height="420" rx="22"/></clipPath>
+  <linearGradient id="star" x2="1" y2="1"><stop stop-color="#f77781"/><stop offset=".4" stop-color="#ad87ff"/><stop offset=".7" stop-color="#518fff"/><stop offset="1" stop-color="#62e1ee"/></linearGradient>
+  <clipPath id="surface"><rect width="1400" height="389"/></clipPath>
+  <path id="drop" d="M0 0h6v6H0zm12 10h4v4h-4zM-10 16h5v5h-5z"/>
+  <g id="hat">
+    <path fill="#ec4657" d="M-19 0v-10h6v-7h8v-6h21v5h6v6h5v7h-8v-5h-6V0z"/>
+    <path fill="#fff" d="M-22-5h42v7h-42zm44-3h9v9h-9z"/>
+  </g>
+  <g id="scarf">
+    <path fill="#ee4455" d="M-24 0h48v8H12v13H2V8h-26z"/>
+    <path fill="#fff2da" d="M-17 0h5v8h-5zM2 14h10v4H2zM15 0h5v8h-5z"/>
+  </g>
+  <pattern id="kawung" patternUnits="userSpaceOnUse" width="12" height="12">
+    <rect width="12" height="12" fill="#713c26"/>
+    <path fill="#ffdb93" d="M6 6Q-3 6 1 1Q6-3 6 6Q6-3 11 1Q15 6 6 6Q15 6 11 11Q6 15 6 6Q6 15 1 11Q-3 6 6 6"/>
+  </pattern>
+  <linearGradient id="flag" x2="0" y2="1"><stop offset=".5" stop-color="#ed3545"/><stop offset=".5" stop-color="#fff"/></linearGradient>
+  <g id="sarong">
+    <path fill="#169883" d="M-22 0h44v16h-44z"/>
+    <path fill="#095d5c" d="M-22 5h44v4h-44zM-15 0h5v16h-5zM6 0h5v16H6z"/>
+    <path fill="#ffdb81" d="M-22 12h44v2h-44zM-5 0h2v16h-2zM16 0h2v16h-2z"/>
+    <rect x="-22" width="44" height="16" fill="var(--fabric,none)"/>
+  </g>
+  <pattern id="flakes" patternUnits="userSpaceOnUse" width="234" height="146">
+    <path fill="#cbeaff" d="M10 16h5v5h-5zm99 52h3v3h-3zm71 39h4v4h-4zM38 110h3v3h-3zM190 24h3v3h-3zM65 48h3v3h-3z"/>
+    <path fill="#fff" d="M151 27h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/>
+  </pattern>
+  <g id="lantern">
+    <path stroke="#d49946" stroke-width="3" d="M0 0v42"/>
+    <path fill="#edb85a" d="M-5 40H5v6h7v7h4v30h-5v6H4v7h-8v-7h-7v-6h-5V53h4v-7h7z"/>
+    <path fill="#fff0b1" d="M-10 55h7v24h-7zm13 0h7v24H3z"/>
+  </g>
+  <g id="ketupat" fill="#64ca91">
+    <path d="M0 0l25 25L0 50l-25-25zM-6 44h6v24h-6zm8 0h6v18H2z"/>
+    <path fill="#ffe399" d="M0 0l8 8-8 9-8-9zM0 17l8 8-8 8-8-8zm-17 0 9 8-9 8-8-8zm34 0 8 8-8 8-9-8zM0 33l8 9-8 8-8-8z"/>
+  </g>
+</defs>
+<style><![CDATA[
+  .letter{fill:url(#ink)}
+  #claude,#codex,#gemini,#muse,#deepseek,.winter,.festive,.national{shape-rendering:crispEdges}
+  .blink,.spark,.fin,.ripple,.heart,.plush,.think{transform-box:fill-box;transform-origin:center}
+  .blink{animation:blink 4.7s steps(1) infinite}
+  @keyframes blink{94%,98%{transform:scaleY(1)}95%,97%{transform:scaleY(.12)}}
+  .climb{animation:climb 14s steps(10) infinite}
+  @keyframes climb{
+    0%,100%{transform:translate(-38px,10px)}
+    12%{transform:translate(18px,10px)}
+    16%{transform:translate(44px,-14px)}
+    23%{transform:translate(44px,-54px)}
+    26%{transform:translate(44px,-50px)}
+    35%{transform:translate(44px,-118px)}
+    40%{transform:translate(26px,-164px)}
+    44%{transform:translate(50px,-185px)}
+    48%{transform:translate(94px,-175px)}
+    57%,68%{transform:translate(152px,-175px)}
+    76%{transform:translate(66px,-175px)}
+    81%{transform:translate(14px,-192px)}
+    86%{transform:translate(-15px,-115px)}
+    90%{transform:translate(-38px,14px)}
+    92%{transform:translate(-38px,3px)}
+  }
+  .reach{animation:reach 14s steps(2) infinite}
+  @keyframes reach{0%,12%,43%,100%{transform:none}15%,22%,29%,36%{transform:translateY(-24px)}18%,25%,32%,39%{transform:translateY(1px)}58%,64%{transform:translateY(-17px)}61%,67%{transform:none}}
+  .reach.other{animation-delay:-.49s}
+  .foot{animation:step .58s steps(2) infinite}
+  @keyframes step{50%{transform:translateY(-6px)}}
+  .key{animation:type .48s steps(2) infinite}
+  .foot.other,.key.other{animation-delay:-.24s}
+  @keyframes type{50%{transform:translateY(5px)}}
+  .think{animation:think 8s steps(3) infinite}
+  @keyframes think{0%,64%,100%{transform:none}72%,85%{transform:translate(3px,-6px)}}
+  .caret{animation:caret 1s steps(1) infinite}
+  @keyframes caret{50%{opacity:0}}
+  .line{stroke-dasharray:40;animation:code 8s steps(8) infinite}
+  @keyframes code{0%{stroke-dashoffset:40}20%,64%{stroke-dashoffset:0}65%,100%{stroke-dashoffset:40}}
+  .second{animation-name:second}
+  @keyframes second{0%,19%{stroke-dashoffset:40}39%,64%{stroke-dashoffset:0}65%,100%{stroke-dashoffset:40}}
+  .third{animation-name:third}
+  @keyframes third{0%,39%{stroke-dashoffset:40}60%,64%{stroke-dashoffset:0}65%,100%{stroke-dashoffset:40}}
+  .success{opacity:0;animation:success 8s steps(1) infinite}
+  @keyframes success{66%,94%{opacity:1}95%{opacity:0}}
+  .flight{animation:comet 8s ease-in-out infinite}
+  @keyframes comet{0%,100%{transform:translate(0,0)}26%{transform:translate(-158px,-4px)}53%{transform:translate(-309px,7px)}66%{transform:translate(-345px,-6px) scale(.72)}74%{transform:translate(-320px,0) scale(1.1)}90%{transform:translate(-94px,6px)}}
+  .spark{animation:shine 2.4s steps(5) infinite}
+  @keyframes shine{50%{transform:scale(.48);opacity:.5}}
+  .plush{animation:bend 2s steps(4) infinite;transform-origin:bottom}
+  @keyframes bend{30%{transform:translate(-6px,3px) scaleY(.95)}60%{transform:translateY(-4px)}}
+  .build-arm{animation:lift 1.36s steps(5) infinite}
+  @keyframes lift{20%{transform:translate(-8px,9px)}54%{transform:translate(-13px,-18px)}85%{transform:none}}
+  .brick{animation:place 8s ease-out infinite}
+  @keyframes place{0%{transform:translate(46px,-28px);opacity:0}3%{opacity:1}14%,92%{transform:none;opacity:1}100%{opacity:0}}
+  .two{animation-name:place2}
+  @keyframes place2{0%,17%{transform:translate(46px,-20px);opacity:0}20%{opacity:1}31%,92%{transform:none;opacity:1}100%{opacity:0}}
+  .three{animation-name:place3}
+  @keyframes place3{0%,34%{transform:translate(46px,-16px);opacity:0}37%{opacity:1}48%,92%{transform:none;opacity:1}100%{opacity:0}}
+  .four{animation-name:place4}
+  @keyframes place4{0%,51%{transform:translate(46px,-18px);opacity:0}54%{opacity:1}65%,92%{transform:none;opacity:1}100%{opacity:0}}
+  .heart{animation:beat 8s steps(4) infinite}
+  @keyframes beat{0%,66%,90%,100%{transform:none}74%,84%{transform:translateY(-28px) scale(1.18)}79%{transform:translateY(-22px)}}
+  .bubble{animation:bubble 4s ease-out infinite;opacity:0}
+  @keyframes bubble{10%{opacity:0;translate:0 0}30%,55%{opacity:1}80%,100%{translate:14px -61px;opacity:0}}
+  .whale{animation:breach 5s linear infinite}
+  @keyframes breach{
+    0%,100%{transform:translate(0,0)}
+    14%{transform:translate(-48px,9px) rotate(-19deg)}
+    28%{transform:translate(-94px,75px) rotate(-38deg)}
+    34%{transform:translate(-90px,57px) rotate(0)}
+    50%{transform:translate(0,54px) rotate(2deg)}
+    66%{transform:translate(90px,57px) rotate(0)}
+    72%{transform:translate(94px,75px) rotate(38deg)}
+    86%{transform:translate(48px,9px) rotate(19deg)}
+  }
+  .fin{transform-origin:left bottom;animation:flick 1s ease-in-out infinite alternate}
+  @keyframes flick{to{transform:rotate(15deg)}}
+  .spray{fill:#90dfff;opacity:0;animation:splash 5s ease-out infinite}
+  .back{animation-delay:-2.25s;fill:#519afa}
+  @keyframes splash{16%{opacity:0;transform:translate(0,0)}17%{opacity:1}24%{transform:translate(20px,-39px)}33%{opacity:1}36%,100%{opacity:0;transform:translate(44px,5px)}}
+  .ripple{animation:spread 2.5s ease-out infinite}
+  @keyframes spread{from{transform:scaleX(.4)}to{transform:scaleX(1.2);opacity:0}}
+  .winter,.festive,.eid,.national,.batik,.independence{display:none}
+  [data-theme="national"],[data-theme="independence"]{--fabric:url(#flag)}
+  [data-theme="batik"]{--fabric:url(#kawung)}
+  :is([data-theme="national"],[data-theme="independence"],[data-theme="batik"]) :is(.national,use.festive),[data-theme="batik"] .batik,[data-theme="independence"] .independence{display:inline}
+  .banner-flag{animation:raise 7s ease-in-out infinite}
+  @keyframes raise{0%,100%{translate:0 30px}45%,76%{translate:0 -26px}}
+  [data-theme="christmas"] .winter,:is([data-theme="ramadan"],[data-theme^="eid-"]) .festive,[data-theme^="eid-"] .eid{display:inline}
+  .snow{animation:snow 9s linear infinite;opacity:.65}
+  @keyframes snow{to{transform:translateY(146px)}}
+  .lamp{animation:swing 6s ease-in-out infinite}
+  @keyframes swing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+  .festoon{animation:float 5s ease-in-out infinite}
+  @keyframes float{50%{translate:64px -20px}}
+  [data-theme="national"] .heart{animation-name:salute}
+  @keyframes salute{0%,65%,100%{translate:0 0}76%,88%{translate:-16px -42px}}
+  [data-theme="batik"] .heart{animation-name:tile}
+  @keyframes tile{0%,66%{transform:none}83%,100%{transform:rotate(90deg)}}
+  [data-theme="ramadan"] .lamp{animation:glow 4s steps(6) infinite}
+  @keyframes glow{50%{opacity:.48;translate:0 9px}}
+  [data-theme="eid-fitri"] .eid{animation:gifts 4s ease-in-out infinite}
+  @keyframes gifts{50%{translate:0 -33px}}
+  [data-theme="eid-adha"] .plush{animation:bow 4s steps(6) infinite}
+  @keyframes bow{30%,45%{transform:scaleY(.81)}60%{transform:translateY(-12px)}}
+  [data-theme="christmas"] .heart{animation-name:snowheart}
+  @keyframes snowheart{0%,65%{transform:none}92%,100%{transform:translate(-42px,-88px) scale(.5)}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+]]></style>
+<g clip-path="url(#clip)">
+<rect width="1400" height="420" fill="url(#bg)"/>
+<g class="national">
+  <g class="independence">
+    <path class="festoon" fill="url(#flag)" d="M802 65h13v10h-13zm31 17h7v7h-7z"/>
+    <path fill="url(#flag)" d="M0 0h208v20H0zm1192 0h208v20h-208z"/>
+    <g transform="translate(1080 -14)"><g class="banner-flag"><path stroke="#bcc4d0" stroke-width="5" d="M112 160V87"/><path fill="url(#flag)" d="M114 87h83v54h-83z"/></g></g>
+  </g>
+  <path class="batik" fill="url(#kawung)" d="M0 0h26v420H0zm1374 0h26v420h-26z"/>
+  <text id="occasion" x="52" y="408" fill="#a6b5c8" font-family="sans-serif" font-size="15">Hari Juang TNI AD</text>
+</g>
+<g class="winter">
+  <rect width="1400" height="420" fill="#123755" opacity=".44"/>
+  <rect class="snow" y="-146" width="1400" height="566" fill="url(#flakes)"/>
+  <path fill="#dbefff" d="M0 390h78v-6h58v6h64v7h114v6h115v6h67v11H0zm1400-6h-100v6h-92v7h-56v6h-144v6H902v11h498z"/>
+</g>
+<g class="festive">
+  <rect width="1400" height="420" fill="#064637" opacity=".38"/>
+  <g transform="translate(1070 0)">
+    <path fill="#ffdf94" d="M146 48h-20v6h-12v9h-9v13h-5v26h6v12h10v9h14v5h25v-6h15v-9h10v-9h-16v4h-17v-5h-13v-9h-6V70h6V58h12z"/>
+    <path class="spark" fill="#ffdf94" d="M164 66h5v9h9v5h-9v9h-5v-9h-9v-5h9z"/>
+  </g>
+  <g transform="translate(62 0)"><use class="lamp" xlink:href="#lantern"/></g>
+  <g transform="translate(1334 0)"><use class="lamp" style="animation-delay:-3s" xlink:href="#lantern"/></g>
+  <g class="eid"><use xlink:href="#ketupat" x="439" y="337"/><use xlink:href="#ketupat" x="968" y="337"/></g>
+</g>
+<!-- A minimal grounding glow behind the wordmark, deliberately subtle. -->
+<ellipse cx="720" cy="345" rx="548" ry="21" fill="#2e3238" opacity=".13"/>
+
+<!-- 1. ZWART: actual vector glyph outlines, no web font dependency. -->
+<g id="zwart-wordmark">
+<g transform="translate(226.00 294)"><g class="letter l1"><path transform="scale(0.1245117 -0.1245117)" d="M52 0H1265V306H500C554 366 607 427 658 487L1258 1216V1490H70V1184H818C765 1125 713 1065 662 1006L52 274Z"/></g></g>
+<g transform="translate(385.98 294)"><g class="letter l2"><path transform="scale(0.1245117 -0.1245117)" d="M402 0H801L991 753C1007 816 1022 889 1040 976C1058 889 1073 816 1089 753L1280 0H1678L2076 1490H1688L1540 828C1512 697 1486 567 1462 436C1436 567 1408 697 1378 828L1219 1490H862L703 828C672 696 644 565 618 434C594 565 568 696 540 828L392 1490H5Z"/></g></g>
+<g transform="translate(641.09 294)"><g class="letter l3"><path transform="scale(0.1245117 -0.1245117)" d="M5 0H396L487 287H1016L1104 0H1506L991 1490H517ZM577 568 604 655C656 821 704 984 755 1167C805 984 853 821 902 655L929 568Z"/></g></g>
+<g transform="translate(825.23 294)"><g class="letter l4"><path transform="scale(0.1245117 -0.1245117)" d="M96 0H456V495H688L931 0H1311L1025 568C1181 649 1272 795 1272 986C1272 1295 1055 1490 710 1490H96ZM456 778V1195H685C830 1195 920 1113 920 986C920 860 830 778 686 778Z"/></g></g>
+<g transform="translate(988.95 294)"><g class="letter l5"><path transform="scale(0.1245117 -0.1245117)" d="M42 1184H481V0H841V1184H1279V1490H42Z"/></g></g>
+</g>
+<g id="claude" transform="translate(113 219)">
+  <g fill="#56667b">
+    <path d="M77-111h5V75h-5zm34 0h5V75h-5z"/>
+    <path fill="#8597ae" d="M77-103h39v5H77zm0 23h39v5H77zm0 23h39v5H77zm0 23h39v5H77zm0 23h39v5H77zm0 23h39v5H77zm0 23h39v5H77zm0 23h39v5H77z"/>
+    <path fill="#bdc9d7" d="M77-115h6v6h-6zm34 0h11v6h-11z"/>
+  </g>
+  <title>Clawd · climbing the Z</title>
+  <g class="climb">
+    <g fill="#d97757">
+      <path class="foot" d="M16 44h8v20h-8zm40 0h8v20h-8z"/>
+      <path class="foot other" d="M32 44h8v20h-8zm40 0h8v20h-8z"/>
+      <path class="reach" d="M0 16h19v16H0z"/><path class="reach other" d="M77 16h19v16H77z"/>
+      <path d="M16 0h64v48H16z"/>
+      <path fill="#fb9b70" d="M16 0h64v3H16zM16 3h3v40h-3z"/>
+      <path fill="#b8593b" d="M16 44h64v4H16z"/>
+      <path class="blink" fill="#170e0b" d="M24 8h8v8h-8zm40 0h8v8h-8z"/>
+      <use class="winter" xlink:href="#hat" x="48"/>
+      <use class="festive" xlink:href="#sarong" transform="translate(48 35) scale(1.45 .8)"/>
+    </g>
+  </g>
+</g>
+<g id="codex" transform="translate(435 24)">
+  <title>Codex · building a program</title>
+  <g class="think">
+    <path fill="#558bea" d="M7 54V24h8V13h12V6h33v6h10v9h8v38h-7v14H15V54z"/>
+    <path fill="#90c8ff" d="M15 23V13h12V6h33v6H38v5H23v6zM7 25h7v20H7z"/>
+    <path fill="#14244d" d="M19 28h5v-5h43v5h5v23h-5v5H24v-5h-5z"/>
+    <path d="m29 32 8 7-8 7" stroke="#85faff" stroke-width="4" fill="none"/>
+    <path class="caret" fill="#85faff" d="M43 44h12v4H43z"/>
+    <use xlink:href="#hat" class="winter" x="44" y="7"/>
+    <use xlink:href="#sarong" class="festive" x="36" y="57"/>
+  </g>
+  <path fill="#61718f" d="M5 75h136v9H5z"/>
+  <path fill="#c7d7e5" d="M45 70h55v5H45z"/>
+  <path class="key" fill="#86b9ff" d="M33 56h15v5h13v8H33z"/>
+  <path class="key other" fill="#5989ea" d="M62 55h14v5h11v8H62z"/>
+  <path fill="#c8ddff" d="M47 72h5v3h-5zm9 0h5v3h-5zm9 0h5v3h-5zm9 0h5v3h-5z"/>
+  <g transform="translate(91 23)">
+    <path fill="#687791" d="M0 53V4h4V0h53v4h4v49z"/>
+    <rect x="4" y="4" width="53" height="44" fill="#172237"/>
+    <path fill="#ff9673" d="M9 9h5v4H9z"/><path fill="#79caba" d="M17 9h5v4h-5z"/>
+    <path class="line" stroke="#9fc4ff" stroke-width="4" d="M10 21h37"/>
+    <path class="line second" stroke="#c29fff" stroke-width="4" d="M17 29h33"/>
+    <path class="line third" stroke="#6fe2c2" stroke-width="4" d="M10 37h24"/>
+    <path class="success" d="m17 26 9 9 18-19" stroke="#68efba" stroke-width="6" fill="none"/>
+  </g>
+</g>
+<g id="gemini" transform="translate(999 53)">
+  <title>Google Gemini · guiding star</title>
+  <g class="flight">
+    <path fill="url(#star)" d="M-4-40h8v13h4v9h5v6h6v5h10v4h12v7H29v4H19v5h-6v6H8v9H4v12h-8V28h-4v-9h-5v-6h-6V8h-10V4h-12v-7h12v-4h10v-5h6v-6h5v-9h4z"/>
+    <path fill="#e6ddff" d="M-4-20h4v12h-5v5h-12v-4h9v-5h4z"/>
+    <path class="spark" fill="#bcdfff" d="M43-31h6v9h9v6h-9v9h-6v-9h-9v-6h9z"/>
+    <path class="spark" fill="#d4bcff" d="M-39 12h5v7h7v5h-7v7h-5v-7h-7v-5h7z"/>
+  </g>
+</g>
+<g id="muse" transform="translate(1232 192)">
+  <title>Meta Muse · building a pixel heart</title>
+  <g class="plush">
+    <path fill="#577cc9" d="M14 72h72v23H72v10H53V92H38v13H18V95h-4z"/>
+    <path fill="#8dbbff" d="M0 28h8V15h10V7h16V2h10v5h10V0h10v8h13v7h10v12h8v10h-5v8h8v14h-6v12h-7v10H74v6H23v-5H11V72H4V61h-6V47h5V37H0z"/>
+    <path fill="#baddff" d="M7 28h8V16h9V9h14v5h12v-4h16v5h12v8H68v-4H55v6H43v-5H31v6H18v10H7zM4 48h7v11H4z"/>
+    <path fill="#739ce7" d="M10 63h7v9h12v6h10v-5h7v6h14v-5h10v-5h10v-9h9v11h-6v8H72v6H24v-5H13z"/>
+    <g class="blink"><path fill="#192143" d="M22 35h13v17H22zm35 0h13v17H57z"/><path fill="#fff" d="M24 36h5v5h-5zm35 0h5v5h-5z"/></g>
+    <path fill="#fc9dad" d="M11 52h17v8H11zm53 0h17v8H64z"/>
+    <path fill="#192143" d="M36 54h5v5h10v-5h5v6h-4v4H40v-4h-4z"/>
+    <path class="build-arm" fill="#bcdcff" d="M14 65H-7V55h-12v21h9v6h24z"/>
+    <path fill="#bcdcff" d="M82 60h13v6h8v14H87V70h-5z"/>
+    <use class="winter" xlink:href="#hat" x="48" y="9"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(47 74) scale(1.43 .84)"/>
+  </g>
+  <g class="heart" fill="#f67e90">
+    <path class="brick one" d="M-65 89h12v12h-12z"/>
+    <path class="brick two" d="M-77 77h36v12h-36z"/>
+    <path class="brick three" d="M-89 65h60v12h-60z"/>
+    <path class="brick four" d="M-89 53h24v12h-24zm36 0h24v12h-24z"/>
+    <path class="success" fill="#ffd8de" d="M-84 57h9v5h-9z"/>
+  </g>
+</g>
+<g id="deepseek">
+  <g fill="none" stroke="#64baff" stroke-width="2">
+    <rect class="bubble" x="558" y="379" width="8" height="8"/>
+    <rect class="bubble" style="animation-delay:-1.4s" x="830" y="379" width="6" height="6"/>
+    <rect class="bubble" style="animation-delay:-2.4s" x="541" y="379" width="5" height="5"/>
+  </g>
+  <title>DeepSeek</title>
+  <g clip-path="url(#surface)">
+    <g transform="translate(700 346)">
+      <g class="whale" fill="#427fff">
+        <path class="fin" d="M38 0v-13H28v-13h14v5h7v5h6v-7h8v-5h14v12h-7v6H59V1z"/>
+        <path d="M-62-9h7v-7h12v-6h31v6H0v6h8v6h8v5h14v-5h9v-8h14V5h-7v8h-9v7H25v6H11v5h-38v-5h-14v-6h-9v-8h-7V3h-5z"/>
+        <path fill="#e0f4ff" d="M-57 2h12v6h12v5h14v5H1v4h16v4h-6v5h-38v-5h-14v-6h-9v-8h-7z"/>
+        <path fill="#2864dd" d="M-8 8H3v6h10v6h11v6H6v-4h-8v-6h-6z"/>
+        <path fill="#8ebdff" d="M-43-16h29v5h-29z"/>
+        <path fill="#9ccfff" d="M-53-12h6v4h-6zm37 6h7v4h-7zM4 1h5v4H4z"/>
+        <path fill="#2454c7" d="M21 19h12v-5h9v-4h5v7h-9v6H21zM-57-3h6v4h-6z"/>
+        <path fill="#f18f9c" d="M-35 6h9v3h-9z"/>
+        <path fill="#fff" d="M-43-6h11V5h-11z"/><path fill="#102753" d="M-43-3h7v8h-7z"/>
+        <path fill="#4989ff" d="M-54-9h-9v-6h-7v-8h7v5h9v4h7v9h-7z"/>
+        <use class="winter" xlink:href="#hat" transform="translate(-27 -20) scale(.85)"/>
+        <use class="festive" xlink:href="#sarong" transform="translate(2 14) scale(1 .85)"/>
+      </g>
+    </g>
+  </g>
+  <path fill="#3468b2" d="M520 388h360v4H520zm52 11h70v4h-70zm171 0h88v4h-88z"/>
+  <path class="ripple" fill="#8bdfff" d="M544 386h105v5H544zm207 0h105v5H751z"/>
+  <g transform="translate(596 387)"><use class="spray" xlink:href="#drop"/><g transform="scale(-1 1)"><use class="spray" xlink:href="#drop"/></g></g>
+  <g transform="translate(800 387)"><use class="spray back" xlink:href="#drop"/><g transform="scale(-1 1)"><use class="spray back" xlink:href="#drop"/></g></g>
+</g>
+</g>
+</svg>

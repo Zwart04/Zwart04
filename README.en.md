@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./zwart-mascots-690650202971.svg" width="100%" alt="ZWART · Claude, Codex, Grok, Gemini, DeepSeek, Qwen, Mistral, Meta, Tencent &amp; Hugging Face" />
+  <img src="./zwart-mascots-f619e8190cfe.svg" width="100%" alt="ZWART · Clawd, Codex, Gemini, Meta Muse &amp; DeepSeek" />
   <p><strong>Independent developer &nbsp; · &nbsp; AI enthusiast &nbsp; · &nbsp; Indonesia</strong></p>
   <p>
     <a href="https://zwart.my.id/"><img src="https://img.shields.io/badge/Portfolio-3065C8?style=flat-square" alt="Portfolio" /></a>
@@ -17,28 +17,66 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <sub>ANDROID</sub>
-      <h3><a href="https://github.com/Zwart04/saku">Saku</a></h3>
-      <p>Track daily expenses offline.</p>
+      <sub>RUST · DESKTOP</sub>
+      <h3><a href="https://github.com/Zwart04/omnix">Omnix</a></h3>
+      <p>Manage terminals, Git worktrees, AI agent sessions, and a browser in one window.</p>
     </td>
     <td width="50%" valign="top">
-      <sub>WEB</sub>
-      <h3><a href="https://github.com/Zwart04/daily-apps">Daily Apps</a></h3>
-      <p>One workspace for projects, tasks, and study materials.</p>
+      <sub>RUST · BROWSER</sub>
+      <h3><a href="https://github.com/Zwart04/ruzt-browser">Ruzt Browser</a></h3>
+      <p>Organize tabs into workspaces and load them on demand using the system web engine.</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <sub>WINDOWS</sub>
-      <h3><a href="https://github.com/Zwart04/godl">GoDL</a></h3>
-      <p>Pause and resume downloads, even after restarting Windows.</p>
+      <sub>GO · AI</sub>
+      <h3><a href="https://github.com/Zwart04/agenmini">Agen Mini</a></h3>
+      <p>Run your own AI workspace with local models or online providers.</p>
     </td>
     <td width="50%" valign="top">
-      <sub>AI · CLI</sub>
-      <h3><a href="https://github.com/Zwart04/zwartflow">ZwartFlow</a></h3>
-      <p>Automatic model selection for coding agents in the terminal.</p>
+      <sub>RUST · LINUX</sub>
+      <h3><a href="https://github.com/Zwart04/sweepdesk">SweepDesk</a></h3>
+      <p>See installed Linux apps and review what will be removed before uninstalling.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <sub>FLUTTER · ANDROID</sub>
+      <h3><a href="https://github.com/Zwart04/saku">Saku</a></h3>
+      <p>Track daily expenses on Android without an internet connection.</p>
+    </td>
+    <td width="50%" valign="top">
+      <sub>JAVASCRIPT · WEB</sub>
+      <h3><a href="https://github.com/Zwart04/daily-apps">Daily Apps</a></h3>
+      <p>Manage projects, tasks, and study materials in one workspace.</p>
     </td>
   </tr>
 </table>
 
 <p align="right"><a href="https://github.com/Zwart04?tab=repositories">Browse all repositories ↗</a></p>
+
+### Tools & technologies
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=rust,go,js,html,css,dart,flutter,kotlin,cs,git,github,cloudflare&amp;theme=dark&amp;perline=12" alt="Rust, Go, JavaScript, HTML, CSS, Dart, Flutter, Kotlin, C#, Git, GitHub, Cloudflare" />
+</p>
+
+<details>
+<summary>What I work on</summary>
+
+- **Web:** project management and productivity apps.
+- **Android:** offline tools for everyday tasks.
+- **AI & automation:** coding agents and model routing.
+- **Open source:** desktop apps and developer tools.
+
+</details>
+
+### GitHub activity
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Zwart04&amp;locale=en&amp;theme=github-dark-blue&amp;hide_border=true&amp;background=0D1117&amp;ring=8B949E&amp;fire=8B949E&amp;currStreakLabel=E6EDF3" />
+    <img src="https://streak-stats.demolab.com?user=Zwart04&amp;locale=en&amp;theme=default&amp;hide_border=true" alt="GitHub activity · Zwart04 · GitHub streak" />
+  </picture>
+  <p><a href="https://zwart.my.id/">Portfolio</a> · <a href="https://github.com/Zwart04?tab=repositories">Repositories</a> · <a href="https://tako.id/Zwart04/gift">Support on Tako</a></p>
+</div>
