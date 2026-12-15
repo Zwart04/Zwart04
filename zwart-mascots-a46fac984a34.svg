@@ -113,8 +113,8 @@
   @keyframes flash{32%{fill:#a8caff}34%{fill:#d3bcff}37%{fill:url(#ink)}}
   .bar{transform-box:fill-box;transform-origin:center;animation:beatbar 1.6s steps(5) infinite}
   @keyframes beatbar{0%,100%{transform:scaleY(.25)}18%{transform:scaleY(.97)}35%{transform:scaleY(.45)}55%{transform:scaleY(.74)}68%{transform:scaleY(.18)}82%{transform:scaleY(1)}}
-  .note{animation:music 4.8s steps(12) infinite;opacity:0}
-  @keyframes music{0%,32%{opacity:0;translate:0 0}43%,73%{opacity:1}89%,100%{opacity:0;translate:36px -43px}}
+  .note{animation:music 9s steps(12) infinite;opacity:0}
+  @keyframes music{0%,75%{opacity:0;translate:0 0}77%,86%{opacity:1}95%,100%{opacity:0;translate:36px -43px}}
   /* Qwen serves, Mistral heads the orange, DeepSeek returns it with a tail flick. */
   .orange{animation:rally 9s linear infinite;transform-origin:34px 13px}
   @keyframes rally{
@@ -210,7 +210,23 @@
   .tail{animation:tail 1.8s steps(6) infinite;transform-origin:58px 47px}
   @keyframes tail{50%{transform:rotate(35deg)}}
   .mote{animation:chase 9s linear infinite;opacity:0}
-  @keyframes chase{32%{opacity:0;transform:translate(-487px,-230px)}34%{opacity:1;transform:translate(-350px,-281px)}40%{transform:translate(-54px,-230px)}46%{transform:translate(-61px,-28px)}52%{transform:translate(-54px,44px)}61%{opacity:1;transform:translate(-43px,42px)}63%,100%{opacity:0;transform:translate(-42px,44px)}}
+  @keyframes chase{
+    32%{opacity:0;transform:translate(-487px,-230px)}
+    34%{opacity:1;transform:translate(-350px,-281px)}
+    40%{transform:translate(-54px,-230px)}
+    46%{transform:translate(-30px,-38px)}
+    51%{transform:translate(-42px,39px)}
+    54%{transform:translate(-58px,17px)}
+    57%{opacity:1;transform:translate(-45px,42px)}
+    59%,100%{opacity:0;transform:translate(-45px,42px) scale(.15)}
+  }
+  .contact{opacity:0;transform-box:fill-box;transform-origin:center;animation:contact 9s ease-out infinite}
+  @keyframes contact{0%,18%{opacity:0;transform:scale(.36)}19%{opacity:1}23%,100%{opacity:0;transform:scale(1.55)}}
+  .volley{animation-delay:2.88s}
+  .caught{animation-delay:3.51s}
+  .receive{animation-delay:4.86s}
+  .chord{animation:chord 9s ease-out infinite;transform-origin:50px 0}
+  @keyframes chord{0%,74%,78%,82%,100%{transform:none}75%,79%{transform:scale(1.08,1.45)}}
   .winter,.festive,.eid,.national,.batik,.independence{display:none}
   .headband{display:none}
   [data-theme="batik"]{--fabric:url(#kawung)}
@@ -473,7 +489,7 @@
 <g id="minimax" transform="translate(260 346)" shape-rendering="crispEdges">
   <title>MiniMax · sound wave</title>
   <use class="headband" xlink:href="#band" transform="translate(50 -33) scale(.65 .6)"/>
-  <g fill="#fc808f">
+  <g class="chord" fill="#fc808f">
     <rect class="bar" x="0" y="-10" width="7" height="20"/>
     <rect class="bar" style="animation-delay:-.18s" x="12" y="-21" width="7" height="42"/>
     <rect class="bar" style="animation-delay:-.34s" x="24" y="-29" width="7" height="58"/>
@@ -485,7 +501,7 @@
     <rect class="bar" style="animation-delay:-1.28s" x="96" y="-8" width="7" height="16" fill="#9bbcff"/>
   </g>
   <path class="note" fill="#ffacb1" d="M111 5h8v-17h16v5h-11v18h-13z"/>
-  <path class="note" style="animation-delay:-2.4s" fill="#abc9ff" d="M-42 7h7V-9h13v5h-8v17h-12z"/>
+  <path class="note" style="animation-delay:.36s" fill="#abc9ff" d="M-42 7h7V-9h13v5h-8v17h-12z"/>
 </g>
 <g id="qwen" transform="translate(1020 343)" shape-rendering="crispEdges">
   <title>Qwen · capybara with a tangerine</title>
@@ -501,6 +517,13 @@
     <use class="festive" xlink:href="#sarong" transform="translate(37 60) scale(1.6 .72)"/>
     <use class="winter" xlink:href="#scarf" transform="translate(36 58) scale(1.4 .8)"/>
   </g>
+</g>
+<g fill="#ffdb89">
+  <defs><path id="touch" d="M-27-4h9v5h-9zm7-14h6v6h-6zm17-6h6v8h-6zm17 6h6v6h-6zm4 14h9v5h-9z"/></defs>
+  <g transform="translate(1233 324)"><use class="contact" xlink:href="#touch"/></g>
+  <g transform="translate(759 311)"><use class="contact volley" xlink:href="#touch" fill="#a7eaff"/></g>
+  <g transform="translate(1177 377)"><use class="contact caught" xlink:href="#touch" fill="#dfcdff"/></g>
+  <g transform="translate(1054 363)"><use class="contact receive" xlink:href="#touch"/></g>
 </g>
 <g transform="translate(1020 343)">
     <g class="orange"><path fill="#ff9e32" d="M23 8h5V4h13v4h4v11h-4v4H28v-4h-5z"/><path fill="#84c674" d="M33 4v-7h10v4h-6v3z"/></g>
