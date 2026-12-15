@@ -102,14 +102,30 @@
   :is([data-theme="ramadan"],[data-theme^="eid-"]) .hop{animation-duration:7s}
   [data-theme="christmas"] .spark{animation-duration:2s}
   [data-theme^="eid-"] .wave{animation-duration:2.8s}
-  .walk{animation:walk 7s ease-in-out infinite}
-  @keyframes walk{0%,100%{transform:translateX(-32px)}40%,60%{transform:translateX(12px)}}
-  .feet{animation:step .54s steps(2) infinite}
-  @keyframes step{50%{transform:translateY(-5px)}}
-  .front{animation:front 7s steps(1) infinite}
-  .side{animation:side 7s steps(1) infinite;opacity:0}
-  @keyframes front{61%{opacity:0}94%{opacity:1}}
-  @keyframes side{61%{opacity:1}94%{opacity:0}}
+  .walk{animation:walk 15s linear infinite;transform-origin:66px 88px}
+  @keyframes walk{
+    0%,100%{transform:translate(-36px,0)}
+    9%{transform:translate(0,0)}
+    12%{transform:translate(0,8px) scale(1.08,.87)}
+    15%{transform:translate(32px,-18px) rotate(-6deg)}
+    19%{transform:translate(74px,84px) rotate(4deg) scale(.86)}
+    21%{transform:translate(85px,82px) scale(.86)}
+    33%{transform:translate(220px,82px) scale(.86)}
+    37%{transform:translate(248px,74px) rotate(-4deg) scale(.82)}
+    41%,54%{transform:translate(282px,82px) scale(.86)}
+    58%{transform:translate(249px,74px) rotate(4deg) scale(.82)}
+    63%{transform:translate(200px,82px) scale(.86)}
+    75%{transform:translate(68px,82px) scale(.86)}
+    79%{transform:translate(10px,-22px) rotate(7deg)}
+    82%{transform:translate(0,0)}
+    91%{transform:translate(-36px,0)}
+  }
+  .feet{animation:step .46s steps(3) infinite}
+  @keyframes step{50%{transform:translateY(-6px)}}
+  .front{animation:front 15s steps(1) infinite}
+  .side{animation:side 15s steps(1) infinite;opacity:0}
+  @keyframes front{55%{opacity:0}92%{opacity:1}}
+  @keyframes side{55%{opacity:1}92%{opacity:0}}
   .nod{animation:nod 4s ease-in-out infinite;transform-origin:bottom}
   #tencent .nod{animation-delay:-2s}
   @keyframes nod{0%,50%,90%,100%{transform:none}60%,80%{transform:rotate(4deg)}70%{transform:rotate(-3deg)}}
@@ -117,17 +133,56 @@
   @keyframes glint{0%,45%,63%,100%{transform:scale(0)}53%{transform:scale(1.3) rotate(90deg)}}
   .lift{animation:lift 3.8s ease-in-out infinite}
   @keyframes lift{50%{transform:translateY(-8px)}}
+  #muse{animation:drift 13s ease-in-out infinite}
+  @keyframes drift{0%,100%{translate:0 0}24%{translate:62px -18px}52%{translate:49px 46px}76%{translate:-20px 63px}}
+  #mistral{animation:prowl 12s ease-in-out infinite}
+  @keyframes prowl{0%,100%{translate:0 0}18%,31%{translate:51px 0}39%{translate:92px -18px}48%,60%{translate:138px 0}70%{translate:90px -18px}82%{translate:38px 0}}
+  #codex{animation:slide 12s ease-in-out infinite}
+  @keyframes slide{0%,22%,100%{translate:0 0}38%,70%{translate:82px 0}83%{translate:32px 0}}
+  #gemini{animation:orbit 14s ease-in-out infinite}
+  @keyframes orbit{0%,100%{translate:0 0}23%{translate:-153px 6px}48%{translate:-78px -6px}70%{translate:97px 9px}86%{translate:66px -8px}}
+  #hugging-face{animation:greet 11s ease-in-out infinite}
+  @keyframes greet{0%,100%{translate:0 0}20%{translate:60px -34px}46%{translate:76px 50px}65%{translate:-11px 54px}80%{translate:-38px 30px}}
+  #tencent{animation:skate 14s ease-in-out infinite}
+  @keyframes skate{0%,100%{translate:0 0}20%{translate:82px 26px}34%{translate:58px 65px}55%,63%{translate:-90px 65px}78%{translate:12px 56px}91%{translate:38px 0}}
+  #qwen{animation:stroll 14s ease-in-out infinite}
+  @keyframes stroll{0%,100%{translate:0 0}25%{translate:65px -6px}49%,64%{translate:34px 0}81%{translate:-45px -4px}}
+  .swing{animation-duration:7s}
+  .bubble{animation:bubble 4s ease-out infinite;opacity:0}
+  @keyframes bubble{10%{opacity:0;translate:0 0}30%,55%{opacity:1}80%,100%{translate:14px -61px;opacity:0}}
+  .signal{animation:signal 6s ease-in-out infinite;opacity:0}
+  @keyframes signal{28%{opacity:0;translate:0 0}38%,58%{opacity:1}72%,100%{opacity:0;translate:32px -20px}}
+  .tail{transform-origin:84px 72px;animation:wag 2.2s ease-in-out infinite}
+  @keyframes wag{50%{transform:rotate(19deg)}}
+  .festoon{animation:fly 9s linear infinite;opacity:0}
+  @keyframes fly{0%{translate:0 0}10%,78%{opacity:1}50%{translate:175px -33px}100%{translate:350px 0;opacity:0}}
+  [data-theme="national"] #tencent{animation-name:parade}
+  @keyframes parade{0%,100%{translate:0 0}22%{translate:80px 10px}45%{translate:48px 64px}65%{translate:-65px 64px}81%{translate:-42px 32px}}
+  [data-theme="independence"] #muse{animation-name:salute}
+  @keyframes salute{0%,100%{translate:0 0}27%,61%{translate:92px 7px}40%,52%{translate:92px -16px}}
+  [data-theme="batik"] #gemini{animation-name:weave}
+  @keyframes weave{0%,100%{translate:0 0}17%{translate:-90px -6px}33%{translate:-158px 13px}50%{translate:-87px 16px}67%{translate:10px -4px}83%{translate:88px 12px}}
+  [data-theme="ramadan"] #muse{animation-name:moonwalk}
+  @keyframes moonwalk{0%,100%{translate:88px -22px}30%{translate:100px 34px}66%{translate:12px 68px}84%{translate:-38px 54px}}
+  [data-theme="eid-fitri"] #hugging-face{animation-name:embrace}
+  @keyframes embrace{0%,100%{translate:0 0}25%{translate:32px 34px}48%,56%{translate:52px 60px}72%{translate:22px 42px}}
+  [data-theme="eid-adha"] #qwen{animation-name:bound}
+  @keyframes bound{0%,100%{translate:0 0}20%{translate:-42px -17px}40%{translate:2px 0}62%{translate:36px -19px}80%{translate:50px 0}}
+  [data-theme="christmas"] #tencent{animation-name:sled}
+  @keyframes sled{0%,100%{translate:0 0}30%{translate:71px 58px}61%{translate:-70px 60px}82%{translate:30px 20px}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 ]]></style>
 <g clip-path="url(#clip)">
 <rect width="1400" height="420" fill="url(#bg)"/>
 <g class="national">
   <g class="independence">
+    <path class="festoon" fill="url(#flag)" d="M802 65h13v10h-13zm31 17h7v7h-7z"/>
     <path fill="url(#flag)" d="M0 0h208v20H0zm1192 0h208v20h-208z"/>
     <g class="banner-flag"><path stroke="#bcc4d0" stroke-width="5" d="M112 224V87"/><path fill="url(#flag)" d="M114 87h83v54h-83z"/></g>
   </g>
   <path class="batik" fill="url(#kawung)" d="M0 0h26v420H0zm1374 0h26v420h-26z"/>
-  <text id="occasion" x="52" y="393" fill="#9caabb" font-family="sans-serif" font-size="16">Hari Juang TNI AD</text>
+  <text id="occasion" x="52" y="408" fill="#a6b5c8" font-family="sans-serif" font-size="15">Hari Juang TNI AD</text>
 </g>
 <g class="winter">
   <rect width="1400" height="420" fill="#123755" opacity=".44"/>
@@ -140,7 +195,7 @@
   <path class="spark" fill="#ffdf94" d="M164 66h5v9h9v5h-9v9h-5v-9h-9v-5h9z"/>
   <g transform="translate(62 0)"><use class="lamp" xlink:href="#lantern"/></g>
   <g transform="translate(1334 0)"><use class="lamp" style="animation-delay:-3s" xlink:href="#lantern"/></g>
-  <g class="eid"><use xlink:href="#ketupat" x="296" y="319"/><use xlink:href="#ketupat" x="1062" y="319"/></g>
+  <g class="eid"><use xlink:href="#ketupat" x="44" y="314"/><use xlink:href="#ketupat" x="1352" y="304"/></g>
 </g>
 <!-- A minimal grounding glow behind the wordmark, deliberately subtle. -->
 <ellipse cx="720" cy="345" rx="548" ry="21" fill="#2e3238" opacity=".13"/>
@@ -159,6 +214,8 @@
     <g class="front">
       <path d="M22 0h88v22h22v22h-22v22H22V44H0V22h22z"/>
       <path class="blink" fill="#140e0b" d="M33 11h11v11H33zm55 0h11v11H88z"/>
+      <path fill="#f39c77" d="M22 0h88v4H22zM0 22h22v4H0zm110 0h22v4h-22z"/>
+      <path fill="#ae5139" d="M0 40h22v4H0zm110 0h22v4h-22zM22 49h88v5H22z"/>
       <path class="feet" d="M22 60h11v28H22zm55 0h11v28H77z"/>
       <path class="feet" style="animation-delay:-.27s" d="M44 60h11v28H44zm55 0h11v28H99z"/>
     </g>
@@ -191,6 +248,7 @@
 <g id="qwen" transform="translate(923 308)">
   <title>Qwen · Capybara</title>
   <g class="nod">
+    <path fill="#714b32" d="M15 65H7V55H2v16h13z"/>
     <g transform="scale(6)">
       <path fill="#ff9846" d="M7 0h2v1h-2zM6 1h1v1h-1zM9 1h1v1h-1zM7 2h2v1h-2z"/>
       <path fill="#ffcf58" d="M7 1h2v1h-2z"/>
@@ -221,6 +279,7 @@
 </g>
 <g id="codex" transform="translate(477 34)">
   <title>OpenAI · Codex coding companion</title>
+  <path class="signal" stroke="#78cac4" fill="none" stroke-width="3" d="M95 14l-6 6 6 6m15-12 6 6-6 6m-5-15-5 18"/>
   <path fill="#75afff" d="M16 58C-4 58-5 30 7 24Q4 8 23 8Q35-5 48 6Q68 2 70 20C85 26 80 53 65 56Q57 70 40 62Q20 70 16 58"/>
   <rect fill="#11284a" x="14" y="21" width="51" height="32" rx="9"/>
   <use class="winter" xlink:href="#hat" x="40" y="7"/>
@@ -229,6 +288,7 @@
   <path class="caret" fill="#adf4ff" d="M39 43h14v4H39z"/>
   <path fill="#677e9e" d="M-5 59H85l6 10v5H-11v-5z"/>
   <path fill="#96e2ff" d="M-6 69h91v3H-6z"/>
+  <path fill="#d9f7ff" d="M11 23h4v-6h7v-4h11v4H23v4h-7v6h-5zM33 62h5v3h-5zm9 0h5v3h-5z"/>
   <path class="glint" fill="#7bcbff" d="M91 21h5v8h8v5h-8v8h-5v-8h-8v-5h8z"/>
   <path class="key" fill="#b3d5ff" d="M12 56h19v10H12z"/>
   <path class="key other" fill="#b3d5ff" d="M48 56h19v10H48z"/>
@@ -236,6 +296,9 @@
 <g id="grok" transform="translate(740 0)">
   <title>Grok · Red panda</title>
   <g class="swing">
+    <g transform="translate(-40 13)">
+      <g class="tail"><path fill="#d96139" d="M64 66h21V53h6V41h9v25h-6v9H64z"/><path fill="#f6ba72" d="M91 46h9v6h-9zM84 61h10v6H84zM72 66h6v9h-6z"/></g>
+    </g>
     <path stroke="#969caa" stroke-width="3" d="M0 0-32 72"/>
     <g transform="translate(-40 24) scale(5)">
       <path fill="#202033" d="M2 0h2v1h-2zM12 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM11 1h1v1h-1zM14 1h1v1h-1zM1 2h1v1h-1zM4 2h8v1h-8zM14 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM5 6h2v1h-2zM10 6h2v1h-2zM14 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM2 8h1v1h-1zM7 8h2v1h-2zM13 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM2 10h3v1h-3zM11 10h3v1h-3zM1 11h2v1h-2zM4 11h1v1h-1zM11 11h1v1h-1zM13 11h2v1h-2zM4 12h8v1h-8zM4 13h3v1h-3zM9 13h3v1h-3z"/>
@@ -263,6 +326,7 @@
 </g>
 <g id="hugging-face" transform="translate(1210 82)">
   <title>Hugging Face</title>
+  <path class="bubble" fill="#ff8795" d="M73 8h6v5h6V8h6v12h-5v5h-8v-5h-5z"/>
   <path fill="#ffcf46" d="M18 0h40v6h10v10h6v37h-6v10H58v7H18v-7H8V53H2V16h6V6h10z"/>
   <path class="blink" style="animation-delay:-2s" fill="#473319" d="M18 19h8v10h-8zm32 0h8v10h-8z"/>
   <path fill="#543319" d="M25 35h26v7h-5v6H30v-6h-5z"/>
@@ -289,6 +353,11 @@
   </g>
 </g>
 <g id="deepseek">
+  <g fill="none" stroke="#64baff" stroke-width="2">
+    <rect class="bubble" x="558" y="379" width="8" height="8"/>
+    <rect class="bubble" style="animation-delay:-1.4s" x="830" y="379" width="6" height="6"/>
+    <rect class="bubble" style="animation-delay:-2.4s" x="541" y="379" width="5" height="5"/>
+  </g>
   <title>DeepSeek</title>
   <g clip-path="url(#surface)">
     <g transform="translate(700 346)">
@@ -298,6 +367,9 @@
         <path fill="#e0f4ff" d="M-57 2h12v6h12v5h14v5H1v4h16v4h-6v5h-38v-5h-14v-6h-9v-8h-7z"/>
         <path fill="#2864dd" d="M-8 8H3v6h10v6h11v6H6v-4h-8v-6h-6z"/>
         <path fill="#8ebdff" d="M-43-16h29v5h-29z"/>
+        <path fill="#9ccfff" d="M-53-12h6v4h-6zm37 6h7v4h-7zM4 1h5v4H4z"/>
+        <path fill="#2454c7" d="M21 19h12v-5h9v-4h5v7h-9v6H21zM-57-3h6v4h-6z"/>
+        <path fill="#f18f9c" d="M-35 6h9v3h-9z"/>
         <path fill="#fff" d="M-43-6h11V5h-11z"/><path fill="#102753" d="M-43-3h7v8h-7z"/>
         <path fill="#4989ff" d="M-54-9h-9v-6h-7v-8h7v5h9v4h7v9h-7z"/>
         <use class="winter" xlink:href="#hat" transform="translate(-27 -20) scale(.85)"/>

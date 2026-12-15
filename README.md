@@ -1,11 +1,12 @@
 <div align="center">
-  <img src="./zwart-mascots.svg?v=d6150c2c2941" width="100%" alt="ZWART · Claude, Codex, Grok, Gemini, DeepSeek, Qwen, Mistral, Meta, Tencent &amp; Hugging Face" />
+  <img src="./zwart-mascots.svg?v=690650202971" width="100%" alt="ZWART · Claude, Codex, Grok, Gemini, DeepSeek, Qwen, Mistral, Meta, Tencent &amp; Hugging Face" />
   <p><strong>Independent developer &nbsp; · &nbsp; AI enthusiast &nbsp; · &nbsp; Indonesia</strong></p>
   <p>
     <a href="https://zwart.my.id/"><img src="https://img.shields.io/badge/Portofolio-3065C8?style=flat-square" alt="Portofolio" /></a>
     <a href="https://www.instagram.com/mm.fkrii/"><img src="https://img.shields.io/badge/Instagram-242C38?style=flat-square&logo=instagram&logoColor=white" alt="Instagram" /></a>
     <a href="https://www.threads.com/@mm.fkrii"><img src="https://img.shields.io/badge/Threads-242C38?style=flat-square&logo=threads&logoColor=white" alt="Threads" /></a>
     <a href="https://www.tiktok.com/@f.zwart"><img src="https://img.shields.io/badge/TikTok-242C38?style=flat-square&logo=tiktok&logoColor=white" alt="TikTok" /></a>
+    <a href="https://tako.id/Zwart04/gift"><img src="https://img.shields.io/badge/Dukung%20di%20Tako-874735?style=flat-square" alt="Dukung di Tako" /></a>
   </p>
   <p>Saya Zwart, pengembang independen dari Indonesia. Saya membuat aplikasi web, Android, dan desktop serta mengeksplorasi AI untuk pengembangan perangkat lunak.</p>
   <sub><a href="./README.en.md">English</a> &nbsp; · &nbsp; <a href="https://zwart.my.id/#kontak">Kontak</a></sub>
