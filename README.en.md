@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./zwart-mascots-f619e8190cfe.svg" width="100%" alt="ZWART · Clawd, Codex, Gemini, Meta Muse &amp; DeepSeek" />
+  <img src="./zwart-mascots-b8cf5e87899e.svg" width="100%" alt="ZWART · Clawd, Codex, Gemini, Meta Muse, MiniMax, Qwen &amp; DeepSeek" />
   <p><strong>Independent developer &nbsp; · &nbsp; AI enthusiast &nbsp; · &nbsp; Indonesia</strong></p>
   <p>
     <a href="https://zwart.my.id/"><img src="https://img.shields.io/badge/Portfolio-3065C8?style=flat-square" alt="Portfolio" /></a>

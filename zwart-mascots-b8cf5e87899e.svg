@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1400" height="420" viewBox="0 0 1400 420" role="img" aria-labelledby="bannerTitle bannerDesc" data-theme="national">
 <title id="bannerTitle">ZWART — Unofficial pixel art inspired by AI companions</title>
-<desc id="bannerDesc">Clawd climbs the Z. Codex types on a laptop, Gemini lights up, Muse builds a pixel heart, and a DeepSeek whale leaps out of the water.</desc>
+<desc id="bannerDesc">Clawd climbs the Z. Codex types, Gemini streaks across the sky, Muse builds a heart, MiniMax pulses with music, Qwen peeks out and DeepSeek jumps.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#121417"/><stop offset="1" stop-color="#0e1013"/></linearGradient>
   <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e9eaec"/></linearGradient>
@@ -85,14 +85,41 @@
   @keyframes third{0%,39%{stroke-dashoffset:40}60%,64%{stroke-dashoffset:0}65%,100%{stroke-dashoffset:40}}
   .success{opacity:0;animation:success 8s steps(1) infinite}
   @keyframes success{66%,94%{opacity:1}95%{opacity:0}}
-  .flight{animation:comet 8s ease-in-out infinite}
-  @keyframes comet{0%,100%{transform:translate(0,0)}26%{transform:translate(-158px,-4px)}53%{transform:translate(-309px,7px)}66%{transform:translate(-345px,-6px) scale(.72)}74%{transform:translate(-320px,0) scale(1.1)}90%{transform:translate(-94px,6px)}}
+  .flight{animation:comet 12s linear infinite}
+  @keyframes comet{
+    0%,100%{transform:translate(0,0)}
+    15%{transform:translate(-24px,-8px) scale(.78)}
+    20%{transform:translate(24px,-14px) scale(.65)}
+    35%{transform:translate(-280px,31px) scale(.55)}
+    38%{transform:translate(-280px,31px) scale(.15)}
+    44%{transform:translate(-280px,0) scale(.82)}
+    58%{transform:translate(-245px,7px) scale(.66)}
+    70%{transform:translate(-118px,-19px) scale(.45)}
+    83%{transform:translate(88px,26px) scale(.68)}
+    91%{transform:translate(25px,-3px) scale(.9)}
+  }
+  .trail{animation:trail 12s linear infinite;opacity:0}
+  @keyframes trail{20%,36%,70%,85%{opacity:0}24%,33%{opacity:1;transform:scale(1)}69%,71%{transform:scale(-1,1)}74%,81%{opacity:.9;transform:scale(-1,1)}}
+  .burst{animation:burst 12s steps(5) infinite;opacity:0}
+  @keyframes burst{35%{opacity:0;transform:scale(.3)}37%{opacity:1}45%{opacity:0;transform:scale(1.35)}}
+  .bar{transform-box:fill-box;transform-origin:center;animation:beatbar 1.6s steps(5) infinite}
+  @keyframes beatbar{0%,100%{transform:scaleY(.25)}18%{transform:scaleY(.97)}35%{transform:scaleY(.45)}55%{transform:scaleY(.74)}68%{transform:scaleY(.18)}82%{transform:scaleY(1)}}
+  .note{animation:music 4.8s steps(12) infinite;opacity:0}
+  @keyframes music{0%,32%{opacity:0;translate:0 0}43%,73%{opacity:1}89%,100%{opacity:0;translate:36px -43px}}
+  .peek{animation:peek 18s ease-in-out infinite;transform:translateY(80px)}
+  @keyframes peek{0%,44%,90%,100%{transform:translateY(80px)}50%,59%{transform:translateY(28px)}66%,80%{transform:none}85%{transform:translateY(10px)}}
+  .orange{animation:toss 18s ease-in-out infinite}
+  @keyframes toss{0%,66%,79%,100%{translate:0 0}72%{translate:5px -34px}76%{translate:0 3px}}
+  .paw{transform-origin:78px 73px;animation:wave 8s steps(5) infinite}
+  @keyframes wave{0%,63%,96%,100%{transform:none}71%,84%{transform:rotate(-115deg)}77%,91%{transform:rotate(-67deg)}}
+  .publish{opacity:0;animation:launch 8s steps(12) infinite}
+  @keyframes launch{65%{opacity:0;translate:0 0}70%,83%{opacity:1}97%,100%{opacity:0;translate:44px -43px}}
   .spark{animation:shine 2.4s steps(5) infinite}
   @keyframes shine{50%{transform:scale(.48);opacity:.5}}
   .plush{animation:bend 2s steps(4) infinite;transform-origin:bottom}
   @keyframes bend{30%{transform:translate(-6px,3px) scaleY(.95)}60%{transform:translateY(-4px)}}
-  .build-arm{animation:lift 1.36s steps(5) infinite}
-  @keyframes lift{20%{transform:translate(-8px,9px)}54%{transform:translate(-13px,-18px)}85%{transform:none}}
+  .build-arm{animation:lift 1.36s steps(5) infinite;transform-origin:18px 63px}
+  @keyframes lift{20%{transform:rotate(-14deg)}54%{transform:rotate(38deg)}85%{transform:none}}
   .brick{animation:place 8s ease-out infinite}
   @keyframes place{0%{transform:translate(46px,-28px);opacity:0}3%{opacity:1}14%,92%{transform:none;opacity:1}100%{opacity:0}}
   .two{animation-name:place2}
@@ -235,29 +262,42 @@
     <path class="success" d="m17 26 9 9 18-19" stroke="#68efba" stroke-width="6" fill="none"/>
   </g>
 </g>
+  <g transform="translate(600 80)"><path class="publish" fill="#77efc4" d="M0 0h6v6H0zm13-8h4v4h-4zm-7-10h4v4H6z"/></g>
 <g id="gemini" transform="translate(999 53)">
-  <title>Google Gemini · guiding star</title>
+  <title>Google Gemini · shooting star</title>
+  <g transform="translate(-280 31)">
+    <path class="burst" fill="#b8d4ff" d="M-3-48h6v16h-6zM-44-4h14v6h-14zm74 0h14v6H30zM-30-31h7v7h-7zm53 0h7v7h-7z"/>
+  </g>
   <g class="flight">
+    <g class="trail">
+      <path fill="#7453ca" d="M15-6h33v-5h34v-5h33v-5h36v5h-21v5H96v5H62v5H15z"/>
+      <path fill="#a7dcff" d="M16-3h32v-5h29v5H54v5H16zM85-23h19v4H85zm49-7h9v4h-9z"/>
+      <path fill="#b99bff" d="M30 9h21V5h33v4H59v4H30zm73-10h14v4h-14z"/>
+    </g>
     <path fill="url(#star)" d="M-4-40h8v13h4v9h5v6h6v5h10v4h12v7H29v4H19v5h-6v6H8v9H4v12h-8V28h-4v-9h-5v-6h-6V8h-10V4h-12v-7h12v-4h10v-5h6v-6h5v-9h4z"/>
     <path fill="#e6ddff" d="M-4-20h4v12h-5v5h-12v-4h9v-5h4z"/>
     <path class="spark" fill="#bcdfff" d="M43-31h6v9h9v6h-9v9h-6v-9h-9v-6h9z"/>
     <path class="spark" fill="#d4bcff" d="M-39 12h5v7h7v5h-7v7h-5v-7h-7v-5h7z"/>
   </g>
 </g>
-<g id="muse" transform="translate(1232 192)">
+<g id="muse" transform="translate(1232 170)">
   <title>Meta Muse · building a pixel heart</title>
   <g class="plush">
-    <path fill="#577cc9" d="M14 72h72v23H72v10H53V92H38v13H18V95h-4z"/>
-    <path fill="#8dbbff" d="M0 28h8V15h10V7h16V2h10v5h10V0h10v8h13v7h10v12h8v10h-5v8h8v14h-6v12h-7v10H74v6H23v-5H11V72H4V61h-6V47h5V37H0z"/>
-    <path fill="#baddff" d="M7 28h8V16h9V9h14v5h12v-4h16v5h12v8H68v-4H55v6H43v-5H31v6H18v10H7zM4 48h7v11H4z"/>
-    <path fill="#739ce7" d="M10 63h7v9h12v6h10v-5h7v6h14v-5h10v-5h10v-9h9v11h-6v8H72v6H24v-5H13z"/>
-    <g class="blink"><path fill="#192143" d="M22 35h13v17H22zm35 0h13v17H57z"/><path fill="#fff" d="M24 36h5v5h-5zm35 0h5v5h-5z"/></g>
-    <path fill="#fc9dad" d="M11 52h17v8H11zm53 0h17v8H64z"/>
-    <path fill="#192143" d="M36 54h5v5h10v-5h5v6h-4v4H40v-4h-4z"/>
-    <path class="build-arm" fill="#bcdcff" d="M14 65H-7V55h-12v21h9v6h24z"/>
-    <path fill="#bcdcff" d="M82 60h13v6h8v14H87V70h-5z"/>
+    <path fill="#c2a688" d="M17 96h61v23h-5v8H52v-14H41v14H21v-8h-4z"/>
+    <path fill="#e4cdb1" d="M22 105h15v18H22zm35 0h15v18H57z"/>
+    <path class="paw" fill="#e8d6be" d="M76 53h8v7h6v10h6v10h4v22h-5v5h-9v-6h-4V83h-6z"/>
+    <path class="build-arm" fill="#e2ccb3" d="M24 55H8v7H2v9h-7v8h-8v5h-8v12h14v-4h7v-5h9v-8h15z"/>
+    <path fill="#dbc4a8" d="M12 28h4V16h6V9h9V4h10V2h18v3h9v5h7v7h5v13h3v32h4v16h3v18h-5v9h-8v6H21v-5h-7v-7h-5V77h3z"/>
+    <path fill="#f0e2cf" d="M18 25h4V14h7V9h10V5h20v3h9v6h6v10h5v31h-3v7h5v15h4v19h-6v8H26v-5h-8V87h-3V65h3z"/>
+    <path fill="#fff4e1" d="M24 20v-7h7V9h9V6h18v4H43v3H33v4h-5v7h-5v9h-4V20zM67 68h4v6h-4zm-9 11h3v6h-3zm16 5h3v6h-3zM25 61h4v5h-4z"/>
+    <path fill="#d5b598" d="M22 29h5v-7h8v-4h26v3h8v6h5v21h-5v6h-9v3H35v-3h-9v-6h-4z"/>
+    <path fill="#ffe2be" d="M25 30h5v-6h7v-4h22v3h8v6h5v17h-5v6h-9v3H36v-3h-7v-5h-4z"/>
+    <path fill="#f5ac99" d="M29 41h10v6H29zm29 0h10v6H58z"/>
+    <g class="blink"><path fill="#281d1b" d="M32 33h8v8h-8zm25 0h8v8h-8z"/><path fill="#fff" d="M36 34h3v3h-3zm25 0h3v3h-3z"/></g>
+    <path fill="#513326" d="M42 42h3v3h7v-3h3v4h-3v2h-7v-2h-3z"/>
+    <path fill="#cdb497" d="M21 71h3v5h-3zm9 11h3v4h-3zm7-18h4v4h-4zm-7 29h4v4h-4zm23 4h4v3h-4z"/>
     <use class="winter" xlink:href="#hat" x="48" y="9"/>
-    <use class="festive" xlink:href="#sarong" transform="translate(47 74) scale(1.43 .84)"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(48 88) scale(1.75 1.15)"/>
   </g>
   <g class="heart" fill="#f67e90">
     <path class="brick one" d="M-65 89h12v12h-12z"/>
@@ -265,6 +305,34 @@
     <path class="brick three" d="M-89 65h60v12h-60z"/>
     <path class="brick four" d="M-89 53h24v12h-24zm36 0h24v12h-24z"/>
     <path class="success" fill="#ffd8de" d="M-84 57h9v5h-9z"/>
+  </g>
+</g>
+<g id="minimax" transform="translate(260 346)" shape-rendering="crispEdges">
+  <title>MiniMax · sound wave</title>
+  <g fill="#fc808f">
+    <rect class="bar" x="0" y="-10" width="7" height="20"/>
+    <rect class="bar" style="animation-delay:-.18s" x="12" y="-21" width="7" height="42"/>
+    <rect class="bar" style="animation-delay:-.34s" x="24" y="-29" width="7" height="58"/>
+    <rect class="bar" style="animation-delay:-.49s" x="36" y="-18" width="7" height="36" fill="#ffb69c"/>
+    <rect class="bar" style="animation-delay:-.63s" x="48" y="-28" width="7" height="56" fill="#ffb69c"/>
+    <rect class="bar" style="animation-delay:-.77s" x="60" y="-16" width="7" height="32" fill="#dc91ff"/>
+    <rect class="bar" style="animation-delay:-.96s" x="72" y="-26" width="7" height="52" fill="#be96ff"/>
+    <rect class="bar" style="animation-delay:-1.12s" x="84" y="-14" width="7" height="28" fill="#9bbcff"/>
+    <rect class="bar" style="animation-delay:-1.28s" x="96" y="-8" width="7" height="16" fill="#9bbcff"/>
+  </g>
+  <path class="note" fill="#ffacb1" d="M111 5h8v-17h16v5h-11v18h-13z"/>
+  <path class="note" style="animation-delay:-2.4s" fill="#abc9ff" d="M-42 7h7V-9h13v5h-8v17h-12z"/>
+</g>
+<g id="qwen" transform="translate(1020 343)" shape-rendering="crispEdges">
+  <title>Qwen · capybara with a tangerine</title>
+  <g class="peek">
+    <path fill="#9f643e" d="M8 28V13h12v9h28v-9h11v15h5v12h10v32H0V32h4v-4z"/>
+    <path fill="#db9b61" d="M5 38h5V27h45v9h6v24H5z"/>
+    <path fill="#754832" d="M40 40h31v19H40z"/>
+    <path class="blink" fill="#21191b" d="M18 35h6v7h-6zm30-2h5v6h-5z"/>
+    <path fill="#332029" d="M51 44h4v4h-4zm12 0h4v4h-4zm-9 9h10v3H54z"/>
+    <path fill="#f4a186" d="M12 44h13v5H12z"/>
+    <g class="orange"><path fill="#ff9e32" d="M23 8h5V4h13v4h4v11h-4v4H28v-4h-5z"/><path fill="#84c674" d="M33 4v-7h10v4h-6v3z"/></g>
   </g>
 </g>
 <g id="deepseek">
