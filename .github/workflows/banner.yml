@@ -20,7 +20,7 @@ jobs:
       - run: node .github/banner.mjs
       - name: Simpan jika tema berubah
         run: |
-          git add -A -- 'zwart-mascots-*.svg' README.md README.en.md
+          git add -A -- 'zwart-mascots-*.svg' README.md README.en.md .github/calendar.json
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -67,6 +67,15 @@ function occasion(iso, holidays = {}) {
   return label ? ['national', label] : ['default', ''];
 }
 
+function calendarFor(year, holidays) {
+  const calendar = {};
+  for (let day = Date.UTC(year, 0); day < Date.UTC(year + 2, 0); day += 86400000) {
+    const iso = new Date(day).toISOString().slice(0, 10);
+    calendar[iso] = occasion(iso, holidays);
+  }
+  return calendar;
+}
+
 if (process.argv[2] === '--test') {
   assert.equal(wib.format(new Date('2026-12-24T17:00Z')), '2026-12-25');
   for (const [md, expected] of Object.entries({ '01-02':'default', '02-19':'ramadan', '03-20':'ramadan', '03-21':'eid-fitri', '03-22':'eid-fitri', '05-27':'eid-adha', '08-17':'independence', '10-02':'batik', '10-03':'default', '12-15':'national', '12-24':'default', '12-25':'christmas' })) {
@@ -81,14 +90,13 @@ if (process.argv[2] === '--test') {
     '2027-01-05':'isra', '2027-12-26':'isra', '2027-03-28':'easter',
     '2026-06-16':'muharram', '2027-12-24':'default', '2027-12-25':'christmas',
   })) assert.equal(occasion(iso)[0], expected, iso);
+  const rollover = calendarFor(2027);
+  assert.deepEqual(rollover['2028-02-29'], occasion('2028-02-29'));
+  assert.equal(rollover['2027-12-25'][0], 'christmas');
+  assert.equal(rollover['2028-01-01'][0], 'new-year');
   console.log('Calendar checks passed');
 } else if (process.argv[2] === '--preview') {
-  const calendar = {};
-  for (let day = Date.UTC(2026, 0); day < Date.UTC(2028, 0); day += 86400000) {
-    const iso = new Date(day).toISOString().slice(0, 10);
-    calendar[iso] = occasion(iso);
-  }
-  console.log(JSON.stringify(calendar));
+  console.log(JSON.stringify(calendarFor(2026)));
 } else {
   const today = wib.format(new Date());
   let holidays = {};
@@ -99,7 +107,9 @@ if (process.argv[2] === '--test') {
   } catch (error) {
     console.warn('Kalender daring tidak tersedia, memakai kalender lokal:', error.message);
   }
-  const [theme, label] = occasion(today, holidays);
+  const calendar = calendarFor(Number(today.slice(0, 4)), holidays);
+  const [theme, label] = calendar[today];
+  writeFileSync(new URL('./calendar.json', import.meta.url), JSON.stringify(calendar, null, 1) + '\n');
   const root = new URL('../', import.meta.url);
   const banners = readdirSync(root).filter(name => /^zwart-mascots-[a-f0-9]{12}\.svg$/.test(name));
   assert.equal(banners.length, 1, 'Expected one versioned profile banner');
