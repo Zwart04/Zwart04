@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 // Tanggal tetap: https://id.wikipedia.org/wiki/Daftar_hari_penting_di_Indonesia (kontributor Wikipedia, CC BY-SA 4.0; diringkas per tanggal).
 import events from './events.json' with { type: 'json' };
 
@@ -64,12 +65,19 @@ if (process.argv[2] === '--test') {
     console.warn('Kalender daring tidak tersedia, memakai kalender lokal:', error.message);
   }
   const [theme, label] = occasion(today, holidays);
-  const file = new URL('../zwart-hero.svg', import.meta.url);
+  const file = new URL('../zwart-mascots.svg', import.meta.url);
   const svg = readFileSync(file, 'utf8');
   const caption = label.length > 40 ? label.slice(0, 39).replace(/\s+\S*$/, '') + '…' : label;
   const safe = caption.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const updated = svg.replace(/data-theme="[\w-]+"/, `data-theme="${theme}"`)
     .replace(/(<text id="occasion" [^>]*>)[^<]*/, (_, tag) => tag + safe);
   if (updated !== svg) writeFileSync(file, updated);
+  const version = createHash('sha256').update(updated).digest('hex').slice(0, 12);
+  for (const path of ['README.md', 'README.en.md']) {
+    const readme = new URL('../' + path, import.meta.url);
+    const source = readFileSync(readme, 'utf8');
+    const next = source.replace(/zwart-mascots\.svg(?:\?v=[a-f0-9]+)?/, `zwart-mascots.svg?v=${version}`);
+    if (source !== next) writeFileSync(readme, next);
+  }
   console.log(today, theme, label);
 }

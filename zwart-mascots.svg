@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1400" height="420" viewBox="0 0 1400 420" role="img" aria-labelledby="bannerTitle bannerDesc" data-theme="national">
-<title id="bannerTitle">ZWART — Animated AI mascots</title>
-<desc id="bannerDesc">Pixel Claude, Codex, Grok, Gemini, Cursor, Mistral and Hugging Face surround ZWART. A blue DeepSeek whale jumps out of the water below.</desc>
+<title id="bannerTitle">ZWART — Unofficial pixel art inspired by AI companions</title>
+<desc id="bannerDesc">Clawd walks toward ZWART. Codex types, Grok swings, Gemini floats, the Qwen capybara nods and the DeepSeek whale jumps. Pixel companions from Mistral, Meta, Tencent and Hugging Face join them.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#121417"/><stop offset="1" stop-color="#0e1013"/></linearGradient>
   <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e9eaec"/></linearGradient>
@@ -43,7 +43,7 @@
 </defs>
 <style><![CDATA[
   .letter{fill:url(#ink)}
-  .blink,.spark,.hop,.wave,.fin,.ripple,.cube{transform-box:fill-box;transform-origin:center}
+  .blink,.spark,.hop,.wave,.fin,.ripple,.nod{transform-box:fill-box;transform-origin:center}
   .blink{animation:blink 4.7s steps(1) infinite}
   @keyframes blink{94%,98%{transform:scaleY(1)}95%,97%{transform:scaleY(.12)}}
   .hop{animation:hop 5s ease-in-out infinite;transform-origin:bottom}
@@ -61,18 +61,15 @@
   @keyframes float{0%,100%{transform:translate(-10px,0)}50%{transform:translate(12px,-11px)}}
   .spark{animation:shine 3s ease-in-out infinite}
   @keyframes shine{50%{transform:scale(.6) rotate(90deg);opacity:.55}}
-  .cube{animation:tilt 3.6s ease-in-out infinite}
-  @keyframes tilt{30%,65%{transform:none}45%{transform:translate(5px,-7px) rotate(9deg)}}
-  .pointer{animation:click 3.6s ease-in-out infinite}
-  @keyframes click{30%,65%{transform:none}44%,52%{transform:translate(12px,-12px)}}
-  .pulse{animation:pulse 3.6s steps(1) infinite;opacity:0}
-  @keyframes pulse{45%{opacity:1}53%{opacity:0}}
   .whale{animation:breach 5s linear infinite}
   @keyframes breach{
     0%,100%{transform:translate(0,0)}
     14%{transform:translate(-48px,9px) rotate(-19deg)}
-    33%,42%{transform:translate(-94px,132px) rotate(-54deg)}
-    43%,67%{transform:translate(94px,132px) rotate(54deg)}
+    28%{transform:translate(-94px,75px) rotate(-38deg)}
+    34%{transform:translate(-90px,57px) rotate(0)}
+    50%{transform:translate(0,54px) rotate(2deg)}
+    66%{transform:translate(90px,57px) rotate(0)}
+    72%{transform:translate(94px,75px) rotate(38deg)}
     86%{transform:translate(48px,9px) rotate(19deg)}
   }
   .fin{transform-origin:left bottom;animation:flick 1s ease-in-out infinite alternate}
@@ -93,7 +90,7 @@
   [data-theme="christmas"] .swing{animation-duration:4s}
   [data-theme="christmas"] .wave{animation-duration:3s}
   [data-theme="christmas"] .fin{animation-duration:.7s}
-  [data-theme="christmas"] :is(.cube,.pointer,.pulse){animation-duration:3s}
+  [data-theme="christmas"] .nod{animation-duration:3s}
   [data-theme="independence"] .hop{animation-duration:3s}
   [data-theme="batik"] .float{animation-duration:8s}
   .banner-flag{animation:float 4s ease-in-out infinite}
@@ -105,6 +102,21 @@
   :is([data-theme="ramadan"],[data-theme^="eid-"]) .hop{animation-duration:7s}
   [data-theme="christmas"] .spark{animation-duration:2s}
   [data-theme^="eid-"] .wave{animation-duration:2.8s}
+  .walk{animation:walk 7s ease-in-out infinite}
+  @keyframes walk{0%,100%{transform:translateX(-32px)}40%,60%{transform:translateX(12px)}}
+  .feet{animation:step .54s steps(2) infinite}
+  @keyframes step{50%{transform:translateY(-5px)}}
+  .front{animation:front 7s steps(1) infinite}
+  .side{animation:side 7s steps(1) infinite;opacity:0}
+  @keyframes front{61%{opacity:0}94%{opacity:1}}
+  @keyframes side{61%{opacity:1}94%{opacity:0}}
+  .nod{animation:nod 4s ease-in-out infinite;transform-origin:bottom}
+  #tencent .nod{animation-delay:-2s}
+  @keyframes nod{0%,50%,90%,100%{transform:none}60%,80%{transform:rotate(4deg)}70%{transform:rotate(-3deg)}}
+  .glint{transform-box:fill-box;transform-origin:center;animation:glint 6s ease-in-out infinite}
+  @keyframes glint{0%,45%,63%,100%{transform:scale(0)}53%{transform:scale(1.3) rotate(90deg)}}
+  .lift{animation:lift 3.8s ease-in-out infinite}
+  @keyframes lift{50%{transform:translateY(-8px)}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 ]]></style>
 <g clip-path="url(#clip)">
@@ -115,7 +127,7 @@
     <g class="banner-flag"><path stroke="#bcc4d0" stroke-width="5" d="M112 224V87"/><path fill="url(#flag)" d="M114 87h83v54h-83z"/></g>
   </g>
   <path class="batik" fill="url(#kawung)" d="M0 0h26v420H0zm1374 0h26v420h-26z"/>
-  <text id="occasion" x="40" y="382" fill="#d1dae8" font-family="sans-serif" font-size="18">Hari Juang TNI AD</text>
+  <text id="occasion" x="52" y="393" fill="#9caabb" font-family="sans-serif" font-size="16">Hari Juang TNI AD</text>
 </g>
 <g class="winter">
   <rect width="1400" height="420" fill="#123755" opacity=".44"/>
@@ -141,56 +153,112 @@
 <g transform="translate(825.23 294)"><g class="letter l4"><path transform="scale(0.1245117 -0.1245117)" d="M96 0H456V495H688L931 0H1311L1025 568C1181 649 1272 795 1272 986C1272 1295 1055 1490 710 1490H96ZM456 778V1195H685C830 1195 920 1113 920 986C920 860 830 778 686 778Z"/></g></g>
 <g transform="translate(988.95 294)"><g class="letter l5"><path transform="scale(0.1245117 -0.1245117)" d="M42 1184H481V0H841V1184H1279V1490H42Z"/></g></g>
 </g>
-<g id="claude" transform="translate(106 245)">
+<g id="claude" transform="translate(78 210)">
   <title>Claude Code · Clawd</title>
-  <g class="hop" fill="#df805e">
-    <path d="M12 0h72v19h12v17H84v13h-6v16h-8V49h-8v16h-8V49H42v16h-8V49h-8v16h-8V49h-6V36H0V19h12z"/>
-    <path class="blink" fill="#1a1716" d="M24 13h7v15h-7zm41 0h7v15h-7z"/>
-    <use class="winter" xlink:href="#hat" x="49"/><use class="winter" xlink:href="#scarf" transform="translate(48 36) scale(1.5 1)"/>
-    <use class="festive" xlink:href="#sarong" transform="translate(48 34) scale(1.64 1.2)"/>
+  <g class="walk" fill="#d97757">
+    <g class="front">
+      <path d="M22 0h88v22h22v22h-22v22H22V44H0V22h22z"/>
+      <path class="blink" fill="#140e0b" d="M33 11h11v11H33zm55 0h11v11H88z"/>
+      <path class="feet" d="M22 60h11v28H22zm55 0h11v28H77z"/>
+      <path class="feet" style="animation-delay:-.27s" d="M44 60h11v28H44zm55 0h11v28H99z"/>
+    </g>
+    <g class="side">
+      <path d="M22 0h88v66H22V55H0V28h22z"/>
+      <path fill="#b95f44" d="M88 0h4v66h-4z"/>
+      <path fill="#140e0b" d="M22 16h11v11H22zm44 0h11v11H66z"/>
+      <path class="feet" d="M22 60h11v11h6v11H28V71h-6zm55 0h11v11h6v11H83V71h-6z"/>
+      <path class="feet" style="animation-delay:-.27s" d="M44 60h11v11h6v11H50V71h-6zm55 0h11v11h6v11h-11V71h-6z"/>
+    </g>
+    <use class="winter" xlink:href="#hat" x="66"/>
+    <use class="winter" xlink:href="#scarf" transform="translate(66 46) scale(1.83 1)"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(66 54) scale(2 .75)"/>
   </g>
 </g>
-<g id="mistral" transform="translate(266 48)">
-  <title>Mistral AI</title>
-  <g class="hop" style="animation-delay:-2.5s">
-    <path fill="#ffdb52" d="M0 0h12v12H0zm48 0h12v12H48z"/>
-    <path fill="#ffac36" d="M0 12h24v12H0zm36 0h24v12H36z"/>
-    <path fill="#ff8128" d="M0 24h60v12H0z"/>
-    <path fill="#ff5526" d="M0 36h12v12H0zm24 0h12v12H24zm24 0h12v12H48z"/>
-    <path fill="#ed3729" d="M-12 48h36v12h-36zm48 0h36v12H36z"/>
-    <use class="winter" xlink:href="#hat" transform="translate(7 0) scale(.76)"/>
-    <use class="festive" xlink:href="#sarong" transform="translate(30 41) scale(1.36 .65)"/>
+<g id="muse" transform="translate(93 47)">
+  <title>Meta · Muse</title>
+  <g class="float">
+    <g transform="scale(5)">
+      <path fill="#8edafc" d="M6 0h1v1h-1zM9 0h1v1h-1zM4 1h8v1h-8zM2 2h2v1h-2zM8 2h1v1h-1zM11 2h3v1h-3zM3 3h1v1h-1zM5 3h8v1h-8zM2 4h12v1h-12zM1 5h4v1h-4zM6 5h4v1h-4zM11 5h4v1h-4zM2 6h3v1h-3zM6 6h4v1h-4zM11 6h3v1h-3zM1 7h2v1h-2zM6 7h4v1h-4zM13 7h2v1h-2zM2 8h4v1h-4zM10 8h4v1h-4zM1 9h14v1h-14zM2 10h1v1h-1zM5 10h6v1h-6zM13 10h1v1h-1zM3 11h1v1h-1zM6 11h4v1h-4zM12 11h1v1h-1z"/>
+      <path fill="#f5fbff" d="M4 2h4v1h-4zM9 2h2v1h-2zM4 3h1v1h-1z"/>
+      <path fill="#202033" d="M5 5h1v1h-1zM10 5h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM6 8h4v1h-4z"/>
+      <path fill="#ff9890" d="M3 7h3v1h-3zM10 7h3v1h-3z"/>
+      <path fill="#477fde" d="M3 10h2v1h-2zM11 10h2v1h-2zM4 11h2v1h-2zM10 11h2v1h-2zM4 12h8v1h-8zM4 13h2v1h-2zM10 13h2v1h-2z"/>
+    </g>
+    <use class="winter" xlink:href="#hat" x="40" y="9"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(40 55) scale(0.625 .58)"/>
+  </g>
+</g>
+<g id="qwen" transform="translate(923 308)">
+  <title>Qwen · Capybara</title>
+  <g class="nod">
+    <g transform="scale(6)">
+      <path fill="#ff9846" d="M7 0h2v1h-2zM6 1h1v1h-1zM9 1h1v1h-1zM7 2h2v1h-2z"/>
+      <path fill="#ffcf58" d="M7 1h2v1h-2z"/>
+      <path fill="#70443a" d="M3 2h2v1h-2zM11 2h2v1h-2zM3 3h1v1h-1zM5 3h1v1h-1zM11 3h1v1h-1zM9 7h6v1h-6zM8 8h1v1h-1zM14 8h1v1h-1zM8 9h1v1h-1zM14 9h1v1h-1zM8 10h3v1h-3zM12 10h3v1h-3zM3 14h2v1h-2zM10 14h2v1h-2z"/>
+      <path fill="#b47c50" d="M4 3h1v1h-1zM6 3h5v1h-5zM12 3h1v1h-1zM4 4h1v1h-1zM12 4h1v1h-1zM3 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM2 8h1v1h-1zM2 9h1v1h-1zM2 10h2v1h-2zM2 11h2v1h-2zM13 11h1v1h-1zM3 12h3v1h-3zM11 12h2v1h-2zM4 13h8v1h-8z"/>
+      <path fill="#f1ae72" d="M5 4h7v1h-7zM4 5h9v1h-9zM3 6h7v1h-7zM11 6h2v1h-2zM3 7h2v1h-2zM6 7h3v1h-3zM3 8h5v1h-5zM3 9h2v1h-2zM6 9h2v1h-2zM4 10h4v1h-4zM4 11h9v1h-9zM6 12h5v1h-5z"/>
+      <path fill="#202033" d="M10 6h1v1h-1zM5 7h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM11 10h1v1h-1z"/>
+      <path fill="#ae6240" d="M9 8h2v1h-2zM12 8h1v1h-1zM9 9h5v1h-5zM2 12h1v1h-1zM2 13h2v1h-2zM12 13h1v1h-1z"/>
+      <path fill="#ff9890" d="M5 9h1v1h-1z"/>
+    </g>
+    <use class="winter" xlink:href="#hat" x="48" y="9"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(48 66) scale(0.75 .58)"/>
+  </g>
+</g>
+<g id="mistral" transform="translate(249 24)">
+  <title>Mistral · Le Chat</title>
+  <g class="hop">
+    <g transform="scale(6)">
+      <path fill="#d95338" d="M2 0h2v1h-2zM12 0h2v1h-2zM2 1h1v1h-1zM4 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM2 2h1v1h-1zM5 2h6v1h-6zM13 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h2v1h-2zM12 8h2v1h-2zM3 9h2v1h-2zM11 9h2v1h-2zM15 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM4 12h1v1h-1zM11 12h4v1h-4zM4 13h3v1h-3zM9 13h3v1h-3zM14 13h1v1h-1z"/>
+      <path fill="#ff9846" d="M3 1h1v1h-1zM12 1h1v1h-1zM3 2h2v1h-2zM11 2h2v1h-2zM3 3h10v1h-10zM3 4h3v1h-3zM7 4h3v1h-3zM11 4h2v1h-2zM3 5h1v1h-1zM5 5h6v1h-6zM12 5h1v1h-1zM3 6h1v1h-1zM5 6h2v1h-2zM8 6h2v1h-2zM12 6h1v1h-1zM3 7h2v1h-2zM12 7h1v1h-1zM4 8h1v1h-1zM5 9h6v1h-6zM5 10h2v1h-2zM10 10h1v1h-1zM15 10h1v1h-1zM5 11h2v1h-2zM10 11h1v1h-1zM15 11h1v1h-1zM5 12h1v1h-1zM10 12h1v1h-1zM15 12h1v1h-1zM12 13h2v1h-2z"/>
+      <path fill="#ae6240" d="M6 4h1v1h-1zM10 4h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1z"/>
+      <path fill="#202033" d="M4 5h1v1h-1zM11 5h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM8 7h1v1h-1zM7 8h3v1h-3z"/>
+      <path fill="#fff6dd" d="M7 6h1v1h-1zM10 6h1v1h-1zM5 7h3v1h-3zM9 7h3v1h-3zM5 8h2v1h-2zM10 8h2v1h-2zM7 10h3v1h-3zM7 11h3v1h-3zM7 12h2v1h-2z"/>
+    </g>
+    <use class="winter" xlink:href="#hat" x="48" y="9"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(48 66) scale(0.75 .58)"/>
   </g>
 </g>
 <g id="codex" transform="translate(477 34)">
-  <title>Codex</title>
+  <title>OpenAI · Codex coding companion</title>
   <path fill="#75afff" d="M16 58C-4 58-5 30 7 24Q4 8 23 8Q35-5 48 6Q68 2 70 20C85 26 80 53 65 56Q57 70 40 62Q20 70 16 58"/>
   <rect fill="#11284a" x="14" y="21" width="51" height="32" rx="9"/>
   <use class="winter" xlink:href="#hat" x="40" y="7"/>
   <use class="festive" xlink:href="#sarong" transform="translate(40 53) scale(1.25 .88)"/>
   <path stroke="#adf4ff" stroke-width="4" fill="none" d="m23 31 8 7-8 7"/>
   <path class="caret" fill="#adf4ff" d="M39 43h14v4H39z"/>
-  <path fill="#627895" d="M-4 67h88v7H-4z"/>
+  <path fill="#677e9e" d="M-5 59H85l6 10v5H-11v-5z"/>
+  <path fill="#96e2ff" d="M-6 69h91v3H-6z"/>
+  <path class="glint" fill="#7bcbff" d="M91 21h5v8h8v5h-8v8h-5v-8h-8v-5h8z"/>
   <path class="key" fill="#b3d5ff" d="M12 56h19v10H12z"/>
   <path class="key other" fill="#b3d5ff" d="M48 56h19v10H48z"/>
 </g>
-<g id="grok" transform="translate(743 0)">
-  <title>Grok</title>
+<g id="grok" transform="translate(740 0)">
+  <title>Grok · Red panda</title>
   <g class="swing">
-    <path stroke="#919ead" stroke-width="3" d="M0 0v33"/>
-    <path fill="#f3f5fa" d="M-9 69 36 24Q24 42 27 53A28 28 0 0 1-16 84L-7 80A21 21 0 0 0 20 53Q19 50 16 52ZM9 51-36 96Q-24 78-27 67A28 28 0 0 1 16 36L7 40A21 21 0 0 0-20 67Q-19 70-16 68Z"/>
-    <use class="winter" xlink:href="#hat" transform="translate(-5 35) scale(.8)"/>
-    <use class="festive" xlink:href="#sarong" transform="translate(0 81) scale(.85)"/>
+    <path stroke="#969caa" stroke-width="3" d="M0 0-32 72"/>
+    <g transform="translate(-40 24) scale(5)">
+      <path fill="#202033" d="M2 0h2v1h-2zM12 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM11 1h1v1h-1zM14 1h1v1h-1zM1 2h1v1h-1zM4 2h8v1h-8zM14 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM5 6h2v1h-2zM10 6h2v1h-2zM14 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM2 8h1v1h-1zM7 8h2v1h-2zM13 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM2 10h3v1h-3zM11 10h3v1h-3zM1 11h2v1h-2zM4 11h1v1h-1zM11 11h1v1h-1zM13 11h2v1h-2zM4 12h8v1h-8zM4 13h3v1h-3zM9 13h3v1h-3z"/>
+      <path fill="#fff6dd" d="M2 1h2v1h-2zM12 1h2v1h-2zM2 2h1v1h-1zM13 2h1v1h-1zM5 4h2v1h-2zM10 4h2v1h-2zM4 5h2v1h-2zM12 5h2v1h-2zM4 6h1v1h-1zM7 6h3v1h-3zM12 6h1v1h-1zM3 7h2v1h-2zM6 7h5v1h-5zM12 7h2v1h-2zM4 8h3v1h-3zM9 8h3v1h-3zM6 9h4v1h-4z"/>
+      <path fill="#d95338" d="M3 2h1v1h-1zM12 2h1v1h-1zM3 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM10 5h2v1h-2zM2 6h1v1h-1zM2 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM4 9h2v1h-2zM10 9h2v1h-2zM5 10h6v1h-6zM5 11h6v1h-6z"/>
+      <path fill="#ff9846" d="M4 3h8v1h-8zM3 4h2v1h-2zM7 4h3v1h-3zM12 4h1v1h-1zM3 5h1v1h-1zM7 5h3v1h-3zM3 6h1v1h-1zM13 6h1v1h-1z"/>
+    </g>
+    <use class="winter" xlink:href="#hat" y="34"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(0 78) scale(.8 .6)"/>
   </g>
 </g>
-<g id="gemini" transform="translate(1020 28)">
-  <title>Gemini</title>
-  <g class="float">
-    <path fill="url(#star)" d="M35 0Q39 32 70 35 39 39 35 70 31 39 0 35 31 31 35 0"/>
-    <path class="spark" fill="#97d2ff" d="M81 0h5v9h9v5h-9v9h-5v-9h-9V9h9z"/>
-    <path class="spark" style="animation-delay:-1.5s" fill="#bea4ff" d="M-9 50h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/>
-    <use class="winter" xlink:href="#hat" transform="translate(35 10) scale(.7)"/>
-    <use class="festive" xlink:href="#sarong" transform="translate(35 50) scale(.7)"/>
+<g id="gemini" transform="translate(1004 21)">
+  <path class="spark" fill="url(#star)" d="M103 3Q106 19 121 21Q106 24 103 39Q99 24 85 21Q99 19 103 3"/>
+  <title>Google · Gemini Mini (pixel interpretation)</title>
+  <g class="lift">
+    <g transform="scale(6)">
+      <path fill="#8edafc" d="M6 0h4v1h-4zM4 1h8v1h-8zM3 2h2v1h-2zM10 2h3v1h-3zM2 3h2v1h-2zM10 3h4v1h-4zM2 4h1v1h-1zM11 4h3v1h-3zM1 5h2v1h-2zM12 5h3v1h-3zM1 6h2v1h-2zM12 6h3v1h-3zM1 7h2v1h-2zM12 7h3v1h-3zM1 8h2v1h-2zM4 8h2v1h-2zM10 8h5v1h-5zM2 9h12v1h-12zM4 10h8v1h-8z"/>
+      <path fill="#f5fbff" d="M5 2h5v1h-5zM4 3h6v1h-6zM3 4h8v1h-8zM3 5h2v1h-2zM7 5h2v1h-2zM11 5h1v1h-1zM3 6h2v1h-2zM7 6h2v1h-2zM11 6h1v1h-1zM3 7h2v1h-2zM7 7h2v1h-2zM11 7h1v1h-1zM3 8h1v1h-1zM6 8h4v1h-4z"/>
+      <path fill="#202033" d="M5 5h2v1h-2zM9 5h2v1h-2zM5 6h2v1h-2zM9 6h2v1h-2zM5 7h2v1h-2zM9 7h2v1h-2z"/>
+      <path fill="#477fde" d="M2 10h2v1h-2zM12 10h2v1h-2zM3 11h10v1h-10zM4 12h2v1h-2zM10 12h2v1h-2z"/>
+    </g>
+    <use class="winter" xlink:href="#hat" x="48" y="9"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(48 66) scale(0.75 .58)"/>
   </g>
 </g>
 <g id="hugging-face" transform="translate(1210 82)">
@@ -206,24 +274,25 @@
     <g transform="translate(76 0) scale(-1 1)"><path class="wave" d="M-5 60V39h6v9h5V35h6v12h5V38h6v16h5v-5h6v11h-6v8H3v-8z"/></g>
   </g>
 </g>
-<g id="cursor" transform="translate(1188 251)">
-  <title>Cursor</title>
-  <g class="cube">
-    <path fill="#f2f4f7" d="M0 18 32 0l32 18v37L32 74 0 55z"/>
-    <path fill="#aab8c9" d="m0 18 32 19v37L0 55z"/>
-    <path fill="#505b69" d="M32 37 64 18v37L32 74z"/>
-    <path fill="#11151b" d="M5 21h53L32 67V37z"/>
-    <use class="winter" xlink:href="#hat" x="32" y="8"/>
-    <use class="festive" xlink:href="#sarong" x="32" y="58"/>
+<g id="tencent" transform="translate(1186 232)">
+  <title>Tencent · Penguin (company mascot)</title>
+  <g class="nod">
+    <g transform="scale(7)">
+      <path fill="#202033" d="M5 0h6v1h-6zM4 1h8v1h-8zM3 2h2v1h-2zM7 2h2v1h-2zM11 2h2v1h-2zM3 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM3 4h1v1h-1zM12 4h1v1h-1zM3 5h2v1h-2zM11 5h2v1h-2zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h2v1h-2zM11 7h3v1h-3zM1 8h3v1h-3zM12 8h3v1h-3zM1 9h3v1h-3zM12 9h3v1h-3zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h2v1h-2zM11 11h2v1h-2zM4 12h8v1h-8z"/>
+      <path fill="#fff6dd" d="M5 2h2v1h-2zM9 2h2v1h-2zM4 3h1v1h-1zM7 3h1v1h-1zM11 3h1v1h-1zM4 4h2v1h-2zM10 4h2v1h-2zM5 5h2v1h-2zM9 5h2v1h-2zM4 8h4v1h-4zM10 8h2v1h-2zM4 9h4v1h-4zM10 9h2v1h-2zM4 10h8v1h-8zM5 11h6v1h-6z"/>
+      <path fill="#f5fbff" d="M5 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1z"/>
+      <path fill="#ffcf58" d="M6 4h4v1h-4zM7 5h2v1h-2zM3 13h3v1h-3zM10 13h3v1h-3z"/>
+      <path fill="#7de3bb" d="M3 6h10v1h-10zM4 7h7v1h-7zM8 8h2v1h-2zM8 9h2v1h-2z"/>
+    </g>
+    <use class="winter" xlink:href="#hat" x="56" y="9"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(56 77) scale(0.875 .58)"/>
   </g>
-  <path class="pointer" fill="#f2f4f7" d="M82 24v31l8-7 7 14 7-4-7-14 12-1z"/>
-  <path class="pulse" stroke="#97ddff" stroke-width="4" d="M94 3v-9M104 6l7-7M106 15h10"/>
 </g>
 <g id="deepseek">
   <title>DeepSeek</title>
   <g clip-path="url(#surface)">
     <g transform="translate(700 346)">
-      <g class="whale" fill="#4989ff">
+      <g class="whale" fill="#427fff">
         <path class="fin" d="M38 0v-13H28v-13h14v5h7v5h6v-7h8v-5h14v12h-7v6H59V1z"/>
         <path d="M-62-9h7v-7h12v-6h31v6H0v6h8v6h8v5h14v-5h9v-8h14V5h-7v8h-9v7H25v6H11v5h-38v-5h-14v-6h-9v-8h-7V3h-5z"/>
         <path fill="#e0f4ff" d="M-57 2h12v6h12v5h14v5H1v4h16v4h-6v5h-38v-5h-14v-6h-9v-8h-7z"/>
