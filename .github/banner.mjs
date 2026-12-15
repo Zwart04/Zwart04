@@ -1,0 +1,75 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+// Tanggal tetap: https://id.wikipedia.org/wiki/Daftar_hari_penting_di_Indonesia (kontributor Wikipedia, CC BY-SA 4.0; diringkas per tanggal).
+import events from './events.json' with { type: 'json' };
+
+const wib = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Jakarta' });
+const hijri = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', { timeZone: 'Asia/Jakarta', month: 'numeric', day: 'numeric' });
+const special = { '08-17': 'independence', '10-02': 'batik', '12-25': 'christmas' };
+// Penetapan Indonesia mengesampingkan perkiraan kalender Hijriah.
+const dates = {
+  2026: { start: '02-19', fitri: '03-21', adha: '05-27' },
+  2027: { start: '02-08', fitri: '03-10', adha: '05-17' },
+};
+const weekly = {
+  '01-0-last': 'Hari Kusta Internasional', '03-6-last': 'Earth Hour',
+  '05-0-2': 'Hari Ibu Internasional', '06-0-3': 'Hari Ayah Internasional',
+  '10-1-1': 'Hari Habitat Sedunia', '10-4-2': 'Hari Penglihatan Sedunia',
+};
+
+function occasion(iso, holidays = {}) {
+  const date = new Date(iso + 'T00:00:00Z');
+  const md = iso.slice(5);
+  if (special[md]) return [special[md], events[md][0]];
+  const local = dates[iso.slice(0, 4)];
+  const [month, day] = hijri.format(date).split('/').map(Number);
+  const holiday = holidays[iso];
+  const name = holiday?.holiday === true && Array.isArray(holiday.summary) && holiday.summary.find(s => typeof s === 'string' && !/cuti bersama|joint holiday/i.test(s));
+  if (local) {
+    if (md === local.adha) return ['eid-adha', 'Iduladha'];
+    if (md === local.fitri || new Date(+date - 86400000).toISOString().slice(5, 10) === local.fitri) return ['eid-fitri', 'Idulfitri'];
+    if (md >= local.start && md < local.fitri) return ['ramadan', 'Ramadan'];
+  } else {
+    if (name && /idul fitri/i.test(name)) return ['eid-fitri', 'Idulfitri'];
+    if (name && /idul adha/i.test(name)) return ['eid-adha', 'Iduladha'];
+    if (month === 10 && day <= 2) return ['eid-fitri', 'Idulfitri'];
+    if (month === 12 && day === 10) return ['eid-adha', 'Iduladha'];
+    if (month === 9) return ['ramadan', 'Ramadan'];
+  }
+  const weekday = `${md.slice(0, 2)}-${date.getUTCDay()}-`;
+  const last = new Date(+date + 7 * 86400000).getUTCMonth() !== date.getUTCMonth();
+  const movable = ['Isra Mikraj', 'Tahun Baru Imlek', 'Hari Suci Nyepi', 'Wafat Isa Almasih', 'Hari Paskah', 'Kenaikan Isa Al Masih', 'Hari Raya Waisak', 'Tahun Baru Hijriah', 'Maulid Nabi Muhammad'];
+  const label = (name && movable.find(title => name.includes(title))) || events[md]?.[0]
+    || weekly[weekday + Math.ceil(date.getUTCDate() / 7)] || (last && weekly[weekday + 'last']);
+  return label ? ['national', label] : ['default', ''];
+}
+
+if (process.argv[2] === '--test') {
+  assert.equal(wib.format(new Date('2026-12-24T17:00Z')), '2026-12-25');
+  for (const [md, expected] of Object.entries({ '01-02':'default', '02-19':'ramadan', '03-20':'ramadan', '03-21':'eid-fitri', '03-22':'eid-fitri', '05-27':'eid-adha', '08-17':'independence', '10-02':'batik', '10-03':'default', '12-15':'national', '12-24':'default', '12-25':'christmas' })) {
+    assert.equal(occasion('2026-' + md)[0], expected, md);
+  }
+  assert.equal(occasion('2026-12-24', {'2026-12-24':{holiday:true,summary:['Cuti Bersama Natal']}})[0], 'default');
+  assert.equal(occasion('2026-12-23', {'2026-12-23':{holiday:true,summary:['<script/>']}})[0], 'default');
+  assert.equal(occasion('2026-02-17', {'2026-02-17':{holiday:true,summary:['Tahun Baru Imlek']}})[1], 'Tahun Baru Imlek');
+  console.log('Calendar checks passed');
+} else {
+  const today = wib.format(new Date());
+  let holidays = {};
+  try {
+    const response = await fetch('https://raw.githubusercontent.com/guangrei/APIHariLibur_V2/main/calendar.json', {signal: AbortSignal.timeout(8000)});
+    if (!response.ok) throw Error(`HTTP ${response.status}`);
+    holidays = await response.json();
+  } catch (error) {
+    console.warn('Kalender daring tidak tersedia, memakai kalender lokal:', error.message);
+  }
+  const [theme, label] = occasion(today, holidays);
+  const file = new URL('../zwart-hero.svg', import.meta.url);
+  const svg = readFileSync(file, 'utf8');
+  const caption = label.length > 40 ? label.slice(0, 39).replace(/\s+\S*$/, '') + '…' : label;
+  const safe = caption.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const updated = svg.replace(/data-theme="[\w-]+"/, `data-theme="${theme}"`)
+    .replace(/(<text id="occasion" [^>]*>)[^<]*/, (_, tag) => tag + safe);
+  if (updated !== svg) writeFileSync(file, updated);
+  console.log(today, theme, label);
+}
