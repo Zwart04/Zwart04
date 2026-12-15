@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1400" height="420" viewBox="0 0 1400 420" role="img" aria-labelledby="bannerTitle bannerDesc" data-theme="national">
 <title id="bannerTitle">ZWART — Unofficial pixel art inspired by AI companions</title>
-<desc id="bannerDesc">Clawd climbs the Z. Codex types, Gemini streaks across the sky, Muse builds a heart, MiniMax pulses with music, Qwen peeks out and DeepSeek jumps.</desc>
+<desc id="bannerDesc">Kimi cycles through lunar phases. Clawd climbs the Z, Codex types, Gemini strikes the A, Grok Bot scans the sky, Mistral chases a spark, Muse builds a heart, MiniMax pulses, Qwen peeks out and DeepSeek jumps.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#121417"/><stop offset="1" stop-color="#0e1013"/></linearGradient>
   <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e9eaec"/></linearGradient>
@@ -21,6 +21,11 @@
     <path fill="#ffdb93" d="M6 6Q-3 6 1 1Q6-3 6 6Q6-3 11 1Q15 6 6 6Q15 6 11 11Q6 15 6 6Q6 15 1 11Q-3 6 6 6"/>
   </pattern>
   <linearGradient id="flag" x2="0" y2="1"><stop offset=".5" stop-color="#ed3545"/><stop offset=".5" stop-color="#fff"/></linearGradient>
+  <g id="band">
+    <path fill="#f64a4e" d="M-30 0h60v6h-60zM-30 3h-8v-5h-8v7h8v4h8z"/>
+    <path fill="#fff" d="M-30 6h60v6h-60zM-30 9h-8v5h-7v6h10v-5h5z"/>
+  </g>
+  <path id="sparkle" d="M-3-11h6v8h8v6H3v8h-6V3h-8v-6h8z"/>
   <g id="sarong">
     <path fill="#169883" d="M-22 0h44v16h-44z"/>
     <path fill="#095d5c" d="M-22 5h44v4h-44zM-15 0h5v16h-5zM6 0h5v16H6z"/>
@@ -43,6 +48,13 @@
 </defs>
 <style><![CDATA[
   .letter{fill:url(#ink)}
+  .moon{animation:moonfloat 12s steps(12) infinite}
+  @keyframes moonfloat{50%{transform:translate(12px,-9px)}}
+  .moonlight{animation:phase 12s steps(6) infinite;transform:scaleX(.18)}
+  @keyframes phase{0%,100%{transform:scaleX(.18)}40%,60%{transform:scaleX(1)}}
+  .satellite{animation:orbit 6s steps(14) infinite}
+  @keyframes orbit{0%,100%{transform:translate(-40px,8px)}25%{transform:translate(-8px,-38px)}50%{transform:translate(40px,-8px)}75%{transform:translate(8px,38px)}}
+  [data-theme="nyepi"] #kimi *{animation:none}
   #claude,#codex,#gemini,#muse,#deepseek,.winter,.festive,.national{shape-rendering:crispEdges}
   .blink,.spark,.fin,.ripple,.heart,.plush,.think{transform-box:fill-box;transform-origin:center}
   .blink{animation:blink 4.7s steps(1) infinite}
@@ -85,28 +97,33 @@
   @keyframes third{0%,39%{stroke-dashoffset:40}60%,64%{stroke-dashoffset:0}65%,100%{stroke-dashoffset:40}}
   .success{opacity:0;animation:success 8s steps(1) infinite}
   @keyframes success{66%,94%{opacity:1}95%{opacity:0}}
-  .flight{animation:comet 12s linear infinite}
+  .flight{animation:comet 9s linear infinite}
   @keyframes comet{
-    0%,100%{transform:translate(0,0)}
-    15%{transform:translate(-24px,-8px) scale(.78)}
-    20%{transform:translate(24px,-14px) scale(.65)}
-    35%{transform:translate(-280px,31px) scale(.55)}
-    38%{transform:translate(-280px,31px) scale(.15)}
-    44%{transform:translate(-280px,0) scale(.82)}
-    58%{transform:translate(-245px,7px) scale(.66)}
-    70%{transform:translate(-118px,-19px) scale(.45)}
-    83%{transform:translate(88px,26px) scale(.68)}
-    91%{transform:translate(25px,-3px) scale(.9)}
+    0%,8%{transform:translate(270px,-224px) scale(.65)}
+    26%{transform:translate(-74px,-35px) scale(.82)}
+    32%{transform:translate(-264px,55px) scale(.68)}
+    33%{transform:translate(-264px,55px) scale(.08)}
+    36%{transform:translate(-264px,55px) scale(0)}
+    44%{transform:translate(-264px,-2px) scale(.9)}
+    56%{transform:translate(-198px,4px) scale(.68)}
+    70%{transform:translate(-34px,-6px) scale(1)}
+    80%{transform:translate(40px,0) scale(.75)}
+    90%,100%{transform:translate(165px,-145px) scale(.3)}
   }
-  .trail{animation:trail 12s linear infinite;opacity:0}
-  @keyframes trail{20%,36%,70%,85%{opacity:0}24%,33%{opacity:1;transform:scale(1)}69%,71%{transform:scale(-1,1)}74%,81%{opacity:.9;transform:scale(-1,1)}}
-  .burst{animation:burst 12s steps(5) infinite;opacity:0}
-  @keyframes burst{35%{opacity:0;transform:scale(.3)}37%{opacity:1}45%{opacity:0;transform:scale(1.35)}}
+  .trail{animation:trail 9s linear infinite;opacity:0;transform:rotate(-18deg) scale(1.65,1.3)}
+  .flight{transform:translate(-180px,0)}
+  @keyframes trail{15%,33%{opacity:0}20%,31%{opacity:1;transform:rotate(-18deg) scale(1.65,1.3)}}
+  .burst{animation:burst 9s steps(7) infinite;opacity:0}
+  @keyframes burst{31%{opacity:0;transform:scale(.12)}33%{opacity:1;transform:scale(1.1)}37%{opacity:.9;transform:scale(1.65,1.4)}44%{opacity:0;transform:scale(2.2,1.8)}}
+  #zwart-wordmark{animation:impact 9s steps(2) infinite}
+  @keyframes impact{31%,37%{transform:none}32%{transform:translateY(6px)}33%{transform:translate(-3px,-2px)}34%{transform:translate(3px,2px)}35%{transform:translateX(-2px)}}
+  .l3{animation:flash 9s steps(1) infinite}
+  @keyframes flash{32%{fill:#a8caff}34%{fill:#d3bcff}37%{fill:url(#ink)}}
   .bar{transform-box:fill-box;transform-origin:center;animation:beatbar 1.6s steps(5) infinite}
   @keyframes beatbar{0%,100%{transform:scaleY(.25)}18%{transform:scaleY(.97)}35%{transform:scaleY(.45)}55%{transform:scaleY(.74)}68%{transform:scaleY(.18)}82%{transform:scaleY(1)}}
   .note{animation:music 4.8s steps(12) infinite;opacity:0}
   @keyframes music{0%,32%{opacity:0;translate:0 0}43%,73%{opacity:1}89%,100%{opacity:0;translate:36px -43px}}
-  .peek{animation:peek 18s ease-in-out infinite;transform:translateY(80px)}
+  .peek{animation:peek 18s ease-in-out infinite}
   @keyframes peek{0%,44%,90%,100%{transform:translateY(80px)}50%,59%{transform:translateY(28px)}66%,80%{transform:none}85%{transform:translateY(10px)}}
   .orange{animation:toss 18s ease-in-out infinite}
   @keyframes toss{0%,66%,79%,100%{translate:0 0}72%{translate:5px -34px}76%{translate:0 3px}}
@@ -151,9 +168,11 @@
   .ripple{animation:spread 2.5s ease-out infinite}
   @keyframes spread{from{transform:scaleX(.4)}to{transform:scaleX(1.2);opacity:0}}
   .winter,.festive,.eid,.national,.batik,.independence{display:none}
-  [data-theme="national"],[data-theme="independence"]{--fabric:url(#flag)}
+  .headband{display:none}
   [data-theme="batik"]{--fabric:url(#kawung)}
-  :is([data-theme="national"],[data-theme="independence"],[data-theme="batik"]) :is(.national,use.festive),[data-theme="batik"] .batik,[data-theme="independence"] .independence{display:inline}
+  :is([data-theme="national"],[data-theme="independence"],[data-theme="pancasila"]) .headband,
+  :is([data-theme="national"],[data-theme="independence"],[data-theme="batik"]) .national,
+  [data-theme="batik"] :is(.batik,use.festive),[data-theme="independence"] .independence{display:inline}
   .banner-flag{animation:raise 7s ease-in-out infinite}
   @keyframes raise{0%,100%{translate:0 30px}45%,76%{translate:0 -26px}}
   [data-theme="christmas"] .winter,:is([data-theme="ramadan"],[data-theme^="eid-"]) .festive,[data-theme^="eid-"] .eid{display:inline}
@@ -175,7 +194,48 @@
   @keyframes bow{30%,45%{transform:scaleY(.81)}60%{transform:translateY(-12px)}}
   [data-theme="christmas"] .heart{animation-name:snowheart}
   @keyframes snowheart{0%,65%{transform:none}92%,100%{transform:translate(-42px,-88px) scale(.5)}}
-  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  .drone{animation:drone 9s steps(18) infinite}
+  @keyframes drone{0%,100%{transform:none}18%{transform:translate(13px,-20px)}32%{transform:translate(37px,-13px)}34%{transform:translate(-5px,10px)}63%{transform:translate(24px,22px)}80%{transform:translate(-3px,10px)}}
+  .beam{opacity:0;animation:scan 9s steps(12) infinite;transform-origin:55px 31px}
+  @keyframes scan{0%,32%,85%,100%{opacity:0}45%{opacity:.72;transform:rotate(-25deg)}72%{opacity:.35;transform:rotate(23deg)}}
+  .thrust{animation:engine .45s steps(2) infinite}
+  @keyframes engine{50%{transform:translateY(5px);opacity:.36}}
+  .cat{animation:pounce 9s steps(9) infinite}
+  @keyframes pounce{0%,35%,100%{transform:none}41%{transform:translate(6px,7px)}46%{transform:translate(-18px,-23px)}51%{transform:translate(-48px,0)}57%{transform:translate(-51px,-6px)}64%{transform:translate(-44px,0)}78%{transform:translate(-15px,-10px)}85%{transform:none}}
+  .tail{animation:tail 1.8s steps(6) infinite;transform-origin:58px 47px}
+  @keyframes tail{50%{transform:rotate(35deg)}}
+  .mote{animation:chase 9s linear infinite;opacity:0}
+  @keyframes chase{32%{opacity:0;transform:translate(-487px,-230px)}34%{opacity:1;transform:translate(-350px,-281px)}40%{transform:translate(-54px,-230px)}46%{transform:translate(-61px,-28px)}52%{transform:translate(-54px,44px)}61%{opacity:1;transform:translate(-43px,42px)}63%,100%{opacity:0;transform:translate(-42px,44px)}}
+  .sky{display:none;transform-box:fill-box;transform-origin:center}
+  .red-lamps{transform-origin:top}
+  .lotus{transform-origin:bottom}
+  [data-theme="nyepi"] :is(.flight,.burst,.note,.beam,.mote){display:none}
+  [data-theme="nyepi"] :is(.climb,.cat,.drone,.whale,.bar,.spray,.l3,#zwart-wordmark){animation:none}
+  [data-theme="friday"] .candle{display:inline}
+  .flame{animation:flicker .9s steps(3) infinite;transform-box:fill-box;transform-origin:bottom}
+  @keyframes flicker{50%{transform:scale(.78,1.28)}}
+  [data-theme="new-year"] .fireworks{display:inline;animation:fireworks 2.8s steps(16) infinite}
+  @keyframes fireworks{0%{transform:scale(.12)}70%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+  [data-theme="imlek"] .red-lamps{display:inline;animation:red-lamps 4s steps(16) infinite}
+  @keyframes red-lamps{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+  [data-theme="nyepi"] .quiet{display:inline;animation:quiet 9s steps(16) infinite}
+  @keyframes quiet{50%{opacity:.32}}
+  [data-theme="isra"] .night{display:inline;animation:night 5s steps(16) infinite}
+  @keyframes night{50%{translate:24px -14px;opacity:.35}}
+  [data-theme="labor"] .gear{display:inline;animation:gear 8s steps(16) infinite}
+  @keyframes gear{to{transform:rotate(360deg)}}
+  [data-theme="pancasila"] .gold{display:inline;animation:gold 3s steps(16) infinite}
+  @keyframes gold{50%{transform:scale(1.32);filter:brightness(1.25)}}
+  [data-theme="easter"] .eggs{display:inline;animation:eggs 3s steps(16) infinite}
+  @keyframes eggs{30%{translate:0 -29px}60%{translate:0 0}75%{translate:0 -10px}}
+  [data-theme="vesak"] .lotus{display:inline;animation:lotus 6s steps(16) infinite}
+  @keyframes lotus{50%{transform:scale(.45,1.15)}}
+  [data-theme="ascension"] .cloud{display:inline;animation:cloud 7s steps(16) infinite}
+  @keyframes cloud{0%{opacity:0;translate:0 66px}30%,70%{opacity:1}100%{opacity:0;translate:26px -56px}}
+  [data-theme="muharram"] .crescent{display:inline;animation:crescent 8s steps(16) infinite}
+  @keyframes crescent{50%{translate:32px -42px}}
+  [data-theme="maulid"] .bloom{display:inline;animation:bloom 6s steps(16) infinite}
+  @keyframes bloom{50%{transform:rotate(90deg) scale(1.35)}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 ]]></style>
 <g clip-path="url(#clip)">
@@ -204,6 +264,20 @@
   <g transform="translate(1334 0)"><use class="lamp" style="animation-delay:-3s" xlink:href="#lantern"/></g>
   <g class="eid"><use xlink:href="#ketupat" x="439" y="337"/><use xlink:href="#ketupat" x="968" y="337"/></g>
 </g>
+<g transform="translate(1230 86)" shape-rendering="crispEdges">
+  <g class="sky fireworks" fill="#ffd77e"><use xlink:href="#sparkle"/><path d="M-4-40h8v14h-8zm0 66h8v14h-8zM-40-4h14v8h-14zm66 0h14v8H26z"/><path fill="#fb8da1" d="M-29-29h8v8h-8zm50 0h8v8h-8zm0 50h8v8h-8zm-50 0h8v8h-8z"/></g>
+  <g class="sky red-lamps"><path fill="#ffc45b" d="M-2-86h4v53h16v64H3v15h-6V31h-15v-64h16z"/><path fill="#ed4244" d="M-24-24h48v7h6v34h-6v7h-48v-7h-6v-34h6z"/><use xlink:href="#sparkle" fill="#ffdb66"/></g>
+  <path class="sky quiet" fill="#8c9ac9" d="M-69 34h24V22h18V8h10V-2h9v-15h8v-12h7v15h8V0h9v13h12v12h18v9h17v7H-69zM-44-34h5v5h-5zm77 8h6v6h-6z"/>
+  <g class="sky night" fill="#fff0ac"><use xlink:href="#sparkle"/><use xlink:href="#sparkle" x="-45" y="24"/><use xlink:href="#sparkle" x="42" y="-22"/></g>
+  <path class="sky gear" fill="#87cadd" fill-rule="evenodd" d="M-7-35H7v10h11v7h7v11h10V7H25v11h-7v7H7v10H-7V25h-11v-7h-7V7h-10V-7h10v-11h7v-7h11zM-11-11v22h22v-22z"/>
+  <path class="sky gold" fill="#ffd469" d="M0-33 9-10 34-9 14 6 21 31 0 17-21 31-14 6-34-9-9-10z"/>
+  <g class="sky eggs"><path fill="#ac9aff" d="M-18 21v-29h6v-12h7v-6H6v6h7v12h6v29h-7v5h-23v-5z"/><path fill="#fff3b6" d="M-18-1h37v6h-37zm0 13h37v5h-37z"/></g>
+  <path class="sky lotus" fill="#fc9abe" d="M-40-8h16V2h8v-21h10v-10H6v10h10V2h8V-8h16V8h-8v10H19v7h-38v-7h-13V8h-8z"/>
+  <path class="sky cloud" fill="#c2e1ff" d="M-40 12V-3h12v-9h13v-10H9v10h11v8h14v7h8v14h-82z"/>
+  <g class="sky candle"><path fill="#ffe8bc" d="M-10-3h20v41h-20z"/><path class="flame" fill="#ffb34f" d="M-7-9v-13h5v-13h5v9h5v17z"/></g>
+  <path class="sky crescent" fill="#f7dc96" d="M2-25h-19v7h-8v10h-5v22h6v9h10v6h22v-6h10v-9H2V9h-10V-5h-4v-9h6v-6h8z"/>
+  <g class="sky bloom" fill="#7bd9b7"><path d="M-9-26H9v17h17V9H9v17H-9V9h-17V-9h17z"/><use xlink:href="#sparkle" fill="#ffdc7e"/></g>
+</g>
 <!-- A minimal grounding glow behind the wordmark, deliberately subtle. -->
 <ellipse cx="720" cy="345" rx="548" ry="21" fill="#2e3238" opacity=".13"/>
 
@@ -231,6 +305,7 @@
       <path fill="#fb9b70" d="M16 0h64v3H16zM16 3h3v40h-3z"/>
       <path fill="#b8593b" d="M16 44h64v4H16z"/>
       <path class="blink" fill="#170e0b" d="M24 8h8v8h-8zm40 0h8v8h-8z"/>
+      <use class="headband" xlink:href="#band" transform="translate(48 -5) scale(1.08 .8)"/>
       <use class="winter" xlink:href="#hat" x="48"/>
       <use class="festive" xlink:href="#sarong" transform="translate(48 35) scale(1.45 .8)"/>
     </g>
@@ -244,6 +319,7 @@
     <path fill="#14244d" d="M19 28h5v-5h43v5h5v23h-5v5H24v-5h-5z"/>
     <path d="m29 32 8 7-8 7" stroke="#85faff" stroke-width="4" fill="none"/>
     <path class="caret" fill="#85faff" d="M43 44h12v4H43z"/>
+    <use class="headband" xlink:href="#band" transform="translate(44 10) scale(.9 .8)"/>
     <use xlink:href="#hat" class="winter" x="44" y="7"/>
     <use xlink:href="#sarong" class="festive" x="36" y="57"/>
   </g>
@@ -265,7 +341,9 @@
   <g transform="translate(600 80)"><path class="publish" fill="#77efc4" d="M0 0h6v6H0zm13-8h4v4h-4zm-7-10h4v4H6z"/></g>
 <g id="gemini" transform="translate(999 53)">
   <title>Google Gemini · shooting star</title>
-  <g transform="translate(-280 31)">
+  <g transform="translate(-264 54)">
+    <path class="burst" fill="#fff1bc" d="M-12-3h-15v-5h-12v-7h16v5h12v-18h6v9h5v8h7v-6h9v-8h7v13h-7v4h19v6H12v4h-24z"/>
+    <path class="burst" fill="#df9aff" d="M-68-22h9v7h-9zm20-16h7v7h-7zm78 15h9v7h-9zm25 6h7v7h-7zm-44-24h6v8h-6z"/>
     <path class="burst" fill="#b8d4ff" d="M-3-48h6v16h-6zM-44-4h14v6h-14zm74 0h14v6H30zM-30-31h7v7h-7zm53 0h7v7h-7z"/>
   </g>
   <g class="flight">
@@ -276,6 +354,7 @@
     </g>
     <path fill="url(#star)" d="M-4-40h8v13h4v9h5v6h6v5h10v4h12v7H29v4H19v5h-6v6H8v9H4v12h-8V28h-4v-9h-5v-6h-6V8h-10V4h-12v-7h12v-4h10v-5h6v-6h5v-9h4z"/>
     <path fill="#e6ddff" d="M-4-20h4v12h-5v5h-12v-4h9v-5h4z"/>
+    <use class="headband" xlink:href="#band" transform="translate(0 -27) scale(.42 .58)"/>
     <path class="spark" fill="#bcdfff" d="M43-31h6v9h9v6h-9v9h-6v-9h-9v-6h9z"/>
     <path class="spark" fill="#d4bcff" d="M-39 12h5v7h7v5h-7v7h-5v-7h-7v-5h7z"/>
   </g>
@@ -296,6 +375,7 @@
     <g class="blink"><path fill="#281d1b" d="M32 33h8v8h-8zm25 0h8v8h-8z"/><path fill="#fff" d="M36 34h3v3h-3zm25 0h3v3h-3z"/></g>
     <path fill="#513326" d="M42 42h3v3h7v-3h3v4h-3v2h-7v-2h-3z"/>
     <path fill="#cdb497" d="M21 71h3v5h-3zm9 11h3v4h-3zm7-18h4v4h-4zm-7 29h4v4h-4zm23 4h4v3h-4z"/>
+    <use class="headband" xlink:href="#band" transform="translate(48 9) scale(.94 .75)"/>
     <use class="winter" xlink:href="#hat" x="48" y="9"/>
     <use class="festive" xlink:href="#sarong" transform="translate(48 88) scale(1.75 1.15)"/>
   </g>
@@ -307,8 +387,50 @@
     <path class="success" fill="#ffd8de" d="M-84 57h9v5h-9z"/>
   </g>
 </g>
+<g id="kimi" transform="translate(142 57)" shape-rendering="crispEdges">
+  <title>Moonshot AI · Kimi</title>
+  <g class="moon">
+    <path fill="#8295e6" d="M-12-30h24v5h9v6h6v9h4v22h-5v9h-7v6h-9v4h-22v-4h-9v-6h-6v-9h-4v-24h5v-9h6v-5h8z"/>
+    <path fill="#ebf3ff" d="M-12-30h24v5H3v5h-8v8h-5V6h5v8h8v5h14v-4h9v6h-9v5h-29v-4h-9v-7h-5v-27h5v-9h9z"/>
+    <path class="moonlight" fill="#cedbff" d="M-6-25h21v5h6v8h5v24h-6v7h-7v5H-6z"/>
+    <path fill="#a5b7f6" d="M-21 4h6v6h-6zm7 10h5v5h-5zm25-30h6v6h-6z"/>
+    <use class="headband" xlink:href="#band" transform="translate(0 -22) scale(.74 .65)"/>
+    <use class="satellite" xlink:href="#sparkle" fill="#8abaff"/>
+  </g>
+</g>
+<g id="grok" transform="translate(34 126)" shape-rendering="crispEdges">
+  <title>Grok Bot · scanning the ladder</title>
+  <g class="drone">
+    <path class="beam" fill="#61c6f4" d="M55 31l78-22v44z"/>
+    <path class="thrust" fill="#95dfff" d="M17 52h6v10h-6zm12 2h5v14h-5zm12-2h6v10h-6z"/>
+    <path fill="#abb5c1" d="M28 2h6v14h-6zM0 25h64v15H0zm12 15h40v13H12z"/>
+    <path fill="#edf3fb" d="M6 18h6v-6h40v6h6v26h-6v5H12v-5H6z"/>
+    <path fill="#202536" d="M12 24h4v-4h33v4h4v16H12z"/>
+    <path class="blink" fill="#8ce3ff" d="M24 26h6v9h-6zm15 0h6v9h-6z"/>
+    <path fill="#67bbff" d="M26 0h10v7H26z"/>
+    <use class="headband" xlink:href="#band" transform="translate(32 11) scale(.73 .63)"/>
+    <use class="winter" xlink:href="#hat" transform="translate(32 12) scale(.75)"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(32 45) scale(.9 .65)"/>
+  </g>
+</g>
+<g id="mistral" transform="translate(1222 335)" shape-rendering="crispEdges">
+  <title>Mistral · Le Chat chasing a spark</title>
+  <use class="mote" xlink:href="#sparkle" fill="#e5b9ff"/>
+  <g class="cat">
+    <path class="tail" fill="#f98630" d="M51 46h18V22h7v-7h9v16h-6v21H51z"/>
+    <path fill="#ff8b32" d="M3 0h8v6h6v6h18V6h6V0h8v34h9v10h6v12H48v-6H30v6H8V45h6v-8H3z"/>
+    <path fill="#ffd16a" d="M4 0h6v6H4zm38 0h6v6h-6zM15 29h23v10H15zM9 51h10v5H9z"/>
+    <path fill="#bd461c" d="M19 13h5v6h-5zm8 0h5v6h-5zm13 23h6v8h-6zm9 0h6v8h-6z"/>
+    <path class="blink" fill="#351f23" d="M11 21h6v7h-6zm20 0h6v7h-6z"/>
+    <path fill="#7e301f" d="M21 30h7v4h-7z"/>
+    <use class="headband" xlink:href="#band" transform="translate(26 11) scale(.76 .62)"/>
+    <use class="winter" xlink:href="#hat" transform="translate(27 12) scale(.7)"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(38 40) scale(.94 .6)"/>
+  </g>
+</g>
 <g id="minimax" transform="translate(260 346)" shape-rendering="crispEdges">
   <title>MiniMax · sound wave</title>
+  <use class="headband" xlink:href="#band" transform="translate(50 -33) scale(.65 .6)"/>
   <g fill="#fc808f">
     <rect class="bar" x="0" y="-10" width="7" height="20"/>
     <rect class="bar" style="animation-delay:-.18s" x="12" y="-21" width="7" height="42"/>
@@ -333,6 +455,9 @@
     <path fill="#332029" d="M51 44h4v4h-4zm12 0h4v4h-4zm-9 9h10v3H54z"/>
     <path fill="#f4a186" d="M12 44h13v5H12z"/>
     <g class="orange"><path fill="#ff9e32" d="M23 8h5V4h13v4h4v11h-4v4H28v-4h-5z"/><path fill="#84c674" d="M33 4v-7h10v4h-6v3z"/></g>
+    <use class="headband" xlink:href="#band" transform="translate(32 22) scale(.92 .65)"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(37 60) scale(1.6 .72)"/>
+    <use class="winter" xlink:href="#scarf" transform="translate(36 58) scale(1.4 .8)"/>
   </g>
 </g>
 <g id="deepseek">
@@ -355,6 +480,7 @@
         <path fill="#f18f9c" d="M-35 6h9v3h-9z"/>
         <path fill="#fff" d="M-43-6h11V5h-11z"/><path fill="#102753" d="M-43-3h7v8h-7z"/>
         <path fill="#4989ff" d="M-54-9h-9v-6h-7v-8h7v5h9v4h7v9h-7z"/>
+        <use class="headband" xlink:href="#band" transform="translate(-28 -20) scale(.67 .77)"/>
         <use class="winter" xlink:href="#hat" transform="translate(-27 -20) scale(.85)"/>
         <use class="festive" xlink:href="#sarong" transform="translate(2 14) scale(1 .85)"/>
       </g>

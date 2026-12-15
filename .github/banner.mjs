@@ -6,7 +6,23 @@ import events from './events.json' with { type: 'json' };
 
 const wib = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Jakarta' });
 const hijri = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', { timeZone: 'Asia/Jakarta', month: 'numeric', day: 'numeric' });
-const special = { '08-17': 'independence', '10-02': 'batik', '12-25': 'christmas' };
+const special = {
+  '01-01': 'new-year', '05-01': 'labor', '06-01': 'pancasila', '08-17': 'independence',
+  '10-02': 'batik', '12-25': 'christmas',
+};
+// https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2026
+// https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027
+const observances = [
+  ['isra', 'Isra Mikraj', '01-16', '01-05', '12-26'],
+  ['imlek', 'Tahun Baru Imlek', '02-17', '02-06'],
+  ['nyepi', 'Hari Suci Nyepi', '03-19', '03-08'],
+  ['friday', 'Wafat Yesus Kristus', '04-03', '03-26'],
+  ['easter', 'Paskah', '04-05', '03-28'],
+  ['ascension', 'Kenaikan Yesus Kristus', '05-14', '05-06'],
+  ['vesak', 'Hari Raya Waisak', '05-31', '05-20'],
+  ['muharram', 'Tahun Baru Islam', '06-16', '06-06'],
+  ['maulid', 'Maulid Nabi Muhammad', '08-25', '08-15'],
+];
 // Penetapan Indonesia mengesampingkan perkiraan kalender Hijriah.
 const dates = {
   2026: { start: '02-19', fitri: '03-21', adha: '05-27' },
@@ -22,7 +38,11 @@ function occasion(iso, holidays = {}) {
   const date = new Date(iso + 'T00:00:00Z');
   const md = iso.slice(5);
   if (special[md]) return [special[md], events[md][0]];
-  const local = dates[iso.slice(0, 4)];
+  const year = iso.slice(0, 4);
+  const local = dates[year];
+  const scheduled = observances.find(([, , first, second, extra]) =>
+    year === '2026' ? md === first : year === '2027' && (md === second || md === extra));
+  if (scheduled) return scheduled.slice(0, 2);
   const [month, day] = hijri.format(date).split('/').map(Number);
   const holiday = holidays[iso];
   const name = holiday?.holiday === true && Array.isArray(holiday.summary) && holiday.summary.find(s => typeof s === 'string' && !/cuti bersama|joint holiday/i.test(s));
@@ -40,7 +60,9 @@ function occasion(iso, holidays = {}) {
   const weekday = `${md.slice(0, 2)}-${date.getUTCDay()}-`;
   const last = new Date(+date + 7 * 86400000).getUTCMonth() !== date.getUTCMonth();
   const movable = ['Isra Mikraj', 'Tahun Baru Imlek', 'Hari Suci Nyepi', 'Wafat Isa Almasih', 'Hari Paskah', 'Kenaikan Isa Al Masih', 'Hari Raya Waisak', 'Tahun Baru Hijriah', 'Maulid Nabi Muhammad'];
-  const label = (name && movable.find(title => name.includes(title))) || events[md]?.[0]
+  const match = !local && name && movable.find(title => name.includes(title));
+  if (match) return observances[movable.indexOf(match)].slice(0, 2);
+  const label = events[md]?.[0]
     || weekly[weekday + Math.ceil(date.getUTCDate() / 7)] || (last && weekly[weekday + 'last']);
   return label ? ['national', label] : ['default', ''];
 }
@@ -53,11 +75,24 @@ if (process.argv[2] === '--test') {
   assert.equal(occasion('2026-12-24', {'2026-12-24':{holiday:true,summary:['Cuti Bersama Natal']}})[0], 'default');
   assert.equal(occasion('2026-12-23', {'2026-12-23':{holiday:true,summary:['<script/>']}})[0], 'default');
   assert.equal(occasion('2026-02-17', {'2026-02-17':{holiday:true,summary:['Tahun Baru Imlek']}})[1], 'Tahun Baru Imlek');
+  for (const [iso, expected] of Object.entries({
+    '2026-03-19':'nyepi', '2027-03-08':'nyepi', '2027-03-09':'ramadan',
+    '2027-03-10':'eid-fitri', '2027-03-11':'eid-fitri', '2027-05-17':'eid-adha',
+    '2027-01-05':'isra', '2027-12-26':'isra', '2027-03-28':'easter',
+    '2026-06-16':'muharram', '2027-12-24':'default', '2027-12-25':'christmas',
+  })) assert.equal(occasion(iso)[0], expected, iso);
   console.log('Calendar checks passed');
+} else if (process.argv[2] === '--preview') {
+  const calendar = {};
+  for (let day = Date.UTC(2026, 0); day < Date.UTC(2028, 0); day += 86400000) {
+    const iso = new Date(day).toISOString().slice(0, 10);
+    calendar[iso] = occasion(iso);
+  }
+  console.log(JSON.stringify(calendar));
 } else {
   const today = wib.format(new Date());
   let holidays = {};
-  try {
+  if (!dates[today.slice(0, 4)]) try {
     const response = await fetch('https://raw.githubusercontent.com/guangrei/APIHariLibur_V2/main/calendar.json', {signal: AbortSignal.timeout(8000)});
     if (!response.ok) throw Error(`HTTP ${response.status}`);
     holidays = await response.json();
