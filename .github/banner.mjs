@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, renameSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 // Tanggal tetap: https://id.wikipedia.org/wiki/Daftar_hari_penting_di_Indonesia (kontributor Wikipedia, CC BY-SA 4.0; diringkas per tanggal).
@@ -65,7 +65,10 @@ if (process.argv[2] === '--test') {
     console.warn('Kalender daring tidak tersedia, memakai kalender lokal:', error.message);
   }
   const [theme, label] = occasion(today, holidays);
-  const file = new URL('../zwart-mascots.svg', import.meta.url);
+  const root = new URL('../', import.meta.url);
+  const banners = readdirSync(root).filter(name => /^zwart-mascots-[a-f0-9]{12}\.svg$/.test(name));
+  assert.equal(banners.length, 1, 'Expected one versioned profile banner');
+  const file = new URL(banners[0], root);
   const svg = readFileSync(file, 'utf8');
   const caption = label.length > 40 ? label.slice(0, 39).replace(/\s+\S*$/, '') + '…' : label;
   const safe = caption.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -73,10 +76,13 @@ if (process.argv[2] === '--test') {
     .replace(/(<text id="occasion" [^>]*>)[^<]*/, (_, tag) => tag + safe);
   if (updated !== svg) writeFileSync(file, updated);
   const version = createHash('sha256').update(updated).digest('hex').slice(0, 12);
+  const filename = `zwart-mascots-${version}.svg`;
+  if (banners[0] !== filename) renameSync(file, new URL(filename, root));
   for (const path of ['README.md', 'README.en.md']) {
     const readme = new URL('../' + path, import.meta.url);
     const source = readFileSync(readme, 'utf8');
-    const next = source.replace(/zwart-mascots\.svg(?:\?v=[a-f0-9]+)?/, `zwart-mascots.svg?v=${version}`);
+    const next = source.replace(/zwart-mascots-[a-f0-9]{12}\.svg/, filename);
+    assert(next.includes(filename), `${path}: banner missing`);
     if (source !== next) writeFileSync(readme, next);
   }
   console.log(today, theme, label);

@@ -20,9 +20,10 @@ jobs:
       - run: node .github/banner.mjs
       - name: Simpan jika tema berubah
         run: |
-          if ! git diff --quiet -- zwart-mascots.svg README.md README.en.md; then
+          git add -A -- 'zwart-mascots-*.svg' README.md README.en.md
+          if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Sesuaikan banner dengan kalender Indonesia' -- zwart-mascots.svg README.md README.en.md
+            git commit -m 'Sesuaikan banner dengan kalender Indonesia'
             git push
           fi

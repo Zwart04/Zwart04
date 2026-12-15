@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./zwart-mascots.svg?v=690650202971" width="100%" alt="ZWART · Claude, Codex, Grok, Gemini, DeepSeek, Qwen, Mistral, Meta, Tencent &amp; Hugging Face" />
+  <img src="./zwart-mascots-690650202971.svg" width="100%" alt="ZWART · Claude, Codex, Grok, Gemini, DeepSeek, Qwen, Mistral, Meta, Tencent &amp; Hugging Face" />
   <p><strong>Independent developer &nbsp; · &nbsp; AI enthusiast &nbsp; · &nbsp; Indonesia</strong></p>
   <p>
     <a href="https://zwart.my.id/"><img src="https://img.shields.io/badge/Portofolio-3065C8?style=flat-square" alt="Portofolio" /></a>
