@@ -1,4 +1,4 @@
-<svg class="banner" data-theme="default" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1400" height="420" viewBox="0 0 1400 420" role="img" aria-labelledby="bannerTitle bannerDesc">
+<svg class="banner" data-theme="national" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1400" height="420" viewBox="0 0 1400 420" role="img" aria-labelledby="bannerTitle bannerDesc">
 <title id="bannerTitle">Zwart — Maskot piksel bermain bersama</title>
 <desc id="bannerDesc">Clawd menyelesaikan huruf Z. Muse mengirim hati. Qwen mengoper jeruk ke Mistral. DeepSeek memantulkannya kembali ke Qwen. Gemini jatuh di atas huruf A dan Mistral mengejar percikannya.</desc>
 <defs>
@@ -301,7 +301,7 @@
     <g transform="translate(1080 -14)"><g class="banner-flag"><path stroke="#bcc4d0" stroke-width="5" d="M112 160V87"/><path fill="url(#flag)" d="M114 87h83v54h-83z"/></g></g>
   </g>
 </g>
-<text id="occasion" x="52" y="408" fill="#a6b5c8" font-family="sans-serif" font-size="15"></text>
+<text id="occasion" x="52" y="408" fill="#a6b5c8" font-family="sans-serif" font-size="15">Hari Ulang Tahun Provinsi Nusa…</text>
 <path class="batik" fill="url(#kawung)" d="M0 0h26v420H0zm1374 0h26v420h-26z"/>
 <g class="winter">
   <rect width="1400" height="420" fill="#123755" opacity=".44"/>
