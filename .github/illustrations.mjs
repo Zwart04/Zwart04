@@ -31,15 +31,9 @@ function atlas(label) {
 export function mapLabels(label) {
   const name = region(label);
   const { x, y, place } = islands[name];
-  const side = x > 210 ? -1 : 1;
-  const dy = y < 51 ? 44 : -41;
-  return `<g transform="translate(-210 -100)" fill="#fff7d5"><title>${place}</title>
-    <g transform="translate(${x} ${y})">
-      <path stroke="#fff1be" stroke-width="2" fill="none" d="M0 0v${dy}h${side*27}"/>
-      <rect fill="#112e40" x="${side > 0 ? 27 : -37 - place.length*12}" y="${dy-12}" width="${10 + place.length*12}" height="24"/>
-      ${lettering(place, side*32, dy-7, 2, 167, side < 0 ? 'end' : 'start')}
-    </g>
-    ${name === 'Nusa Tenggara Barat' ? `<g fill="#ccffef">${lettering('Lombok',57,164,2,100)}${lettering('Sumbawa',279,164,2,110)}</g>` : ''}
+  return `<g fill="#fff7d5"><title>${place}</title>
+    <path stroke="#ffe8a0" stroke-width="1.5" fill="none" d="M${(x-210)*.52} ${(y-100)*.52}v${(100-y)*.52+63}H0v9"/>
+    ${lettering(place,0,78,2,226)}
   </g>`;
 }
 

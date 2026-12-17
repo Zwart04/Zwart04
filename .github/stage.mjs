@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { illustration, mapLabels, region } from './illustrations.mjs';
 import { lettering } from './pixel.mjs';
+import { landmark } from './landmarks.mjs';
 import { motif } from './motifs.mjs';
 
 // Only ship today's actors. Hidden groups must not start hundreds of unused animations.
@@ -9,11 +10,19 @@ const source = readFileSync(new URL('./banner.svg', import.meta.url), 'utf8');
 const acts = new Map(Array.from(source.matchAll(/<g class="act (\w+)[^"]*"><title>([^<]+)<\/title>[\s\S]*?\n<\/g>/g),
   ([svg, name, title]) => [name, { svg, title }]));
 const template = source.replace(/<defs id="activities">[\s\S]*?<\/defs>\n<\/svg>/, '</svg>');
+const swimming = '<g class="ocean-swim" transform="translate(0 490)"><g class="dive"><g class="diver"><use xlink:href="#swimmer" transform="scale(.67)"/><path fill="#99edff" opacity=".84" d="M51-9h7v5h-7zm20 9h10v4H71zm14-14h5v5h-5z"/></g></g></g>';
 const xml = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+
+// Keep bodies and props together. Only positions within a habitat rotate.
+const sprites = {
+  pilot: [42,39,76,'read'], builder: [48,32,87,'salute-beat'], kitten: [38,28,76,'stretch'],
+  bot: [32,32,64,'survey'], rider: [37,36,72,''], yeti: [45,64,124,'greet'],
+  prism: [0,0,84,'twinkle'], sound: [51,0,103,'bass'],
+};
 
 // Skyline, foreground, sky colour and highlights. No parade or games for remembrance days.
 const directions = {
-  islands: ['flightdeck balloon airship', 'ship reef', '#15516b', '#ffbc79'],
+  islands: ['flightdeck balloon airship cablecar', 'ship reef parade express', '#15516b', '#ffbc79'],
   diplomacy: ['flightdeck airship', 'ship express', '#214572', '#ffc787'],
   health: ['clouds', 'clinic', '#235362', '#ff93a3'],
   nature: ['balloon', 'grove', '#17544f', '#bbdf85'],
@@ -27,9 +36,9 @@ const directions = {
   sport: ['tennis', 'race', '#1e5260', '#ccf171'],
   faith: ['clouds', 'vigil', '#253457', '#ffdc9e'],
   crescent: ['moonrise', 'prayer', '#104855', '#ffdb85'],
-  christmas: ['winterSky', 'snow', '#143458', '#f29188'],
+  christmas: ['winterSky', 'gifts', '#143458', '#f29188'],
   lantern: ['lanterns', 'parade', '#62243d', '#ffd170'],
-  independence: ['flightdeck', 'parade', '#592a40', '#ff9484'],
+  independence: ['saluteSky', 'march', '#592a40', '#ff9484'],
   memorial: ['clouds', 'vigil', '#223449', '#d6b185'],
   civic: ['clouds', 'city', '#283f60', '#efc588'],
   justice: ['clouds', 'library', '#254154', '#edce92'],
@@ -45,9 +54,12 @@ const directions = {
 
 const scenic = {
   clouds: '<g class="float" transform="translate(0 45)"><use xlink:href="#bird"/><use xlink:href="#bird" x="40" y="13"/><use xlink:href="#bird" x="76" y="-4"/></g>',
-  moonrise: '<use class="sway" xlink:href="#lantern" x="112" y="-16"/><use class="sway" xlink:href="#lantern" x="1290" y="-6"/>',
+  moonrise: '<use class="sway" xlink:href="#lantern" x="186" y="-34"/><use class="sway" xlink:href="#lantern" x="1030" y="-26"/>',
+  saluteSky: '<g transform="translate(0 -14) scale(1 .65)"><g class="float"><path stroke="#fc4756" stroke-width="5" d="M-121 39h120"/><path stroke="white" stroke-width="5" d="M-121 44h120"/><path fill="#a9bcdb" d="M0 37h22L8 19h12l28 18h28l12 5-12 6H48L20 66H8l14-18H0Z"/></g></g>',
+  march: '<path fill="#cf495a" d="M0 398h1400v6H0z"/><path fill="#fff0dc" d="M0 404h1400v6H0z"/><g transform="translate(658 393) scale(.81)"><path stroke="#ffd68a" stroke-width="5" d="M0 0v-90"/><g class="spring"><path fill="url(#flag)" d="M2-92h31v5h40v-5h23v54H73v5H33v-5H2Z"/></g></g>',
+  gifts: '<path fill="#9bbdd9" d="M0 394h144v-6h156v6h396v-9h216v9h326v-6h162v32H0Z"/><g transform="translate(656 349)"><g class="gift-drop"><path fill="#e76262" d="M0 0h56v44H0z"/><path fill="#ffd675" d="M22 0h12v44H22zM-4 0h64v9H-4zM10-12h12v12H10zm24 0h12v12H34z"/></g></g>',
   winterSky: '<rect class="flurries" width="1400" y="-146" height="566" fill="url(#flakes)"/>',
-  lanterns: '<g fill="#f7775c" class="spring"><use xlink:href="#lantern" x="84" y="-10"/><use xlink:href="#lantern" x="136" y="-27"/><use xlink:href="#lantern" x="1270" y="-27"/><use xlink:href="#lantern" x="1322" y="-10"/></g>',
+  lanterns: [159, 544, 927, 1045].map((x,i) => `<g transform="translate(${x} 55)"><g class="lucky-kite" style="animation-delay:-${i*3.5}s"><path fill="#e74b40" d="M-15-15h30v4h6v28h-6v4h-30v-4h-6v-28h6z"/><path fill="#ffce70" d="M-13-20h26v5h-26zm0 41h26v5h-26zM-3-15h6v36h-6zM-3 26h6v10h-6z"/></g></g>`).join(''),
   grove: '<path fill="#154844" d="M0 378Q380 315 729 378T1400 353v67H0Z"/>' + [42, 92, 342, 640, 726, 1067, 1302, 1346].map((x,i) => `<use xlink:href="#fir" transform="translate(${x} 390) scale(${1+i%3*.3})"/>`).join(''),
   library: '<path fill="#9d6550" d="M0 394h1400v26H0z"/><path fill="#e6b783" d="M0 394h1400v6H0z"/><g transform="translate(650 330) scale(.72)"><path fill="#da8074" d="M0 90V18h25v72z"/><path fill="#7dc6bd" d="M29 90V0h27v90z"/><path fill="#ffc97a" d="M80 90L58 14l23-6 26 75z"/></g>',
   news: '<g transform="translate(640 315)"><use xlink:href="#pilot"/><path fill="#7896b5" d="M0 63h168v24H0z"/><path fill="#ec7c6e" d="M97 39h63v24H97z"/><circle class="heartbeat" cx="110" cy="51" r="6" fill="#fff"/></g>',
@@ -60,73 +72,89 @@ const scenic = {
   prayer: '<path fill="#0a2735" d="M0 420v-66h203v-30h12v-35h8v35h12v30h311v-21h30v-31h9v31h31v21h25q0-29 59-59 59 30 59 59h25v-21h31v-31h9v31h30v21h312v-30h12v-35h8v35h12v30h202v66Z"/><g class="eid"><use xlink:href="#ketupat" x="641" y="342"/><use xlink:href="#ketupat" x="759" y="342"/></g>',
 };
 
-function coast(name) {
-  const rinjani = name === 'Nusa Tenggara Barat';
+function coast() {
   return `<g id="landscape">
-    <path fill="#16364b" d="M0 348V248h20v-12h16v-16h20v-16h20v-16h28v8h24v-12h20v-12h28v16h12v16h20v16h16v16h28v20h36v16h52v20h108v-12h36v16h68v16h88v-12h72v20h116v-12h56v-16h44v16h88v-12h52v-12h40v-12h64v12h52v-16h40v-20h32v-12h36v-12h48v124Z"/>
-    ${rinjani ? `<path fill="#255069" d="M36 236v-16h20v-16h20v-16h28v8h24v-12h20v-12h28v16h12v16h20v16h-24v-12h-24v12h-16v12h-16v-12h-24v-12H80v12H64v16Z"/>
-      <g transform="translate(55 256)"><path fill="#bf8857" d="M12 38h68v40H12z"/><path fill="#48303a" d="M-6 48Q16-20 46-22T98 48Z"/><path fill="#eab568" d="M-8 48Q17-18 46-19T100 48L71 28H22Z"/><path fill="#2b2633" d="M34 78V48h24v30z"/><path stroke="#d79960" stroke-width="6" d="M16 75v13m58-13v13"/></g>` : ''}
+    <path fill="#16364b" d="M0 348V276h20v-12h16v-16h20v-16h20v-16h28v8h24v-12h20v-12h28v16h12v16h20v16h16v16h28v20h36v16h52v20h108v-12h36v16h68v16h88v-12h72v20h116v-12h56v-16h44v16h88v-12h52v-12h40v-12h64v12h52v-16h40v-20h32v-12h36v-12h48v124Z"/>
     <path fill="#0e2a3e" d="M0 336h220v-8h52v-12h52v-12h72v12h128v8h104v-8h96v12h64v12h108v-12h108v8h116v-12h76v-12h72v-12h64v-12h68v100H0Z"/>
     <rect y="346" width="1400" height="74" fill="url(#sea)"/><rect class="current" y="347" width="1620" height="73" fill="url(#ripples)" opacity=".42"/>
   </g>`;
 }
 
-function witnesses(key, top, bottom) {
-  const still = ['memorial','quiet','faith','crescent'].includes(key);
-  const transit = acts.has(bottom) || bottom === 'clinic';
-  const cast = [[66,214,'builder',.86],[1252,178,'yeti',.88],[1297,146,'prism',.51],[73,89,'bot',.78]];
-  if (!acts.has(top)) {
-    if (bottom !== 'news') cast.push([289,transit ? 58 : 315,'pilot',.79]);
-    cast.push([671,72,'luna',.82]);
+// Position the whole costume around the sprite's centre, not the SVG origin.
+function spectators(key, top, bottom, day, building) {
+  const still = ['memorial','quiet','faith'].includes(key);
+  const left = day % 2 && !building ? 1324 : 74;
+  const right = 1398-left;
+  const seats = [['yeti',right,222,88], ['prism',1324,72,64]];
+  if (!building) seats.push(['builder',left,223,76], ['bot',76,66,59]);
+  if (!acts.has(top) && bottom !== 'news') seats.push(['pilot', day%2 ? 818 : 342,67,69]);
+  if (!acts.has(bottom)) {
+    const clinic = bottom === 'clinic';
+    const bank = clinic ? [82,1320] : day%2 ? [956,282] : [282,956];
+    seats.push(['kitten',bank[0],clinic ? 293 : 360,clinic ? 51 : 76], ['rider',bank[1],clinic ? 293 : 351,clinic ? 51 : 84],
+      ['sound',acts.has(top) ? 585 : day%2 ? 383 : 827,acts.has(top) ? 360 : 68,78]);
   }
-  if (!transit) cast.push([421,332,'kitten',.88],[899,321,'rider',.88],[1066,360,'swimmer',.7],[760,356,'sound',.72]);
-  else if (bottom === 'clinic') cast.push([421,60,'kitten',.78],[547,44,'rider',.78],[837,71,'swimmer',.66],[1011,57,'sound',.7]);
-  const moves = {builder:'salute', yeti:'encourage', prism:'disco', bot:'survey', pilot:'read', luna:'phase-wheel', kitten:'stretch', rider:'peek', swimmer:'drift', sound:'bass'};
-  const castArt = cast.map(([x,y,id,scale],i) => `<g transform="translate(${x} ${y}) scale(${scale})"><use class="${still ? '' : moves[id]}" style="animation-delay:-${i*.47}s" xlink:href="#${id}"/></g>`).join('');
-  const prop = {
-    education: '<g transform="translate(325 373) scale(.32)"><use xlink:href="#sheet"/><use xlink:href="#sheet" transform="scale(-1 1)"/></g>',
-    health: '<path fill="#fff" d="M58 196h93v23H58z"/><path fill="#e95959" d="M100 199h9v5h5v8h-5v5h-9v-5h-5v-8h5z"/>',
-    family: '<g class="note-up" fill="#ff95aa"><path d="M346 306l-13-14q0-11 13-6 13-5 13 6Z"/></g>',
-    nature: '<g transform="translate(162 292)"><g class="grow"><use xlink:href="#fir"/></g></g>',
-    music: '<use class="note-up" xlink:href="#music-note" x="129" y="200" fill="#ffe1ae"/>',
-    memorial: '<path fill="#ffe8b3" d="M159 290v-27h10v27z"/><circle class="heartbeat" cx="164" cy="256" r="6" fill="#ffb058"/>',
+  const props = {
+    education:'<g transform="translate(0 24) scale(.28)"><use xlink:href="#sheet"/><use xlink:href="#sheet" transform="scale(-1 1)"/></g>',
+    health:'<path fill="#fff" d="M-29-38h58v15h-58z"/><path fill="#e95959" d="M-3-37h6v4h4v5H3v4h-6v-4h-4v-5h4z"/>',
+    nature:'<g transform="translate(40 39) scale(.72)"><g class="grow"><use xlink:href="#fir"/></g></g>',
+    music:'<use class="note-up" xlink:href="#music-note" x="21" y="-22" fill="#ffe1ae"/>',
+    memorial:'<path fill="#ffe8b3" d="M34 34V7h10v27z"/><circle class="heartbeat" cx="39" r="6" fill="#ffb058"/>',
+    family:'<path class="note-up" fill="#ff95aa" d="M24-30l-13-14q0-11 13-6 13-5 13 6Z"/>',
   };
-  return castArt + (prop[key] ?? '');
+  return seats.map(([id,x,y,size],i) => {
+    const [cx,cy,span,action] = sprites[id];
+    const flag = key === 'independence' && x === 74;
+    const limit = flag ? .68 : y < 100 ? .95 : key === 'christmas' && y > 300 ? .8 : 1.2;
+    const scale = Math.min(size / span, limit).toFixed(3);
+    const move = still ? '' : id === 'builder' && key === 'independence' ? 'honour'
+      : id === 'yeti' && key === 'christmas' ? 'chime' : action;
+    const prop = id === 'builder' ? (props[key] ?? '') : '';
+    if (id === 'prism' && !still && !['crescent','christmas','independence','lantern'].includes(key)) {
+      return '<g transform="translate(1390 15) scale(.61)"><g class="meteor"><use xlink:href="#shooting-star"/></g></g>';
+    }
+    const perch = ['builder','yeti','pilot','rider','kitten'].includes(id)
+      ? `<path fill="#416080" d="M-47 0h94v5H34v4h-68V5h-13Z" transform="translate(0 ${cy*scale})"/><path fill="#7fabb9" d="M-47 0h94v2h-94Z" transform="translate(0 ${cy*scale})"/>` : '';
+    return `<g transform="translate(${flag ? 61 : x} ${y})">${perch}<g class="${move}" style="animation-delay:-${(i*.61).toFixed(2)}s"><use xlink:href="#${id}" transform="scale(${scale}) translate(${-cx} ${-cy})"/>${prop}</g></g>`;
+  }).join('');
 }
 
-function eventStage(key, theme, label, seed) {
+function eventStage(key, theme, label, seed, day) {
   const [tops, bottoms, sky, sun] = directions[key];
   const choose = (s, i) => { const options = s.split(' '); return options[seed[i] % options.length]; };
-  const map = key === 'islands';
-  const name = map ? region(label) : '';
+  const regional = key === 'islands';
+  const name = regional ? region(label) : '';
+  const icon = regional ? landmark(name) : null;
+  const map = regional && !icon;
   const routes = {
-    'Nusa Tenggara Barat': ['flightdeck','ship'],
-    'Nusa Tenggara Timur': ['balloon','reef'],
-    'DKI Jakarta': ['rail','express'],
-    'Kota Bandung': ['cablecar','express'],
-    'Daerah Istimewa Yogyakarta': ['balloon','parade'],
-    'Kota Yogyakarta': ['rail','parade'],
+    'Nusa Tenggara Barat': ['flightdeck','ship'], 'Nusa Tenggara Timur': ['balloon','reef'],
+    'DKI Jakarta': ['rail','city'], 'Kota Bandung': ['cablecar','express'],
+    'Daerah Istimewa Yogyakarta': ['balloon','parade'], 'Kota Yogyakarta': ['rail','parade'],
     'Papua Pegunungan': ['flightdeck','parade'],
   };
-  const [top, bottom] = routes[name] ?? (/Catur/.test(label) ? ['clouds','library'] : [choose(tops, 0), choose(bottoms, 1)]);
-  const background = map && ['ship','reef'].includes(bottom) ? coast(name) : '';
-  const provinceSky = ['#15516b','#205071','#254761','#164e5e'];
-  const figure = illustration(key, theme, label);
-  const horizon = acts.get(bottom)?.svg ?? scenic[bottom];
-  const action = /Perumahan|Bangunan|Arsitektur/.test(label) ? acts.get('tower').svg : '';
-  const ambient = acts.get(top)?.svg ?? scenic[top];
-  const landmarks = name === 'Nusa Tenggara Timur'
-    ? '<g transform="translate(51 256)"><path fill="#ab714a" d="M0 78Q12 36 39-17Q67 36 79 78Z"/><path fill="none" stroke="#e7bc72" stroke-width="4" d="M15 39h49M9 54h60M4 69h71"/><path fill="#2b2633" d="M32 78V56h15v22Z"/></g>' : '';
-  const companions = map ? `<g transform="translate(225 271) scale(.72)"><use class="salute" xlink:href="#builder"/></g>
-    <g transform="translate(1270 207) scale(.9)"><use class="encourage" xlink:href="#yeti"/></g>
-    <g transform="translate(1400 18) scale(.86)"><g class="meteor"><use xlink:href="#shooting-star" transform="scale(.68)"/></g></g>
-    <g transform="translate(101 85) scale(.8)"><use class="survey" xlink:href="#bot"/></g>` : witnesses(key, top, bottom);
-  const stage = `${background}${landmarks}
-    ${name === 'Nusa Tenggara Barat' ? '<path d="M312 289Q511 216 708 295T1110 299" class="travel-line" stroke="#9ce8dc" opacity=".48" stroke-width="2" fill="none"/>' : ''}
-    <use xlink:href="#wordmark" transform="translate(${action ? 105 : 26} ${action ? 80 : 65}) scale(${action ? .56 : .64})"/>
-    <g transform="translate(1015 197) scale(${map ? 1.11 : 1.04})">${figure}</g>
-    ${ambient}${map ? scenic.clouds : ''}${horizon}${action}${action ? '' : companions}`;
-  return { stage, sky: map ? provinceSky[seed[5] % provinceSky.length] : sky, sun, scene: `${key} ${top} ${bottom}`, description: map ? `Peta ${region(label)}. ${acts.get(bottom).title}.` : label };
+  const [top,bottom] = routes[name] ?? (/Catur/.test(label) ? ['clouds','library'] : [choose(tops,0),choose(bottoms,1)]);
+  const background = regional && ['ship','reef'].includes(bottom) ? coast() : '';
+  const exchange = theme === 'eid-fitri' ? '<g transform="translate(635 360)"><g class="pass-gift"><use xlink:href="#ketupat" transform="scale(.73)"/></g></g>'
+    : theme === 'ramadan' ? '<g transform="translate(636 346)"><g class="iftar"><path fill="#ffd884" d="M-34 22h68v7h-68z"/><path fill="#ac6150" d="M-26 10h16v12h-16zM-6 7h16v15H-6zM14 10h14v12H14z"/><path class="plume" stroke="#fff5cc" stroke-width="3" fill="none" d="M4 0v-8h-7v-8h7v-7"/></g></g>' : '';
+  const building = /Perumahan|Bangunan|Arsitektur/.test(label);
+  const scene = part => acts.has(part) ? acts.get(part).svg : scenic[part];
+  const skyDetail = theme === 'christmas' ? '<g transform="translate(530 62)"><g class="chime"><use xlink:href="#jingle" transform="scale(1.3)"/></g></g>' : '';
+  const figure = icon?.svg ?? illustration(key,theme,label);
+  const centre = 1143;
+  const mark = building ? 'translate(74 60) scale(.77)' : 'translate(-60 18) scale(.91)';
+  const stage = `${background}
+    <use xlink:href="#wordmark" transform="${mark}"/>
+    <g transform="translate(${centre} 191) scale(${map ? .52 : .87})">${figure}</g>
+    ${scene(top)}${skyDetail}${scene(bottom)}${exchange}${building ? acts.get('tower').svg : ''}${spectators(key,top,bottom,day,building)}`;
+  let labels = '';
+  if (map) labels = `<g transform="translate(${centre} 231)">${mapLabels(label)}</g>`;
+  if (icon) labels = `<g fill="#ffefbd"><title>${xml(icon.title)}</title>${lettering(icon.title,centre,322,2,244)}</g>`;
+  if (key === 'diplomacy' && label.includes('Indonesia dan ')) {
+    labels = `<g fill="#fff4cd">${lettering('Indonesia · ' + label.split('Indonesia dan ')[1],centre,320,1.7,281)}</g>`;
+  }
+  const description = [icon?.title ?? (map ? 'Peta '+name : label),
+    ...[top,bottom].filter(part => acts.has(part)).map(part => acts.get(part).title)].join('. ');
+  return {stage,labels,sky,sun,scene:[key,top,bottom].join(' '),description};
 }
 
 function caption(label) {
@@ -146,21 +174,17 @@ function caption(label) {
 export function render(iso, [theme, label], rotation) {
   const key = motif(theme, label);
   const seed = createHash('sha256').update(`${iso}:${label}`).digest();
+  const day = Date.parse(iso) / 86400000;
   let layout;
   if (key === 'default') {
     const names = rotation === 'studio' ? ['studio','tower','parade'] : rotation.split(' ');
-    const groups = names.map(name => acts.get(name));
+    const side = day % 2 && rotation !== 'studio' && rotation !== 'space' ? ' transform="translate(1400 0) scale(-1 1)"' : '';
     layout = {
-      scene: rotation, sky: '#263959', sun: '#5e8fb3', description: groups.map(g => g.title).join('. '),
-      stage: `<use xlink:href="#wordmark"/>${groups.map(g => g.svg).join('\n')}`,
+      scene: rotation, sky: '#263959', sun: '#5e8fb3', description: names.map(n => acts.get(n).title).join('. '),
+      stage: `<use xlink:href="#wordmark"/><g${side}>${names.map(n => acts.get(n).svg).join('\n')}</g>`,
     };
-  } else layout = eventStage(key, theme, label, seed);
+  } else layout = eventStage(key, theme, label, seed, day);
   const palette = `--sky:${layout.sky};--sun:${layout.sun};--accent:${layout.sun};--travel:${15000+seed.readUInt16BE(2)%5000}ms;--beat:${1200+seed[3]*2}ms;--drift:${25+seed[4]%32}px;--delay:-${5500+seed.readUInt16BE(6)%3800}ms;--departure:-${7500+seed.readUInt16BE(8)%7000}ms`;
-  let labels = '';
-  if (key === 'islands') labels = `<g transform="translate(1015 237) scale(1.11)">${mapLabels(label)}</g>`;
-  if (key === 'diplomacy' && label.includes('Indonesia dan ')) {
-    labels = `<g fill="#fff4cd">${lettering('Indonesia · ' + label.split('Indonesia dan ')[1],1015,321,2,395)}</g>`;
-  }
-  const fields = { ...layout, palette, description: xml(layout.description), theme, motif:key, caption:caption(label) + labels };
+  const fields = { ...layout, palette, description: xml(layout.description), theme, motif:key, caption:caption(label) + (layout.labels ?? ''), swim:layout.scene.split(' ').includes('reef') ? '' : swimming };
   return template.replace(/\{\{(\w+)\}\}/g, (_, name) => fields[name]);
 }

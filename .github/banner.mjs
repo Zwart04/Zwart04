@@ -132,14 +132,25 @@ if (process.argv[2] === '--test') {
     const text = banner.match(/<text id="occasion" [^>]*>(.*?)<\/text>/)?.[1] ?? '';
     assert.equal(text.replace(/<[^>]*>/g, ''), event[1], iso);
     assert(!banner.includes('undefined') && !banner.includes('{{'), iso);
+    habitats(banner, iso);
     if (event[1]) assert.match(banner, /id="headline"><path [^>]*d="M/, iso);
   }
-  assert.match(sample('2026-12-17'), /Mataram/);
-  assert.match(sample('2026-12-20'), /Kupang/);
+  assert.match(sample('2026-06-22'), /Monas|Monumen Nasional/i);
+  function habitats(banner, label) {
+    const stage = banner.slice(banner.indexOf('<g clip-path="url(#frame)">'));
+    assert.equal(stage.match(/href="#luna"/g)?.length, 1, label);
+    assert.equal(stage.match(/href="#swimmer"/g)?.length, 1, label);
+    assert.match(stage, /id="moon-sky"[^>]*><circle[^>]*\/><use xlink:href="#luna"\/>/, label);
+    const whale = stage.indexOf('href="#swimmer"');
+    const sea = stage.lastIndexOf('fill="url(#ocean)"', whale);
+    const channel = stage.lastIndexOf('clip-path="url(#channel)"', whale);
+    assert(sea >= 0 || channel >= 0, label);
+  }
   assert.match(sample('2026-05-02'), /data-motif="education"/);
   assert.match(sample('2026-11-10'), /data-motif="memorial"/);
   for (const scene of ['studio', 'space', ...activities[0].map((_, i) => activities.map(row => row[i]).join(' '))]) {
     const banner = render('2026-12-24', ['default', ''], scene);
+    habitats(banner, scene);
     const ids = new Set(Array.from(banner.matchAll(/ id="([^"]+)"/g), m => m[1]));
     for (const [, id] of banner.matchAll(/xlink:href="#([^"]+)"/g)) assert(ids.has(id), `${scene}: #${id}`);
   }
