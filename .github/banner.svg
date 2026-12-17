@@ -2,12 +2,16 @@
 <title id="bannerTitle">Zwart</title>
 <desc id="bannerDesc">{{description}}</desc>
 <defs>
-  <linearGradient id="skyline" x2="0" y2="1"><stop stop-color="#081426"/><stop offset=".64" stop-color="var(--sky)"/><stop offset="1" stop-color="#0a192a"/></linearGradient>
-  <radialGradient id="sun-glow"><stop stop-color="var(--sun)" stop-opacity=".42"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
+  <!-- A repeating displacement ramp samples the centre of each four-unit pixel. -->
+  <filter id="pixels" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="460" color-interpolation-filters="sRGB">
+    <feImage x="0" y="0" width="4" height="4" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAIAAABvrngfAAAAGElEQVR4nGN88oThBgMKYmG4wYAGqCkEAGyxCk4PxYgkAAAAAElFTkSuQmCC"/>
+    <feTile result="grid"/>
+    <feDisplacementMap in="SourceGraphic" in2="grid" scale="4.25" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
   <linearGradient id="ink" x2="0" y2="1"><stop stop-color="#fffdf2"/><stop offset="1" stop-color="#dceef8"/></linearGradient>
   <linearGradient id="land" x2=".3" y2="1"><stop stop-color="#c1edaa"/><stop offset=".51" stop-color="#6fd7ac"/><stop offset="1" stop-color="#32a5a5"/></linearGradient>
   <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#175771"/><stop offset="1" stop-color="#081d35"/></linearGradient>
-  <clipPath id="frame"><rect width="1400" height="460" rx="26"/></clipPath>
+  <clipPath id="frame"><path d="M16 0h1368v8h8v8h8v428h-8v8h-8v8H16v-8H8v-8H0V16h8V8h8Z"/></clipPath>
   <clipPath id="stage"><rect width="1400" height="420"/></clipPath>
   <clipPath id="highway"><rect x="218" width="940" height="107"/></clipPath>
   <pattern id="glints" width="291" height="109" patternUnits="userSpaceOnUse"><path fill="#d7f4ff" d="M19 44h3v3h-3zm121-18h2v2h-2zm85 60h3v3h-3zm37-66h2v2h-2zM84 72h2v2h-2z"/></pattern>
@@ -84,6 +88,11 @@
     <use class="headband" xlink:href="#band" transform="translate(44 10) scale(.9 .8)"/>
     <use xlink:href="#hat" class="winter" x="44" y="7"/>
     <use xlink:href="#sarong" class="festive" x="36" y="57"/>
+  </g>
+  <linearGradient id="streak" x2="1" y2="0"><stop stop-color="#d4faff"/><stop offset=".36" stop-color="#9f98ff" stop-opacity=".8"/><stop offset="1" stop-color="#ed8eff" stop-opacity="0"/></linearGradient>
+  <g id="shooting-star">
+    <path transform="rotate(-38.66)" fill="url(#streak)" d="M0-9L231 0 0 9ZM29-16l120-2-120 6ZM52 14l143 6-143-2Z"/>
+    <use xlink:href="#prism"/>
   </g>
 <g id="prism">
     <path fill="url(#star)" d="M-4-40h8v13h4v9h5v6h6v5h10v4h12v7H29v4H19v5h-6v6H8v9H4v12h-8V28h-4v-9h-5v-6h-6V8h-10V4h-12v-7h12v-4h10v-5h6v-6h5v-9h4z"/>
@@ -251,20 +260,24 @@
   .crowd{animation:crowd calc(var(--beat) * 2) ease-in-out infinite}
   @keyframes crowd{25%{rotate:-15deg;translate:-45px -6px}75%{rotate:15deg;translate:45px -6px}}
   .scratch{animation:roll 7s linear infinite}
-  .exhaust{animation:burn .26s ease-in-out infinite alternate}
+  .exhaust{animation:burn .26s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top center}
+  .starship .exhaust{transform-origin:left center}
   @keyframes burn{to{scale:.72 1.45}}
-  .saturn{animation:saturn var(--travel) linear infinite}
-  @keyframes saturn{25%{translate:150px -16px;scale:.75}50%{translate:300px 0}75%{translate:150px 15px;scale:1.16}}
-  .meteor{animation:meteor 6s ease-in-out infinite}
-  @keyframes meteor{25%{translate:-88px 0;rotate:90deg}65%{translate:65px 0;rotate:250deg}100%{rotate:360deg}}
-  .stargaze .meteor{animation-name:trackstar}
-  @keyframes trackstar{50%{translate:47px 12px;rotate:180deg}100%{rotate:360deg}}
+  .saturn{offset-path:path('M300 0A150 26 0 1 1 0 0A150 26 0 1 1 300 0Z');offset-rotate:0deg;animation:orbit-path var(--travel) linear infinite}
+  .space .saturn{offset-path:path('M316 0A166 28 0 1 1 -16 0A166 28 0 1 1 316 0Z')}
+  @keyframes orbit-path{0%{offset-distance:50%}25%{scale:.75}75%{scale:1.1}100%{offset-distance:150%}}
+  .meteor{translate:-100px 80px;animation:meteor 5.4s linear -2.7s infinite}
+  @keyframes meteor{
+    0%{translate:0 0;opacity:0}
+    12%,72%{opacity:1}
+    92%,100%{translate:-200px 160px;opacity:0}
+  }
   .signal{animation:signal 4s ease-in-out infinite}
   @keyframes signal{0%{scale:.2;opacity:0}40%{scale:1;opacity:1}100%{translate:-130px 0;opacity:0}}
-  .observer{animation:study 5s ease-in-out infinite alternate;transform-origin:45px 123px}
-  @keyframes study{to{rotate:-8deg}}
-  .telescope{transform-origin:6px 63px;animation:look 5s ease-in-out infinite alternate}
-  @keyframes look{to{rotate:-28deg}}
+  .observer{animation:study 5.4s ease-in-out -2.7s infinite;transform-origin:45px 123px}
+  @keyframes study{78%{rotate:-8deg}}
+  .telescope{transform-origin:6px 63px;animation:look 5.4s ease-in-out -2.7s infinite}
+  @keyframes look{0%,100%{rotate:42deg}78%{rotate:-24deg}}
   .masonry{animation:build 9s ease-in-out -6.5s infinite}
   @keyframes build{0%,8%{opacity:0;translate:-61px -19px}10%{opacity:1}25%,92%{translate:0 0;opacity:1}99%,100%{opacity:0}}
   .middle{animation-name:middle}
@@ -326,8 +339,8 @@
   @keyframes flagwave{50%{rotate:-18deg;translate:24px 0}}
   .countdown{animation:countdown 2.5s ease-in-out infinite;transform-origin:50px 0}
   @keyframes countdown{50%{scale:.5 1.6}}
-  .ice-spin{animation:spinice 6s ease-in-out infinite}
-  @keyframes spinice{30%{translate:70px 0}65%{translate:-41px 0;rotate:y 360deg}100%{rotate:y 360deg}}
+  .ice-spin{animation:spinice 6s linear infinite}
+  @keyframes spinice{25%{translate:48px -13px;rotate:y 90deg}50%{translate:96px 0;rotate:y 180deg}75%{translate:48px 13px;rotate:y 270deg}100%{rotate:y 360deg}}
   .shiver{animation:shiver 1.1s ease-in-out infinite}
   @keyframes shiver{25%,75%{translate:-8px -5px}50%{translate:6px 0}}
   /* Each moving foreground clears the clipping window before wrapping. */
@@ -349,6 +362,7 @@
   .rover{--from:-190px;--to:1450px}
   .starship{--from:620px;--to:-1390px}
   .orbiting .starship{--to:-1030px}
+  .orbiting .saturn{offset-path:path('M300 0A150 18 0 1 1 0 0A150 18 0 1 1 300 0Z')}
   .dive{--from:1570px;--to:-165px;--rest:700px;transform:translateY(381px)}
   .cloudride,.airplane,.zeppelin,.balloon-ride{animation-name:pass-by,breathe;animation-duration:var(--travel),4s;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite}
   .ferry-inner,.diver,.float-free{animation:breathe 4s ease-in-out infinite}
@@ -365,7 +379,7 @@
   .board{animation:mount var(--travel) linear var(--delay) infinite}
   @keyframes mount{0%,9%{translate:-94px 28px}15%{translate:-42px -11px}19%,100%{translate:0 0}}
   .lane{clip-path:url(#highway)}
-  .act{shape-rendering:geometricPrecision}
+  .banner{shape-rendering:crispEdges;image-rendering:pixelated}
   [data-motif="islands"] .ferry{--delay:var(--departure)}
   [data-motif="islands"] .sail{translate:68px 0}
   [data-motif="islands"] .sonar{stroke-width:1}
@@ -385,7 +399,7 @@
   @keyframes peek{24%{translate:6px -8px}44%{translate:12px 0}64%{rotate:3deg}}
   .drift{animation:drift 8s linear infinite}
   @keyframes drift{25%{translate:-26px -10px;rotate:-4deg}50%{translate:-51px 0}75%{translate:-26px 9px;rotate:5deg}}
-  .blink,.fin,.spark,.tail,.bar,.twinkle,.sway,.spin,.heartbeat,.plume,.note-up{transform-box:fill-box;transform-origin:center}
+  .blink,.fin,.spark,.tail,.bar,.twinkle,.sway,.spin,.heartbeat,.plume,.note-up,.radar{transform-box:fill-box;transform-origin:center}
   .blink{animation:blink 5s ease infinite}
   @keyframes blink{0%,91%,96%,100%{scale:1}94%{scale:1 .1}}
   .tail,.fin{animation:swish 2.3s ease-in-out infinite;transform-origin:left bottom}
@@ -418,15 +432,23 @@
   .banner{ {{palette}} }
 ]]></style>
 <g clip-path="url(#frame)">
-<rect width="1400" height="460" fill="url(#skyline)"/>
-<ellipse cx="605" cy="332" rx="705" ry="331" fill="url(#sun-glow)"/>
+<g filter="url(#pixels)">
+<rect width="1400" height="460" fill="#0b162c"/>
+<g fill="var(--sky)">
+  <path opacity=".2" d="M0 64h1400v396H0z"/>
+  <path opacity=".3" d="M0 120h1400v340H0z"/>
+  <path opacity=".4" d="M0 168h1400v292H0z"/>
+  <path opacity=".5" d="M0 208h1400v252H0z"/>
+</g>
+<path fill="var(--sun)" opacity=".1" d="M0 256h1400v144H0z"/>
 <rect width="1400" height="246" fill="url(#glints)" opacity=".62"/>
 <g opacity=".095"><rect class="cirrus" width="2140" y="46" height="192" fill="url(#mist)"/></g>
-<path fill="#122a44" opacity=".75" d="M0 313L80 209l39 25 35-13 55 40 44-5 112 64 109-32 98 24 57-29 32 11 67-46 73 55 130-29 210 25 148-79 35 23 76-70v287H0Z"/>
-<path fill="#0c2135" d="M0 286l63-15 80 28 67-4 78 38 172-22 79 17 88-25 50 9 115-34 70 37 200 19 170-25 168-51v202H0Z"/>
-<path fill="#081a2b" d="M0 349q233-45 451-9t532 0q257-46 417-7v127H0Z"/>
+<path fill="#12243b" opacity=".58" d="M0 268h24v-16h24v-20h20v-16h40v12h20v12h32v-12h28v16h20v12h20v20h72v16h120v-16h80v12h100v-24h56v-16h40v-16h44v20h32v20h48v16h164v-16h60v16h72v-20h52v-12h44v-20h36v-16h36v16h32v-24h24v-20h20v-16h40v284H0Z"/>
+<path fill="#0c2135" d="M0 284h56v-12h44v16h56v12h88v16h80v12h100v-12h144v-16h96v8h60v-12h48v-12h36v12h32v16h96v12h120v-12h76v-16h56v-16h72v-16h40v196H0Z"/>
+<path fill="#081a2b" d="M0 348h96v-12h132v-8h124v8h88v12h192v-12h116v-8h152v12h124v-8h124v-12h120v8h132v132H0Z"/>
 <g transform="translate(0 40)" clip-path="url(#stage)">
 {{stage}}
+</g>
 </g>
 {{caption}}
 </g>
@@ -598,18 +620,18 @@
 </g>
 <g class="act stargaze"><title>Muse mengikuti Gemini dengan teleskop</title>
   <g transform="translate(1235 168)"><use class="observer" xlink:href="#yeti"/><g class="telescope"><path fill="#719ae8" d="M13 60l-70-49-12 18 75 39z"/><path stroke="#cedbfe" stroke-width="9" d="M-51 5l-22 30"/></g></g>
-  <g transform="translate(1192 149)"><g class="meteor"><use xlink:href="#prism" transform="scale(.6)"/></g></g>
+  <g transform="translate(1322 29)"><g class="meteor"><use xlink:href="#shooting-star" transform="scale(.6)"/></g></g>
 </g>
 <g class="act race"><title>Mistral dan Qwen balapan, DeepSeek membawa bendera dan MiniMax memberi aba-aba</title>
   <path stroke="#465776" stroke-dasharray="25 15" stroke-width="4" d="M44 363h1312"/>
   <g transform="translate(1000 311)"><g class="racer"><use xlink:href="#kitten" transform="scale(.65)"/><path fill="#fa696f" d="M-13 30h85v12h-85z"/><path stroke="#a1b9c9" stroke-width="10" d="M-4 45H9m36 0h13"/></g></g>
-  <g transform="translate(1000 367)"><g class="racer" style="animation-delay:-1.8s"><use xlink:href="#rider" transform="translate(49 -6) scale(-.58 .58)"/><path fill="#5edbb1" d="M-13 30h85v12h-85z"/><path stroke="#a1b9c9" stroke-width="10" d="M-4 45H9m36 0h13"/></g></g>
-  <g transform="translate(139 364)"><g class="flagman"><use xlink:href="#swimmer"/><path fill="#ffc768" d="M40-47h49v20H45V0h-5z"/></g></g><g transform="translate(1180 364)"><use class="countdown" xlink:href="#sound"/></g>
+  <g transform="translate(1000 367)"><g class="racer" style="--travel:6.8s;--delay:-1.8s"><use xlink:href="#rider" transform="translate(49 -6) scale(-.58 .58)"/><path fill="#5edbb1" d="M-13 30h85v12h-85z"/><path stroke="#a1b9c9" stroke-width="10" d="M-4 45H9m36 0h13"/></g></g>
+  <g transform="translate(139 303) scale(.55)"><g class="flagman"><use xlink:href="#swimmer"/><path fill="#ffc768" d="M40-47h49v20H45V0h-5z"/></g></g><g transform="translate(1120 306) scale(.55)"><use class="countdown" xlink:href="#sound"/></g>
 </g>
 <g class="act snow"><title>Qwen dan Mistral meluncur di atas es ditemani DeepSeek dan MiniMax</title>
   <path fill="#285479" d="M0 388h1400v24H0z"/><path stroke="#aadcff" stroke-width="4" d="M15 390h1370"/>
   <g transform="translate(271 321)"><g class="sled"><use xlink:href="#kitten" x="-63" y="5"/><use xlink:href="#rider" transform="translate(30 0) scale(.84)"/><path fill="#f55e64" d="M-85 58h184v-9h11v16H-85z"/></g></g>
-  <g transform="translate(1145 351)"><use class="ice-spin" xlink:href="#swimmer"/></g><g transform="translate(51 353)"><use class="shiver" xlink:href="#sound"/></g>
+  <g transform="translate(1145 308) scale(.65)"><use class="ice-spin" xlink:href="#swimmer"/></g><g transform="translate(51 310) scale(.64)"><use class="shiver" xlink:href="#sound"/></g>
 </g>
 <g class="act parade"><title>DeepSeek menarik gerbong Qwen, Mistral dan MiniMax</title>
   <path stroke="#7f829f" stroke-width="5" stroke-dasharray="20 8" d="M24 396h1352"/>
@@ -618,9 +640,9 @@
 <g class="act orbiting"><title>Qwen mengorbit, DeepSeek terbang, Mistral mengapung dan MiniMax mengirim sinyal</title>
   <path fill="#242c42" d="M0 390h150v-8h110v9h220v-4h183v9h212v-10h337v8h188v26H0z"/>
   <path fill="#48597a" d="M18 399h87v4H18zm245 5h128v6H263zm710-9h99v6h-99z"/>
-  <g transform="translate(182 360)"><ellipse rx="150" ry="26" cx="150" fill="none" stroke="#506f92" stroke-width="2"/><g class="saturn"><circle fill="#263651" stroke="#92d7ff" stroke-width="4" r="31"/><use xlink:href="#rider" transform="translate(-22 -25) scale(.59)"/></g></g>
-  <g transform="translate(910 356)"><use class="starship" xlink:href="#swimmer"/></g>
-  <g transform="translate(1280 365)"><g class="float-free" style="animation-delay:-1.5s"><use xlink:href="#kitten" transform="translate(-26 -18) scale(.65)"/></g></g>
+  <g transform="translate(182 335)"><ellipse rx="150" ry="18" cx="150" fill="none" stroke="#506f92" stroke-width="2"/><g class="saturn"><circle fill="#263651" stroke="#92d7ff" stroke-width="4" r="23"/><use xlink:href="#rider" transform="translate(-16 -19) scale(.44)"/></g></g>
+  <g transform="translate(910 397)"><g class="starship"><use xlink:href="#swimmer" transform="scale(.65)"/></g></g>
+  <g transform="translate(1280 338)"><g class="float-free" style="animation-delay:-1.5s"><use xlink:href="#kitten" transform="translate(-26 -18) scale(.58)"/></g></g>
   <g transform="translate(1050 360)"><use class="signal" xlink:href="#sound"/></g>
 </g>
 <g class="act space"><title>Codex dan Clawd menjelajahi luar angkasa</title>
@@ -629,13 +651,13 @@
   <path fill="#48597a" d="M18 399h87v4H18zm245 5h128v6H263zm710-9h99v6h-99z"/>
   <g transform="translate(94 201)"><g class="rocket"><path fill="#d6e5ff" d="M-39 40V-43l39-54 39 54v83z"/><path fill="#ff775e" d="M-24-64 0-97l24 33zM-39 0l-21 48h24V0zm78 0 21 48H36V0z"/><use xlink:href="#pilot" transform="translate(-32 -40) scale(.75)"/><g transform="translate(0 40)"><path class="exhaust" fill="#ffbd4b" d="M-21 0H21L0 49z"/></g></g></g>
   <g transform="translate(380 58)"><ellipse rx="166" ry="28" cx="150" fill="none" stroke="#48597a" stroke-width="2"/><use xlink:href="#luna" x="150"/><g class="saturn"><circle fill="#263651" stroke="#92d7ff" stroke-width="4" r="34"/><use xlink:href="#rider" transform="translate(-22 -25) scale(.59)"/></g></g>
-  <g transform="translate(906 53)"><use class="meteor" xlink:href="#prism"/></g>
+  <g transform="translate(1090 14) scale(.45)"><g class="meteor"><use xlink:href="#shooting-star" transform="scale(1.3)"/></g></g>
   <g transform="translate(1235 168)"><use class="observer" xlink:href="#yeti"/><g class="telescope"><path fill="#719ae8" d="M13 60l-70-49-12 18 75 39z"/><path stroke="#cedbfe" stroke-width="9" d="M-51 5l-22 30"/></g></g>
-  <g transform="translate(57 320)"><g class="rover"><use xlink:href="#builder" transform="translate(0 5) scale(.7)"/><path fill="var(--accent)" d="M-12 38H87v19H-12z"/><path stroke="#aab7da" stroke-width="5" d="M76 38V-6"/><path fill="#fe7580" d="M78-6h29V9H78z"/><circle fill="#7390b9" cx="9" cy="57" r="13"/><circle fill="#7390b9" cx="66" cy="57" r="13"/></g></g>
-  <g transform="translate(1230 357)"><g class="starship"><use xlink:href="#swimmer"/><path class="exhaust" fill="var(--accent)" d="M61-8h47L61 5z"/></g></g>
+  <g transform="translate(57 345)"><g class="rover"><use xlink:href="#builder" transform="translate(0 5) scale(.7)"/><path fill="var(--accent)" d="M-12 38H87v19H-12z"/><path stroke="#aab7da" stroke-width="5" d="M76 38V-6"/><path fill="#fe7580" d="M78-6h29V9H78z"/><circle fill="#7390b9" cx="9" cy="57" r="13"/><circle fill="#7390b9" cx="66" cy="57" r="13"/></g></g>
+  <g transform="translate(1230 315)"><g class="starship"><g transform="scale(.6)"><use xlink:href="#swimmer"/><path class="exhaust" fill="var(--accent)" d="M61-8h47L61 5z"/></g></g></g>
   <g transform="translate(159 88)"><g class="float-free"><use xlink:href="#bot" x="-32" y="-29"/></g></g>
-  <g transform="translate(1280 365)"><g class="float-free" style="animation-delay:-1.5s"><use xlink:href="#kitten" transform="translate(-26 -18) scale(.65)"/></g></g>
-  <g transform="translate(1080 49)"><use class="signal" xlink:href="#sound"/></g>
+  <g transform="translate(1262 78)"><g class="float-free" style="animation-delay:-1.5s"><use xlink:href="#kitten" transform="translate(-26 -18) scale(.58)"/></g></g>
+  <g transform="translate(920 49)"><use class="signal" xlink:href="#sound"/></g>
 </g>
 <g class="act studio"><title>Codex menulis kode, Clawd dan Grok menyusun menara sambil Muse mengirim hati</title>
   <g transform="translate(445 14)"><use xlink:href="#pilot"/>  <path fill="#61718f" d="M5 75h136v9H5z"/>

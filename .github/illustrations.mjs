@@ -1,4 +1,5 @@
 import islands from './islands.json' with { type: 'json' };
+import { lettering } from './pixel.mjs';
 
 // BPS-Statistics Indonesia, WFP, OCHA ROAP (2020), via geoBoundaries IDN ADM2.
 // https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/ — CC BY 3.0 IGO.
@@ -11,10 +12,7 @@ export function region(label) {
 
 function atlas(label) {
   const name = region(label);
-  const { path, x, y, place } = islands[name];
-  const ntb = name === 'Nusa Tenggara Barat';
-  const side = x > 295 ? -1 : 1;
-  const dy = y < 51 ? 44 : -41;
+  const { path, x, y } = islands[name];
   return `${credit}
     <g transform="translate(-210 -100)">
       <path id="coast" d="${path}" fill-rule="evenodd" pathLength="1000"/>
@@ -25,12 +23,24 @@ function atlas(label) {
       </g>
       <g transform="translate(${x} ${y})">
         <circle class="radar" fill="none" stroke="#ffe695" stroke-width="2" r="16"/>
-        <path stroke="#fff1be" fill="none" d="M0 0l${side*26} ${dy}h${side*14}"/>
-        <use xlink:href="#pin"/><circle cy="-20" r="4" fill="#fff"/>
-        <text x="${side*46}" y="${dy+6}" text-anchor="${side < 0 ? 'end' : 'start'}" font-size="18" font-weight="650" stroke="#112e40" stroke-width="5" paint-order="stroke" fill="#fff7d5">${place}</text>
+        <use xlink:href="#pin"/><rect x="-4" y="-24" width="8" height="8" fill="#fff"/>
       </g>
-      ${ntb ? '<g fill="#ccffef" font-size="14" font-weight="600" letter-spacing="2" text-anchor="middle"><text x="57" y="174">LOMBOK</text><text x="279" y="179">SUMBAWA</text></g>' : ''}
     </g>`;
+}
+
+export function mapLabels(label) {
+  const name = region(label);
+  const { x, y, place } = islands[name];
+  const side = x > 210 ? -1 : 1;
+  const dy = y < 51 ? 44 : -41;
+  return `<g transform="translate(-210 -100)" fill="#fff7d5"><title>${place}</title>
+    <g transform="translate(${x} ${y})">
+      <path stroke="#fff1be" stroke-width="2" fill="none" d="M0 0v${dy}h${side*27}"/>
+      <rect fill="#112e40" x="${side > 0 ? 27 : -37 - place.length*12}" y="${dy-12}" width="${10 + place.length*12}" height="24"/>
+      ${lettering(place, side*32, dy-7, 2, 167, side < 0 ? 'end' : 'start')}
+    </g>
+    ${name === 'Nusa Tenggara Barat' ? `<g fill="#ccffef">${lettering('Lombok',57,164,2,100)}${lettering('Sumbawa',279,164,2,110)}</g>` : ''}
+  </g>`;
 }
 
 const globe = '<circle r="69" fill="#164569" stroke="#8dd9f2" stroke-width="4"/><g fill="none" stroke="#6bb4cf" stroke-width="2"><ellipse rx="34" ry="69"/><path d="M-68 0H68M-58-34H58M-58 34H58"/></g><path fill="#7cd3ad" d="M-52-42l34-17 18 13-6 17-20 3-4 23-19-4-12-16zM-20 7l19-9 23 19-27 37-15-18zM18-42l23 3 21 24-20 20-20-11-11-18z"/>';
@@ -84,13 +94,9 @@ export function illustration(key, theme, label) {
   if (/Pancasila/.test(label)) theme = 'pancasila';
   if (/Hari Pos |Filateli/.test(label)) return '<g class="spring"><rect x="-90" y="-56" width="180" height="112" rx="8" fill="#ffdfa1"/><path fill="none" stroke="#b67954" stroke-width="5" d="M-87-51L0 14 87-51"/><circle r="16" fill="#ed6756"/></g>';
   if (/Hari (Puisi|Bahasa|Dongeng|Arsip)/.test(label)) return book;
-  if (/Matematika/.test(label)) return '<text class="spring" fill="#c5f4fc" font-family="serif" font-size="92" text-anchor="middle" y="25">π ≈ 3,14</text>';
+  if (/Matematika/.test(label)) return `<g class="spring" fill="#c5f4fc">${lettering('π ≈ 3,14', 0, -25, 7, 320)}</g>`;
   if (/Keantariksaan/.test(label)) return art.science;
   if (/Hari Pohon|Menanam Pohon|Mangrove/.test(label)) return `<g transform="translate(0 77)"><g class="grow"><g transform="translate(0 -77)">${tree}</g></g></g>`;
-  if (key === 'diplomacy' && label.includes('Indonesia dan ')) {
-    const partner = label.split('Indonesia dan ')[1].replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-    return art.diplomacy + `<text x="0" y="95" font-size="16" fill="#fff4cd" text-anchor="middle">Indonesia · ${partner}</text>`;
-  }
   if (theme === 'vesak') return '<g class="heartbeat" fill="#ffb0cf"><path d="M0 50Q-52 12 0-83Q52 12 0 50M-6 60Q-86 52-86-39Q-10-16-6 60M6 60Q86 52 86-39Q10-16 6 60"/></g>';
   if (theme.startsWith('eid-')) return art.crescent + '<use class="sway" xlink:href="#ketupat" x="-118" y="-27"/>';
   if (theme === 'pancasila') return '<path class="heartbeat" fill="#ffd679" d="M0-86 23-28 88-26 37 14 55 77 0 42-55 77-37 14-88-26-23-28Z"/>';

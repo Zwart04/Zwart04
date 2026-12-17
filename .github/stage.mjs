@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { illustration, region } from './illustrations.mjs';
+import { illustration, mapLabels, region } from './illustrations.mjs';
+import { lettering } from './pixel.mjs';
 import { motif } from './motifs.mjs';
 
 // Only ship today's actors. Hidden groups must not start hundreds of unused animations.
@@ -62,10 +63,10 @@ const scenic = {
 function coast(name) {
   const rinjani = name === 'Nusa Tenggara Barat';
   return `<g id="landscape">
-    <path fill="#18435a" d="M0 343V244L90 186l33 7 45-21 66 66 105 58 75-14 133 47 119-21 66 27 166-32 84 28 170-42 57 13 88-44 103-21v118Z"/>
-    ${rinjani ? `<path fill="#286079" d="M0 259l90-73 33 7 45-21 66 66-71-39-28 29-47-24Z"/>
+    <path fill="#16364b" d="M0 348V248h20v-12h16v-16h20v-16h20v-16h28v8h24v-12h20v-12h28v16h12v16h20v16h16v16h28v20h36v16h52v20h108v-12h36v16h68v16h88v-12h72v20h116v-12h56v-16h44v16h88v-12h52v-12h40v-12h64v12h52v-16h40v-20h32v-12h36v-12h48v124Z"/>
+    ${rinjani ? `<path fill="#255069" d="M36 236v-16h20v-16h20v-16h28v8h24v-12h20v-12h28v16h12v16h20v16h-24v-12h-24v12h-16v12h-16v-12h-24v-12H80v12H64v16Z"/>
       <g transform="translate(55 256)"><path fill="#bf8857" d="M12 38h68v40H12z"/><path fill="#48303a" d="M-6 48Q16-20 46-22T98 48Z"/><path fill="#eab568" d="M-8 48Q17-18 46-19T100 48L71 28H22Z"/><path fill="#2b2633" d="M34 78V48h24v30z"/><path stroke="#d79960" stroke-width="6" d="M16 75v13m58-13v13"/></g>` : ''}
-    <path fill="#0d3345" d="M0 335l216 7 141-35 190 20 150-11 137 39 140-27 110 14 109-25 207-32v103H0Z"/>
+    <path fill="#0e2a3e" d="M0 336h220v-8h52v-12h52v-12h72v12h128v8h104v-8h96v12h64v12h108v-12h108v8h116v-12h76v-12h72v-12h64v-12h68v100H0Z"/>
     <rect y="346" width="1400" height="74" fill="url(#sea)"/><rect class="current" y="347" width="1620" height="73" fill="url(#ripples)" opacity=".42"/>
   </g>`;
 }
@@ -79,7 +80,7 @@ function witnesses(key, top, bottom) {
     cast.push([671,72,'luna',.82]);
   }
   if (!transit) cast.push([421,332,'kitten',.88],[899,321,'rider',.88],[1066,360,'swimmer',.7],[760,356,'sound',.72]);
-  else if (bottom === 'clinic') cast.push([479,98,'kitten',.78],[603,84,'rider',.82],[837,71,'swimmer',.66],[1011,57,'sound',.7]);
+  else if (bottom === 'clinic') cast.push([421,60,'kitten',.78],[547,44,'rider',.78],[837,71,'swimmer',.66],[1011,57,'sound',.7]);
   const moves = {builder:'salute', yeti:'encourage', prism:'disco', bot:'survey', pilot:'read', luna:'phase-wheel', kitten:'stretch', rider:'peek', swimmer:'drift', sound:'bass'};
   const castArt = cast.map(([x,y,id,scale],i) => `<g transform="translate(${x} ${y}) scale(${scale})"><use class="${still ? '' : moves[id]}" style="animation-delay:-${i*.47}s" xlink:href="#${id}"/></g>`).join('');
   const prop = {
@@ -118,7 +119,7 @@ function eventStage(key, theme, label, seed) {
     ? '<g transform="translate(51 256)"><path fill="#ab714a" d="M0 78Q12 36 39-17Q67 36 79 78Z"/><path fill="none" stroke="#e7bc72" stroke-width="4" d="M15 39h49M9 54h60M4 69h71"/><path fill="#2b2633" d="M32 78V56h15v22Z"/></g>' : '';
   const companions = map ? `<g transform="translate(225 271) scale(.72)"><use class="salute" xlink:href="#builder"/></g>
     <g transform="translate(1270 207) scale(.9)"><use class="encourage" xlink:href="#yeti"/></g>
-    <use class="twinkle" xlink:href="#prism" transform="translate(1304 177) scale(.52)"/>
+    <g transform="translate(1400 18) scale(.86)"><g class="meteor"><use xlink:href="#shooting-star" transform="scale(.68)"/></g></g>
     <g transform="translate(101 85) scale(.8)"><use class="survey" xlink:href="#bot"/></g>` : witnesses(key, top, bottom);
   const stage = `${background}${landmarks}
     ${name === 'Nusa Tenggara Barat' ? '<path d="M312 289Q511 216 708 295T1110 299" class="travel-line" stroke="#9ce8dc" opacity=".48" stroke-width="2" fill="none"/>' : ''}
@@ -135,9 +136,10 @@ function caption(label) {
     const split = label.lastIndexOf(' ', Math.ceil(label.length / 2));
     lines.splice(0, 1, label.slice(0, split), label.slice(split + 1));
   }
-  return `<g fill="#eef7fa" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="550">
-    <text id="occasion" x="700" font-size="${lines.length === 1 ? 20 : 17}">${lines.map((s,i) => `<tspan x="700" y="${lines.length === 1 ? 30 : 18+i*19}">${xml(s)}</tspan>`).join(' ')}</text>
-    <path stroke="var(--accent)" stroke-width="2" opacity=".65" d="M43 24h80m1154 0h80"/>
+  return `<g fill="#eef7fa">
+    <text id="occasion" visibility="hidden">${xml(label)}</text>
+    <g id="headline">${lines.map((s,i) => lettering(s,700,lines.length === 1 ? 15 : 4+i*20,lines.length === 1 ? 2.5 : 2,1100)).join('')}</g>
+    <path fill="var(--accent)" opacity=".7" d="M44 22h80v4H44zm1232 0h80v4h-80z"/>
   </g>`;
 }
 
@@ -154,6 +156,11 @@ export function render(iso, [theme, label], rotation) {
     };
   } else layout = eventStage(key, theme, label, seed);
   const palette = `--sky:${layout.sky};--sun:${layout.sun};--accent:${layout.sun};--travel:${15000+seed.readUInt16BE(2)%5000}ms;--beat:${1200+seed[3]*2}ms;--drift:${25+seed[4]%32}px;--delay:-${5500+seed.readUInt16BE(6)%3800}ms;--departure:-${7500+seed.readUInt16BE(8)%7000}ms`;
-  const fields = { ...layout, palette, description: xml(layout.description), theme, motif:key, caption:caption(label) };
+  let labels = '';
+  if (key === 'islands') labels = `<g transform="translate(1015 237) scale(1.11)">${mapLabels(label)}</g>`;
+  if (key === 'diplomacy' && label.includes('Indonesia dan ')) {
+    labels = `<g fill="#fff4cd">${lettering('Indonesia · ' + label.split('Indonesia dan ')[1],1015,321,2,395)}</g>`;
+  }
+  const fields = { ...layout, palette, description: xml(layout.description), theme, motif:key, caption:caption(label) + labels };
   return template.replace(/\{\{(\w+)\}\}/g, (_, name) => fields[name]);
 }
