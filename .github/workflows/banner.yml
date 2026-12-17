@@ -4,7 +4,7 @@ on:
     - cron: '1 17 * * *' # 00.01 WIB
   workflow_dispatch:
   push:
-    paths: ['.github/banner.mjs', '.github/events.json', '.github/workflows/banner.yml']
+    paths: ['.github/*.mjs', '.github/banner.svg', '.github/islands.json', '.github/events.json', '.github/workflows/banner.yml']
 permissions:
   contents: write
 jobs:

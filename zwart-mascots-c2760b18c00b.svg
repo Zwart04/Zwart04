@@ -1,0 +1,482 @@
+<svg class="banner" data-theme="national" data-scene="islands flightdeck ship" data-motif="islands" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1400" height="460" viewBox="0 0 1400 460" role="img" aria-labelledby="bannerTitle occasion bannerDesc">
+<title id="bannerTitle">Zwart</title>
+<desc id="bannerDesc">Peta Nusa Tenggara Barat. Qwen dan Mistral berlayar bersama MiniMax, dikawal DeepSeek.</desc>
+<defs>
+  <linearGradient id="skyline" x2="0" y2="1"><stop stop-color="#081426"/><stop offset=".64" stop-color="var(--sky)"/><stop offset="1" stop-color="#0a192a"/></linearGradient>
+  <radialGradient id="sun-glow"><stop stop-color="var(--sun)" stop-opacity=".42"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ink" x2="0" y2="1"><stop stop-color="#fffdf2"/><stop offset="1" stop-color="#dceef8"/></linearGradient>
+  <linearGradient id="land" x2=".3" y2="1"><stop stop-color="#c1edaa"/><stop offset=".51" stop-color="#6fd7ac"/><stop offset="1" stop-color="#32a5a5"/></linearGradient>
+  <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#175771"/><stop offset="1" stop-color="#081d35"/></linearGradient>
+  <clipPath id="frame"><rect width="1400" height="460" rx="26"/></clipPath>
+  <clipPath id="stage"><rect width="1400" height="420"/></clipPath>
+  <clipPath id="highway"><rect x="218" width="940" height="107"/></clipPath>
+  <pattern id="glints" width="291" height="109" patternUnits="userSpaceOnUse"><path fill="#d7f4ff" d="M19 44h3v3h-3zm121-18h2v2h-2zm85 60h3v3h-3zm37-66h2v2h-2zM84 72h2v2h-2z"/></pattern>
+  <pattern id="ripples" width="220" height="54" patternUnits="userSpaceOnUse"><path fill="none" stroke="#83def2" stroke-linecap="round" stroke-width="2" d="M8 7h40m12 0h9m50 21h27m8 0h50M41 45h34m12 0h8"/></pattern>
+  <pattern id="mist" width="740" height="130" patternUnits="userSpaceOnUse"><path fill="#beecf7" d="M32 46h26V36h17V24h32v12h23v10h36v6H32zm380 45h52V79h36V68h41v8h38v14h46v6H412z"/></pattern>
+  <g id="wordmark" fill="url(#ink)"><g transform="translate(226.00 294)"><g class="letter l1"><path transform="scale(0.1245117 -0.1245117)" d="M52 0H1265V306H500C554 366 607 427 658 487L1258 1216V1360H1258V1490H70V1184H818C765 1125 713 1065 662 1006L52 274Z"/></g></g>
+<g transform="translate(385.98 294)"><g class="letter l2"><path transform="scale(0.1245117 -0.1245117)" d="M402 0H801L991 753C1007 816 1022 889 1040 976C1058 889 1073 816 1089 753L1280 0H1678L2076 1490H1688L1540 828C1512 697 1486 567 1462 436C1436 567 1408 697 1378 828L1219 1490H862L703 828C672 696 644 565 618 434C594 565 568 696 540 828L392 1490H5Z"/></g></g>
+<g transform="translate(641.09 294)"><g class="letter l3"><path transform="scale(0.1245117 -0.1245117)" d="M5 0H396L487 287H1016L1104 0H1506L991 1490H517ZM577 568 604 655C656 821 704 984 755 1167C805 984 853 821 902 655L929 568Z"/></g></g>
+<g transform="translate(825.23 294)"><g class="letter l4"><path transform="scale(0.1245117 -0.1245117)" d="M96 0H456V495H688L931 0H1311L1025 568C1181 649 1272 795 1272 986C1272 1295 1055 1490 710 1490H96ZM456 778V1195H685C830 1195 920 1113 920 986C920 860 830 778 686 778Z"/></g></g>
+<g transform="translate(988.95 294)"><g class="letter l5"><path transform="scale(0.1245117 -0.1245117)" d="M42 1184H481V0H841V1184H1279V1490H42Z"/></g></g></g>
+  <path id="bird" fill="none" stroke="#e5f5ff" stroke-linecap="round" stroke-width="2.4" d="M-11 0Q-4-2 0 5Q4-2 11 0"/>
+  <path id="pin" fill="#ff855b" stroke="#fff8d6" stroke-width="2" d="M0 0C-4-6-12-12-12-20a12 12 0 0 1 24 0C12-12 4-6 0 0Z"/>
+  <g id="fir"><path fill="#112f42" d="M0 0v-12h-17l9-17h-6L4-65l18 36h-6l9 17H8V0z"/></g>
+  <linearGradient id="star" x2="1" y2="1"><stop stop-color="#f77781"/><stop offset=".4" stop-color="#ad87ff"/><stop offset=".7" stop-color="#518fff"/><stop offset="1" stop-color="#62e1ee"/></linearGradient>
+  <g id="hat">
+    <path fill="#ec4657" d="M-19 0v-10h6v-7h8v-6h21v5h6v6h5v7h-8v-5h-6V0z"/>
+    <path fill="#fff" d="M-22-5h42v7h-42zm44-3h9v9h-9z"/>
+  </g>
+  <g id="scarf">
+    <path fill="#ee4455" d="M-24 0h48v8H12v13H2V8h-26z"/>
+    <path fill="#fff2da" d="M-17 0h5v8h-5zM2 14h10v4H2zM15 0h5v8h-5z"/>
+  </g>
+  <pattern id="kawung" patternUnits="userSpaceOnUse" width="12" height="12">
+    <rect width="12" height="12" fill="#713c26"/>
+    <path fill="#ffdb93" d="M6 6Q-3 6 1 1Q6-3 6 6Q6-3 11 1Q15 6 6 6Q15 6 11 11Q6 15 6 6Q6 15 1 11Q-3 6 6 6"/>
+  </pattern>
+  <linearGradient id="flag" x2="0" y2="1"><stop offset=".5" stop-color="#ed3545"/><stop offset=".5" stop-color="#fff"/></linearGradient>
+  <g id="band">
+    <path fill="#f64a4e" d="M-30 0h60v6h-60zM-30 3h-8v-5h-8v7h8v4h8z"/>
+    <path fill="#fff" d="M-30 6h60v6h-60zM-30 9h-8v5h-7v6h10v-5h5z"/>
+  </g>
+  <path id="sparkle" d="M-3-11h6v8h8v6H3v8h-6V3h-8v-6h8z"/>
+  <g id="sarong">
+    <path fill="#169883" d="M-22 0h44v16h-44z"/>
+    <path fill="#095d5c" d="M-22 5h44v4h-44zM-15 0h5v16h-5zM6 0h5v16H6z"/>
+    <path fill="#ffdb81" d="M-22 12h44v2h-44zM-5 0h2v16h-2zM16 0h2v16h-2z"/>
+    <rect x="-22" width="44" height="16" fill="var(--fabric,none)"/>
+  </g>
+  <pattern id="flakes" patternUnits="userSpaceOnUse" width="234" height="146">
+    <path fill="#cbeaff" d="M10 16h5v5h-5zm99 52h3v3h-3zm71 39h4v4h-4zM38 110h3v3h-3zM190 24h3v3h-3zM65 48h3v3h-3z"/>
+    <path fill="#fff" d="M151 27h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/>
+  </pattern>
+  <g id="lantern">
+    <path stroke="#d49946" stroke-width="3" d="M0 0v42"/>
+    <path fill="#edb85a" d="M-5 40H5v6h7v7h4v30h-5v6H4v7h-8v-7h-7v-6h-5V53h4v-7h7z"/>
+    <path fill="#fff0b1" d="M-10 55h7v24h-7zm13 0h7v24H3z"/>
+  </g>
+  <g id="ketupat" fill="#64ca91">
+    <path d="M0 0l25 25L0 50l-25-25zM-6 44h6v24h-6zm8 0h6v18H2z"/>
+    <path fill="#ffe399" d="M0 0l8 8-8 9-8-9zM0 17l8 8-8 8-8-8zm-17 0 9 8-9 8-8-8zm34 0 8 8-8 8-9-8zM0 33l8 9-8 8-8-8z"/>
+  </g>
+  <path id="light" d="M-8 0H8L88 112H-88z" opacity=".24"/><path id="music-note" d="M0 0h10v-23h18v8H16v23H0z"/>
+  <g id="foreman"><use xlink:href="#builder" transform="scale(.84)"/><path fill="#fac35b" d="M3 0h75v7H3zm12-11h51V1H15zM72 18h27v6H72zm21-8h9v22h-9z"/><path fill="#869db6" d="M0 54h84v7H0z"/></g>
+  <g id="carrier"><use xlink:href="#bot"/><path stroke="#c5d8ed" stroke-width="3" d="M11 49v27m42-27v27"/><path fill="#d7925c" d="M6 72h53v14H6z"/></g>
+  <g id="floor"><path fill="#466d99" d="M0 0h85v35H0z"/><path fill="#91d6fc" d="M6 6h15v18H6zm29 0h15v18H35zm29 0h15v18H64z"/><path fill="#aec7e5" d="M-3 30h91v5H-3z"/></g>
+<g id="builder" fill="#d97757">
+      <path class="foot" d="M16 44h8v20h-8zm40 0h8v20h-8z"/>
+      <path class="foot other" d="M32 44h8v20h-8zm40 0h8v20h-8z"/>
+      <path class="reach" d="M0 16h19v16H0z"/><path class="reach other" d="M77 16h19v16H77z"/>
+      <path d="M16 0h64v48H16z"/>
+      <path fill="#fb9b70" d="M16 0h64v3H16zM16 3h3v40h-3z"/>
+      <path fill="#b8593b" d="M16 44h64v4H16z"/>
+      <path class="blink" fill="#170e0b" d="M24 8h8v8h-8zm40 0h8v8h-8z"/>
+      <use class="headband" xlink:href="#band" transform="translate(48 -5) scale(1.08 .8)"/>
+      <use class="winter" xlink:href="#hat" x="48"/>
+      <use class="festive" xlink:href="#sarong" transform="translate(48 35) scale(1.45 .8)"/>
+    </g>
+<g class="think" id="pilot">
+    <path fill="#558bea" d="M7 54V24h8V13h12V6h33v6h10v9h8v38h-7v14H15V54z"/>
+    <path fill="#90c8ff" d="M15 23V13h12V6h33v6H38v5H23v6zM7 25h7v20H7z"/>
+    <path fill="#14244d" d="M19 28h5v-5h43v5h5v23h-5v5H24v-5h-5z"/>
+    <path d="m29 32 8 7-8 7" stroke="#85faff" stroke-width="4" fill="none"/>
+    <path class="caret" fill="#85faff" d="M43 44h12v4H43z"/>
+    <use class="headband" xlink:href="#band" transform="translate(44 10) scale(.9 .8)"/>
+    <use xlink:href="#hat" class="winter" x="44" y="7"/>
+    <use xlink:href="#sarong" class="festive" x="36" y="57"/>
+  </g>
+<g id="prism">
+    <path fill="url(#star)" d="M-4-40h8v13h4v9h5v6h6v5h10v4h12v7H29v4H19v5h-6v6H8v9H4v12h-8V28h-4v-9h-5v-6h-6V8h-10V4h-12v-7h12v-4h10v-5h6v-6h5v-9h4z"/>
+    <path fill="#e6ddff" d="M-4-20h4v12h-5v5h-12v-4h9v-5h4z"/>
+    <use class="headband" xlink:href="#band" transform="translate(0 -27) scale(.42 .58)"/>
+    <path class="spark" fill="#bcdfff" d="M43-31h6v9h9v6h-9v9h-6v-9h-9v-6h9z"/>
+    <path class="spark" fill="#d4bcff" d="M-39 12h5v7h7v5h-7v7h-5v-7h-7v-5h7z"/>
+  </g>
+<g class="plush" id="yeti">
+    <path fill="#c2a688" d="M17 96h61v23h-5v8H52v-14H41v14H21v-8h-4z"/>
+    <path fill="#e4cdb1" d="M22 105h15v18H22zm35 0h15v18H57z"/>
+    <path class="paw" fill="#e8d6be" d="M76 53h8v7h6v10h6v10h4v22h-5v5h-9v-6h-4V83h-6z"/>
+    <path class="build-arm" fill="#e2ccb3" d="M24 55H8v7H2v9h-7v8h-8v5h-8v12h14v-4h7v-5h9v-8h15z"/>
+    <path fill="#dbc4a8" d="M12 28h4V16h6V9h9V4h10V2h18v3h9v5h7v7h5v13h3v32h4v16h3v18h-5v9h-8v6H21v-5h-7v-7h-5V77h3z"/>
+    <path fill="#f0e2cf" d="M18 25h4V14h7V9h10V5h20v3h9v6h6v10h5v31h-3v7h5v15h4v19h-6v8H26v-5h-8V87h-3V65h3z"/>
+    <path fill="#fff4e1" d="M24 20v-7h7V9h9V6h18v4H43v3H33v4h-5v7h-5v9h-4V20zM67 68h4v6h-4zm-9 11h3v6h-3zm16 5h3v6h-3zM25 61h4v5h-4z"/>
+    <path fill="#d5b598" d="M22 29h5v-7h8v-4h26v3h8v6h5v21h-5v6h-9v3H35v-3h-9v-6h-4z"/>
+    <path fill="#ffe2be" d="M25 30h5v-6h7v-4h22v3h8v6h5v17h-5v6h-9v3H36v-3h-7v-5h-4z"/>
+    <path fill="#f5ac99" d="M29 41h10v6H29zm29 0h10v6H58z"/>
+    <g class="blink"><path fill="#281d1b" d="M32 33h8v8h-8zm25 0h8v8h-8z"/><path fill="#fff" d="M36 34h3v3h-3zm25 0h3v3h-3z"/></g>
+    <path fill="#513326" d="M42 42h3v3h7v-3h3v4h-3v2h-7v-2h-3z"/>
+    <path fill="#cdb497" d="M21 71h3v5h-3zm9 11h3v4h-3zm7-18h4v4h-4zm-7 29h4v4h-4zm23 4h4v3h-4z"/>
+    <use class="headband" xlink:href="#band" transform="translate(48 9) scale(.94 .75)"/>
+    <use class="winter" xlink:href="#hat" x="48" y="9"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(48 88) scale(1.75 1.15)"/>
+  </g>
+<g class="moon" id="luna">
+    <path fill="#8295e6" d="M-12-30h24v5h9v6h6v9h4v22h-5v9h-7v6h-9v4h-22v-4h-9v-6h-6v-9h-4v-24h5v-9h6v-5h8z"/>
+    <path fill="#ebf3ff" d="M-12-30h24v5H3v5h-8v8h-5V6h5v8h8v5h14v-4h9v6h-9v5h-29v-4h-9v-7h-5v-27h5v-9h9z"/>
+    <path class="moonlight" fill="#cedbff" d="M-6-25h21v5h6v8h5v24h-6v7h-7v5H-6z"/>
+    <path fill="#a5b7f6" d="M-21 4h6v6h-6zm7 10h5v5h-5zm25-30h6v6h-6z"/>
+    <use class="headband" xlink:href="#band" transform="translate(0 -22) scale(.74 .65)"/>
+  </g>
+<g class="drone" id="bot">
+    <path class="thrust" fill="#95dfff" d="M17 52h6v10h-6zm12 2h5v14h-5zm12-2h6v10h-6z"/>
+    <path fill="#abb5c1" d="M28 2h6v14h-6zM0 25h64v15H0zm12 15h40v13H12z"/>
+    <path fill="#edf3fb" d="M6 18h6v-6h40v6h6v26h-6v5H12v-5H6z"/>
+    <path fill="#202536" d="M12 24h4v-4h33v4h4v16H12z"/>
+    <path class="blink" fill="#8ce3ff" d="M24 26h6v9h-6zm15 0h6v9h-6z"/>
+    <path fill="#67bbff" d="M26 0h10v7H26z"/>
+    <use class="headband" xlink:href="#band" transform="translate(32 11) scale(.73 .63)"/>
+    <use class="winter" xlink:href="#hat" transform="translate(32 12) scale(.75)"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(32 45) scale(.9 .65)"/>
+  </g>
+<g class="cat" id="kitten">
+    <path class="tail" fill="#f98630" d="M51 46h18V22h7v-7h9v16h-6v21H51z"/>
+    <path fill="#ff8b32" d="M3 0h8v6h6v6h18V6h6V0h8v34h9v10h6v12H48v-6H30v6H8V45h6v-8H3z"/>
+    <path fill="#ffd16a" d="M4 0h6v6H4zm38 0h6v6h-6zM15 29h23v10H15zM9 51h10v5H9z"/>
+    <path fill="#bd461c" d="M19 13h5v6h-5zm8 0h5v6h-5zm13 23h6v8h-6zm9 0h6v8h-6z"/>
+    <path class="blink" fill="#351f23" d="M11 21h6v7h-6zm20 0h6v7h-6z"/>
+    <path fill="#7e301f" d="M21 30h7v4h-7z"/>
+    <use class="headband" xlink:href="#band" transform="translate(26 11) scale(.76 .62)"/>
+    <use class="winter" xlink:href="#hat" transform="translate(27 12) scale(.7)"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(38 40) scale(.94 .6)"/>
+  </g>
+<g class="chord" id="sound" fill="#fc808f">
+    <rect class="bar" x="0" y="-10" width="7" height="20"/>
+    <rect class="bar" style="animation-delay:-.18s" x="12" y="-21" width="7" height="42"/>
+    <rect class="bar" style="animation-delay:-.34s" x="24" y="-29" width="7" height="58"/>
+    <rect class="bar" style="animation-delay:-.18s" x="36" y="-18" width="7" height="36" fill="#ffb69c"/>
+    <rect class="bar" style="animation-delay:-.63s" x="48" y="-28" width="7" height="56" fill="#ffb69c"/>
+    <rect class="bar" style="animation-delay:-.77s" x="60" y="-16" width="7" height="32" fill="#dc91ff"/>
+    <rect class="bar" style="animation-delay:-.96s" x="72" y="-26" width="7" height="52" fill="#be96ff"/>
+    <rect class="bar" style="animation-delay:-1.12s" x="84" y="-14" width="7" height="28" fill="#9bbcff"/>
+    <rect class="bar" style="animation-delay:-1.28s" x="96" y="-8" width="7" height="16" fill="#9bbcff"/>
+  </g>
+<g class="peek" id="rider">
+    <path fill="#9f643e" d="M8 28V13h12v9h28v-9h11v15h5v12h10v32H0V32h4v-4z"/>
+    <path fill="#db9b61" d="M5 38h5V27h45v9h6v24H5z"/>
+    <path fill="#754832" d="M40 40h31v19H40z"/>
+    <path class="blink" fill="#21191b" d="M18 35h6v7h-6zm30-2h5v6h-5z"/>
+    <path fill="#332029" d="M51 44h4v4h-4zm12 0h4v4h-4zm-9 9h10v3H54z"/>
+    <path fill="#f4a186" d="M12 44h13v5H12z"/>
+
+    <use class="headband" xlink:href="#band" transform="translate(32 22) scale(.92 .65)"/>
+    <use class="festive" xlink:href="#sarong" transform="translate(37 60) scale(1.6 .72)"/>
+    <use class="winter" xlink:href="#scarf" transform="translate(36 58) scale(1.4 .8)"/>
+  </g>
+<g class="whale" id="swimmer" fill="#427fff">
+        <path class="fin" d="M38 0v-13H28v-13h14v5h7v5h6v-7h8v-5h14v12h-7v6H59V1z"/>
+        <path d="M-62-9h7v-7h12v-6h31v6H0v6h8v6h8v5h14v-5h9v-8h14V5h-7v8h-9v7H25v6H11v5h-38v-5h-14v-6h-9v-8h-7V3h-5z"/>
+        <path fill="#e0f4ff" d="M-57 2h12v6h12v5h14v5H1v4h16v4h-6v5h-38v-5h-14v-6h-9v-8h-7z"/>
+        <path fill="#2864dd" d="M-8 8H3v6h10v6h11v6H6v-4h-8v-6h-6z"/>
+        <path fill="#8ebdff" d="M-43-16h29v5h-29z"/>
+        <path fill="#9ccfff" d="M-53-12h6v4h-6zm37 6h7v4h-7zM4 1h5v4H4z"/>
+        <path fill="#2454c7" d="M21 19h12v-5h9v-4h5v7h-9v6H21zM-57-3h6v4h-6z"/>
+        <path fill="#f18f9c" d="M-35 6h9v3h-9z"/>
+        <path fill="#fff" d="M-43-6h11V5h-11z"/><path fill="#102753" d="M-43-3h7v8h-7z"/>
+        <path fill="#4989ff" d="M-54-9h-9v-6h-7v-8h7v5h9v4h7v9h-7z"/>
+        <use class="headband" xlink:href="#band" transform="translate(-28 -20) scale(.67 .77)"/>
+        <use class="winter" xlink:href="#hat" transform="translate(-27 -20) scale(.85)"/>
+        <use class="festive" xlink:href="#sarong" transform="translate(2 14) scale(1 .85)"/>
+      </g>
+</defs>
+<style><![CDATA[
+  .banner{font-family:system-ui,sans-serif;color:#def4ff;--accent:#74e4ce;--sky:#234663;--sun:#e59e80;--beat:1.45s;--travel:16s;--drift:37px}
+  .headband,.winter,.festive,.eid,.satellite,.beam{display:none}
+  [data-theme="independence"] .headband,[data-theme="pancasila"] .headband,[data-theme="christmas"] .winter,:is([data-theme="ramadan"],[data-theme^="eid-"]) .festive,[data-theme^="eid-"] .eid{display:inline}
+  [data-theme="batik"]{--fabric:url(#kawung)}
+  [data-theme="batik"] .festive{display:inline}
+  .flurries{animation:snow 10s linear infinite}
+  @keyframes snow{to{translate:0 146px}}
+  .cirrus{animation:cloud-stream 72s linear infinite}
+  @keyframes cloud-stream{to{translate:-740px 0}}
+  .current{animation:current 13s linear infinite}
+  @keyframes current{to{translate:-220px 0}}
+  .travel-line{stroke-dasharray:3 10;animation:dash 4s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-52}}
+  .radar{transform-origin:0 0;animation:sonar 3.2s ease-out infinite}
+  .float{animation:glide-bird 27s linear -8s infinite}
+  @keyframes glide-bird{0%{translate:-150px 10px}34%{translate:425px -13px}62%{translate:895px 9px}100%{translate:1480px -20px}}
+  .orbit{animation:roll 25s linear infinite}
+  .trace{stroke-dasharray:65 935;animation:trace 13s linear infinite}
+  @keyframes trace{to{stroke-dashoffset:-1000}}
+  .pulse-line{stroke-dasharray:70 270;animation:pulse-line 3.5s linear infinite}
+  @keyframes pulse-line{to{stroke-dashoffset:-340}}
+  .bubbles{animation:plume 3.7s linear infinite}
+  .page{transform-origin:0 0;animation:turn-page 5s ease-in-out infinite}
+  @keyframes turn-page{0%,15%{opacity:0;scale:1 1}24%,69%{opacity:1}83%,100%{scale:-1 1;opacity:0}}
+  .celebrate{transform-origin:0 0;animation:celebrate 4.6s ease-out infinite}
+  @keyframes celebrate{0%{scale:.1;opacity:0}22%{opacity:1}69%,100%{scale:1.35;opacity:0}}
+  .runner{animation:run 13s linear -5s infinite}
+  @keyframes run{from{translate:-195px 0}to{translate:1595px 0}}
+  .swell{animation:breathe 3.8s ease-in-out infinite}
+  .tide{animation:eddy 7s linear infinite}
+  @keyframes eddy{to{stroke-dashoffset:-80}}
+  [data-theme="nyepi"] *{animation:none!important}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  .mason{animation:mason 8s ease-in-out infinite}
+  @keyframes mason{0%,100%{translate:0 0}15%,22%{translate:18px -18px}36%,43%{translate:16px -50px}58%,66%{translate:21px -87px}80%{translate:0 0}}
+  .stone{animation:stack 8s ease-in-out infinite}
+  .stone,.mason{animation-delay:-5.6s}
+  @keyframes stack{0%,10%{translate:-55px -12px;opacity:0}12%{opacity:1}22%,92%{translate:0 0;opacity:1}99%,100%{opacity:0}}
+  .roof{animation-name:roof}
+  @keyframes roof{0%,31%{translate:-53px -20px;opacity:0}32%{opacity:1}43%,92%{translate:0 0;opacity:1}99%,100%{opacity:0}}
+  .spire{animation-name:spire}
+  @keyframes spire{0%,53%{translate:-67px -12px;opacity:0}54%{opacity:1}66%,92%{translate:0 0;opacity:1}99%,100%{opacity:0}}
+  .angler{animation:tug 4s ease-in-out infinite alternate;transform-origin:1285px 296px}
+  @keyframes tug{from{rotate:-6deg}to{rotate:5deg}}
+  .sonar{animation:sonar 3s linear infinite}
+  @keyframes sonar{0%{scale:.2;opacity:0}25%{opacity:.9}100%{scale:1.6;opacity:0}}
+  .sail{animation:breathe 5s ease-in-out infinite}
+  .patrol{animation:patrol 6s ease-in-out infinite}
+  @keyframes patrol{25%{translate:106px -40px}60%{translate:100px 29px}85%{translate:0 12px}}
+  .kite{transform-origin:0 0;animation:kite 4s ease-in-out infinite alternate}
+  @keyframes kite{from{rotate:-13deg}to{rotate:16deg}}
+  .phase-wheel{animation:roll var(--travel) linear infinite}
+  @keyframes roll{to{rotate:360deg}}
+  .spot{animation:spot 3s ease-in-out infinite alternate;transform-origin:top;transform-box:fill-box}
+  @keyframes spot{from{rotate:-24deg}to{rotate:24deg}}
+  .drummer{animation:drum var(--beat) ease-in-out infinite;transform-origin:48px 64px}
+  @keyframes drum{20%,70%{scale:1.08 .87}40%{rotate:-9deg}88%{rotate:9deg}}
+  .stick{animation:strike calc(var(--beat) / 2) ease-in-out infinite alternate;transform-origin:0 0}
+  @keyframes strike{from{rotate:-45deg}to{rotate:20deg}}
+  .jam{animation:jam var(--beat) ease-in-out infinite}
+  @keyframes jam{25%{translate:-13px 0;rotate:-6deg}50%{translate:0 -14px}75%{translate:13px 0;rotate:6deg}}
+  .dance{animation:dance calc(var(--beat) * 2) ease-in-out infinite}
+  @keyframes dance{20%{translate:var(--drift) 0}30%{translate:var(--drift) -33px}40%,65%{translate:var(--drift) 0}80%{translate:0 -16px}}
+  .sing{animation:sing var(--beat) ease-in-out infinite;transform-origin:45px 125px}
+  @keyframes sing{35%,65%{rotate:-12deg;scale:1 1.07}80%{rotate:5deg}}
+  .disco{animation:disco calc(var(--beat) * 2) infinite}
+  @keyframes disco{50%{scale:.55;rotate:180deg;filter:brightness(1.7)}100%{rotate:360deg}}
+  .bass{animation:bass var(--beat) ease-in-out infinite;transform-origin:0 29px}
+  @keyframes bass{25%,75%{scale:1.25 .68}50%{scale:.9 1.14}}
+  .crowd{animation:crowd calc(var(--beat) * 2) ease-in-out infinite}
+  @keyframes crowd{25%{rotate:-15deg;translate:-45px -6px}75%{rotate:15deg;translate:45px -6px}}
+  .scratch{animation:roll 7s linear infinite}
+  .exhaust{animation:burn .26s ease-in-out infinite alternate}
+  @keyframes burn{to{scale:.72 1.45}}
+  .saturn{animation:saturn var(--travel) linear infinite}
+  @keyframes saturn{25%{translate:150px -16px;scale:.75}50%{translate:300px 0}75%{translate:150px 15px;scale:1.16}}
+  .meteor{animation:meteor 6s ease-in-out infinite}
+  @keyframes meteor{25%{translate:-88px 0;rotate:90deg}65%{translate:65px 0;rotate:250deg}100%{rotate:360deg}}
+  .stargaze .meteor{animation-name:trackstar}
+  @keyframes trackstar{50%{translate:47px 12px;rotate:180deg}100%{rotate:360deg}}
+  .signal{animation:signal 4s ease-in-out infinite}
+  @keyframes signal{0%{scale:.2;opacity:0}40%{scale:1;opacity:1}100%{translate:-130px 0;opacity:0}}
+  .observer{animation:study 5s ease-in-out infinite alternate;transform-origin:45px 123px}
+  @keyframes study{to{rotate:-8deg}}
+  .telescope{transform-origin:6px 63px;animation:look 5s ease-in-out infinite alternate}
+  @keyframes look{to{rotate:-28deg}}
+  .masonry{animation:build 9s ease-in-out -6.5s infinite}
+  @keyframes build{0%,8%{opacity:0;translate:-61px -19px}10%{opacity:1}25%,92%{translate:0 0;opacity:1}99%,100%{opacity:0}}
+  .middle{animation-name:middle}
+  @keyframes middle{0%,28%{opacity:0;translate:-60px -12px}29%{opacity:1}43%,92%{translate:0 0;opacity:1}99%,100%{opacity:0}}
+  .crown{animation-name:crown}
+  @keyframes crown{0%,49%{opacity:0;translate:-58px -9px}50%{opacity:1}65%,92%{translate:0 0;opacity:1}99%,100%{opacity:0}}
+  .scaffold{animation:scaffold 9s ease-in-out -6.5s infinite}
+  @keyframes scaffold{12%,23%{translate:5px -12px}30%,44%{translate:9px -49px}50%,66%{translate:6px -82px}80%{translate:0 0}}
+  .delivery{animation:delivery 9s ease-in-out -6.5s infinite}
+  @keyframes delivery{0%,100%{translate:0 0}25%{translate:100px 64px}44%{translate:100px 31px}65%{translate:100px 0}}
+  .sweep{animation:beacon 6s linear infinite;transform-origin:1278px 183px}
+  @keyframes beacon{0%,100%{scale:1 1}25%,75%{scale:.03 1;opacity:.16}50%{scale:-1 1;opacity:.7}}
+  .paint-star{animation:reveal 5s ease-in-out infinite}
+  @keyframes reveal{0%,100%{clip-path:inset(100% 0 0)}65%,90%{clip-path:inset(0)}}
+  .steam{animation:puff 1.5s ease-in-out infinite}
+  @keyframes puff{to{translate:-39px -14px;opacity:0}}
+  .serve-left,.serve-right{animation:bat 3s ease-in-out infinite}
+  .serve-right{animation-delay:-1.5s}
+  @keyframes bat{10%{translate:10px -8px;rotate:9deg}28%{translate:0 0;rotate:0deg}}
+  .tennisball{animation:crosscourt 3s linear infinite}
+  @keyframes crosscourt{25%,75%{translate:200px -35px}50%{translate:400px 0}}
+  .watering{animation:pour 5s ease-in-out -3s infinite;transform-origin:48px 62px}
+  @keyframes pour{20%,45%{rotate:11deg}60%{rotate:0deg}}
+  .rainfall{animation:water 5s ease-in-out -3s infinite}
+  @keyframes water{0%,16%,47%,100%{opacity:0}17%,32%{opacity:1;translate:0 0}31%,46%{translate:0 34px}}
+  .grow{animation:sprout 5s ease-in-out -3s infinite}
+  @keyframes sprout{0%,22%,100%{scale:.45 .16}64%,90%{scale:1}}
+  .pollinate{animation:bee 5s ease-in-out infinite}
+  @keyframes bee{25%{translate:82px 35px;rotate:8deg}66%{translate:82px -28px}90%{translate:-20px 0}}
+  .focus{animation:focus 4s ease-in-out infinite}
+  @keyframes focus{0%,100%{translate:-31px 0}35%,62%{translate:12px 23px}}
+  .pose{animation:pose 4s ease-out infinite;transform-origin:48px 64px}
+  @keyframes pose{33%,59%{rotate:-15deg;translate:-18px 0}72%{translate:0 -27px}}
+  .flashbulb{animation:snap 4s ease-in-out infinite;opacity:0}
+  @keyframes snap{42%,56%{opacity:0}48%{opacity:.85}}
+  .balance{animation:balance 4s ease-in-out infinite;transform-origin:48px 146px}
+  @keyframes balance{25%{rotate:14deg}75%{rotate:-14deg}}
+  .juggle{animation:juggle 2s linear infinite}
+  @keyframes juggle{25%{translate:48px -70px}50%{translate:96px 0}75%{translate:48px -43px}}
+  .crane{animation:crane 6s ease-in-out infinite}
+  @keyframes crane{25%,56%{translate:69px 0}}
+  .cable,.hoist{animation:hoist 6s ease-in-out infinite;transform-origin:31px 55px}
+  .cable{animation-name:cable}
+  @keyframes cable{0%,40%,90%,100%{scale:1 1}15%,65%{scale:1 3.3}}
+  @keyframes hoist{0%,40%,90%,100%{translate:0 0}15%,65%{translate:0 92px}}
+  .snap{animation:camera 4s ease-in-out infinite;transform-origin:50px 120px}
+  @keyframes camera{28%,55%{rotate:-11deg}62%{rotate:4deg}}
+  .pose-star{animation:starpose 4s ease-in-out infinite}
+  @keyframes starpose{0%,100%{scale:.5}35%,57%{scale:.73;rotate:135deg}77%{translate:33px 22px;scale:.5}}
+  .magician{animation:magic 4s ease-in-out infinite;transform-origin:1300px 285px}
+  @keyframes magic{25%,65%{rotate:-14deg}50%{rotate:-5deg}}
+  .magic-star{animation:appear 4s ease-in-out -2s infinite}
+  @keyframes appear{0%,18%,89%,100%{scale:0;translate:0 14px}47%,70%{scale:.85;translate:0 -56px;rotate:180deg}}
+  .shoot{animation:throwball 3s ease-in-out infinite;transform-origin:44px 100px}
+  @keyframes throwball{14%{translate:0 -30px;rotate:-11deg}35%{translate:0 0}}
+  .basket{animation:basket 3s linear infinite}
+  @keyframes basket{15%{translate:0 -37px}35%{translate:-39px -110px}53%{translate:-68px -57px}69%{translate:-68px 31px}81%{translate:-38px 0}93%{translate:-12px 29px}}
+  .flagman{animation:flagwave 2.5s ease-in-out infinite}
+  @keyframes flagwave{50%{rotate:-18deg;translate:24px 0}}
+  .countdown{animation:countdown 2.5s ease-in-out infinite;transform-origin:50px 0}
+  @keyframes countdown{50%{scale:.5 1.6}}
+  .ice-spin{animation:spinice 6s ease-in-out infinite}
+  @keyframes spinice{30%{translate:70px 0}65%{translate:-41px 0;rotate:y 360deg}100%{rotate:y 360deg}}
+  .shiver{animation:shiver 1.1s ease-in-out infinite}
+  @keyframes shiver{25%,75%{translate:-8px -5px}50%{translate:6px 0}}
+  /* Each moving foreground clears the clipping window before wrapping. */
+  .airplane,.train,.balloon-ride,.gondola,.zeppelin,.cloudride,.ferry,.sled,.crossing,.rover,.starship,.dive,.racer,.parade-train{
+    animation:pass-by var(--travel) linear var(--delay,-6s) infinite;
+    translate:var(--rest,0px) 0;
+  }
+  @keyframes pass-by{from{translate:var(--from) 0}to{translate:var(--to) 0}}
+  .airplane{--from:64px;--to:1300px;--rest:600px;transform:translateY(9px)}
+  .train{--from:-270px;--to:930px;--rest:270px}
+  .gondola,.balloon-ride{--from:-177px;--to:944px;--rest:340px}
+  .zeppelin{--from:-290px;--to:950px;--rest:370px}
+  .cloudride{--from:-804px;--to:311px;--delay:calc(var(--travel) * -.8)}
+  .crossing{--from:-480px;--to:1430px;--rest:480px}
+  .ferry{--from:-165px;--to:1740px;--rest:665px;--travel:22s;--delay:-11s}
+  .racer{--from:426px;--to:-1090px;--travel:8s;--delay:-4.6s}
+  .sled{--from:-395px;--to:1260px;--rest:180px}
+  .parade-train{--from:675px;--to:-1348px;--rest:-340px}
+  .rover{--from:-190px;--to:1450px}
+  .starship{--from:620px;--to:-1390px}
+  .orbiting .starship{--to:-1030px}
+  .dive{--from:1570px;--to:-165px;--rest:700px;transform:translateY(381px)}
+  .cloudride,.airplane,.zeppelin,.balloon-ride{animation-name:pass-by,breathe;animation-duration:var(--travel),4s;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite}
+  .ferry-inner,.diver,.float-free{animation:breathe 4s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:translateY(4px)}32%{transform:translateY(10px) rotate(1deg)}75%{transform:translateY(1px) rotate(-1deg)}}
+  .prop{transform-origin:107px 57px;animation:prop .22s linear infinite}
+  @keyframes prop{to{rotate:180deg}}
+  .rocket{animation:launch-up 9s cubic-bezier(.46,.02,.75,.35) infinite}
+  @keyframes launch-up{0%{translate:0 70px;opacity:0}18%,46%{translate:0 0;opacity:1}86%,100%{translate:0 -400px;opacity:0}}
+  .rainbow{stroke-dasharray:660;animation:draw-line 10s linear infinite}
+  @keyframes draw-line{0%{stroke-dashoffset:660}48%{stroke-dashoffset:0}100%{stroke-dashoffset:-660}}
+  .paint,.erase{animation:paint-arc 10s linear infinite}
+  .erase{animation-delay:-5s}
+  @keyframes paint-arc{0%{translate:0 0;opacity:0}6%{opacity:1}25%{translate:296px -21px}45%{opacity:1}50%,100%{translate:592px 0;opacity:0}}
+  .board{animation:mount var(--travel) linear var(--delay) infinite}
+  @keyframes mount{0%,9%{translate:-94px 28px}15%{translate:-42px -11px}19%,100%{translate:0 0}}
+  .lane{clip-path:url(#highway)}
+  .act{shape-rendering:geometricPrecision}
+  [data-motif="islands"] .ferry{--delay:var(--departure)}
+  [data-motif="islands"] .sail{translate:68px 0}
+  [data-motif="islands"] .sonar{stroke-width:1}
+  [data-motif="islands"] .reef{transform:translateY(17px) scale(1,.96)}
+  [data-motif="islands"] .act.reef>path:first-of-type{fill:url(#sea)}
+  .salute{transform-origin:48px 64px;animation:salute 7s ease-in-out infinite}
+  @keyframes salute{24%,86%{transform:none}31%{transform:scale(1.06,.9)}40%{transform:translate(6px,-12px) rotate(5deg)}52%{transform:translate(13px,0)}65%{transform:translate(13px,0) rotate(-7deg)}}
+  .encourage{transform-origin:48px 127px;animation:cheer 6s ease-in-out infinite}
+  @keyframes cheer{26%{rotate:-8deg}44%{scale:1.07 .95}51%{scale:.96 1.04}65%{rotate:3deg}}
+  .survey{animation:survey 12s linear infinite}
+  @keyframes survey{25%{translate:16px -12px;rotate:6deg}50%{translate:34px 0}75%{translate:16px 16px;rotate:-4deg}}
+  .read{transform-origin:42px 70px;animation:read 5s ease-in-out infinite}
+  @keyframes read{30%,65%{rotate:6deg;scale:1 .95}46%{rotate:-3deg}}
+  .stretch{transform-origin:40px 55px;animation:stretch 6s ease-in-out infinite}
+  @keyframes stretch{22%{scale:1.15 .8}40%{scale:.95 1.06}68%{rotate:6deg}}
+  use.peek{animation:peek 6s ease-in-out infinite}
+  @keyframes peek{24%{translate:6px -8px}44%{translate:12px 0}64%{rotate:3deg}}
+  .drift{animation:drift 8s linear infinite}
+  @keyframes drift{25%{translate:-26px -10px;rotate:-4deg}50%{translate:-51px 0}75%{translate:-26px 9px;rotate:5deg}}
+  .blink,.fin,.spark,.tail,.bar,.twinkle,.sway,.spin,.heartbeat,.plume,.note-up{transform-box:fill-box;transform-origin:center}
+  .blink{animation:blink 5s ease infinite}
+  @keyframes blink{0%,91%,96%,100%{scale:1}94%{scale:1 .1}}
+  .tail,.fin{animation:swish 2.3s ease-in-out infinite;transform-origin:left bottom}
+  @keyframes swish{25%{rotate:18deg}60%{rotate:-10deg}83%{rotate:5deg}}
+  .twinkle,.spark{animation:twinkle 4s ease-in-out infinite}
+  @keyframes twinkle{44%{opacity:.3;scale:.55}65%{opacity:1;scale:1.15}}
+  .bar{animation:beatbar 1.6s ease-in-out infinite}
+  @keyframes beatbar{0%,100%{transform:scaleY(.25)}18%{transform:scaleY(.97)}35%{transform:scaleY(.45)}55%{transform:scaleY(.74)}68%{transform:scaleY(.18)}82%{transform:scaleY(1)}}
+  .bubble{animation:bubble 4s ease-out infinite;opacity:0}
+  @keyframes bubble{10%{opacity:0;translate:0 0}30%,55%{opacity:1}80%,100%{translate:14px -61px;opacity:0}}
+  .note,.note-up{animation:rise-note 3s ease-in-out infinite}
+  @keyframes rise-note{0%{opacity:0;translate:0 0}20%,63%{opacity:1}100%{translate:24px -40px;opacity:0}}
+  .caret,.key,.thrust,.paw{animation:work 2.4s ease-in-out infinite}
+  @keyframes work{22%,55%{translate:0 -4px}37%,74%{translate:0 2px}}
+  .spring{animation:breathe 5.2s ease-in-out infinite}
+  .spin{animation:roll 24s linear infinite}
+  .sway{animation:swish 5s ease-in-out infinite}
+  .heartbeat{animation:heart-beat 2.8s ease-in-out infinite}
+  @keyframes heart-beat{12%,34%{scale:1.12}24%,48%{scale:1}}
+  .plume{animation:plume 4s ease-out infinite}
+  @keyframes plume{0%{opacity:0;scale:.5}28%{opacity:.9}100%{translate:20px -49px;opacity:0;scale:1.25}}
+  .line{stroke-dasharray:40;animation:code 8s linear infinite}
+  @keyframes code{0%{stroke-dashoffset:40}20%,64%{stroke-dashoffset:0}65%,100%{stroke-dashoffset:40}}
+  .second{animation-name:second}
+  @keyframes second{0%,19%{stroke-dashoffset:40}39%,64%{stroke-dashoffset:0}65%,100%{stroke-dashoffset:40}}
+  .third{animation-name:third}
+  @keyframes third{0%,39%{stroke-dashoffset:40}60%,64%{stroke-dashoffset:0}65%,100%{stroke-dashoffset:40}}
+  .success{opacity:0;animation:success 8s steps(1) infinite}
+  @keyframes success{66%,94%{opacity:1}95%{opacity:0}}
+  .banner{ --sky:#164e5e;--sun:#ffbc79;--accent:#ffbc79;--travel:18696ms;--beat:1584ms;--drift:26px;--delay:-9041ms;--departure:-14331ms }
+]]></style>
+<g clip-path="url(#frame)">
+<rect width="1400" height="460" fill="url(#skyline)"/>
+<ellipse cx="605" cy="332" rx="705" ry="331" fill="url(#sun-glow)"/>
+<rect width="1400" height="246" fill="url(#glints)" opacity=".62"/>
+<g opacity=".095"><rect class="cirrus" width="2140" y="46" height="192" fill="url(#mist)"/></g>
+<path fill="#122a44" opacity=".75" d="M0 313L80 209l39 25 35-13 55 40 44-5 112 64 109-32 98 24 57-29 32 11 67-46 73 55 130-29 210 25 148-79 35 23 76-70v287H0Z"/>
+<path fill="#0c2135" d="M0 286l63-15 80 28 67-4 78 38 172-22 79 17 88-25 50 9 115-34 70 37 200 19 170-25 168-51v202H0Z"/>
+<path fill="#081a2b" d="M0 349q233-45 451-9t532 0q257-46 417-7v127H0Z"/>
+<g transform="translate(0 40)" clip-path="url(#stage)">
+<g id="landscape">
+    <path fill="#18435a" d="M0 343V244L90 186l33 7 45-21 66 66 105 58 75-14 133 47 119-21 66 27 166-32 84 28 170-42 57 13 88-44 103-21v118Z"/>
+    <path fill="#286079" d="M0 259l90-73 33 7 45-21 66 66-71-39-28 29-47-24Z"/>
+      <g transform="translate(55 256)"><path fill="#bf8857" d="M12 38h68v40H12z"/><path fill="#48303a" d="M-6 48Q16-20 46-22T98 48Z"/><path fill="#eab568" d="M-8 48Q17-18 46-19T100 48L71 28H22Z"/><path fill="#2b2633" d="M34 78V48h24v30z"/><path stroke="#d79960" stroke-width="6" d="M16 75v13m58-13v13"/></g>
+    <path fill="#0d3345" d="M0 335l216 7 141-35 190 20 150-11 137 39 140-27 110 14 109-25 207-32v103H0Z"/>
+    <rect y="346" width="1400" height="74" fill="url(#sea)"/><rect class="current" y="347" width="1620" height="73" fill="url(#ripples)" opacity=".42"/>
+  </g>
+    <path d="M312 289Q511 216 708 295T1110 299" class="travel-line" stroke="#9ce8dc" opacity=".48" stroke-width="2" fill="none"/>
+    <use xlink:href="#wordmark" transform="translate(26 65) scale(0.64)"/>
+    <g transform="translate(1015 197) scale(1.11)"><metadata>Adapted district boundaries: BPS-Statistics Indonesia, WFP, OCHA ROAP (2020), https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/ — https://creativecommons.org/licenses/by/3.0/igo/</metadata>
+    <g transform="translate(-210 -100)">
+      <path id="coast" d="M396,102l-3 0 1 3-1-2 0 2-1-1 0 1-1 0 2 1-2 1 1 2 2 3-1 0 0 1-2 0 2 2-4 2 0 1-3-3-1 3-7-2-8 2-7-8-4 2 2 1-5 3-4-3-4 0-2-2-5 6-3 0 0 1 4 1 0 2 2-1 19 0 1 2 4 1-1 1 2 2-2 1-9 2-2-1-1 1-9-5-4 0-1-1-2 2-7 0-4 3-5 1-5 4-6 1 0-1-2 1-4-2-4-5-1-5 4-3 3-4-1-4 1-2-1-2 1-1-1-3-3 0-1-2-1 2 1 4 2 1 0 2-3 2-3-2-3 6-4 1-1 3-3 1-1 2-3 2-2 3-9 5-3-2-2-2-5 2-3-1-4 5-3 1-2-1-1 2-3 1-2 3-3-2-2 0-3-4-5 4-4-2-5 1-10 5-1 2-21 8-5 0-1 1-2-2-2 2-2-2-4 0-6-3-4 1-6 5 0 2-14 3-8-7-5 2-7-3-6-1-5-4-2 1 1-4-2 0 2-2 0-3 2-1-3-1 1-2 1 1 1-1-2-3 4-2 0-2 2-1 0-2 2 2 1-2-1-4-2-1-1 1 1-3-3-2 3-1-1-6-4-1 2-1 3-8 4-1 1-2-1-5 1 0 1 2 9-1 1-2 3 0 1-2 3 0 0-1 2 3 1-5 6-4 1-1 3-1-1-2 3-2-1-1 4 1 1-2 6 5 4-1 1 2 7 2 3 1 6 4 2-1 0-1 4-5-1-2 5 2 10-1 1 2-1 5 1 4 3 0-2-7 1-2 0 1 2-1 2 2 2 3-2 4 2 2-2 2 1 0 0 3 2-1 5 3 1-2 4 0-1 3 4 1-1 4 3 0-3 2 1 2 1-1 0 7 4 1 3-2 2 1 3-2 3 1-1 2 2 2 1-3 4 2-1 1 2 0 4-2-1-2 3 1 3-5 4-2 6 0 0-1 2 0 7 3 4-3 1 2 1-1 2 0-1-2 2 1 1-2-2-4-3-1 0-2-2-2-2 0-2 2-2-4-4-2-1-4-3 1-3-5-12 2-1-2-8-4-6-5-2 0 0-1-1 1-1-2-6-8-2-1-2-3-4-1 2-3 2-8 2 1 5-4 5 1 11-6 2 1 2 2 5-1 5 1 4-1 7 5 0 7 2 1 0 4 3 3 4 2 1 5 3 3 2-2 1 3 4 1 1-1 1 0 0-2 2 1 1-2 3-1 0-3 6-3 3-4 3 0 3 2 8 1 5 3 2 0 4 6 1 4-1 2 2 0-2 2 1 1-1 4-2 4-1 2 2 1 2 0 3-2-1-3 2-1-2-1 2-2-3-3 1-1-1-2 3-3 0-2 2-1 2-3 6-4 20 3 2 1-2 4 1 4 2 2 2 5 2 0-1 2 1 0 1 1-3 0 2 1-1 3 1 2-1 1-2 0-1 1 1 2-1 1 0 2 3 2 0 5 4 2 3-3 3 0-2-3 0-1 2 1 3-1-1-3 2-1 2 0-2 2 2 1 0 2ZM71,55l10 2 6 4 3-1 8 4 5 0 5 6 3 1 1 3-2 8-4 5-1 0 0 1 1 1 1 0-3 4 1 3-5 5 0 3-8 11-1 3-4 4-1 3-1 4 2 2 0-2 1 0 0-1 1 1 0-2 2 1 0 1-1 0 1 1-1 1 1 1 1-2 0 1 2-1 0 2 1-1 2 0-2 1-1 3-6 2 1-2-1 0 1-1-2-2-1 5-7 1 2-8 2-2-1-2-3 1 0 2-1-2-3 4 0-1-2 1 2 4-1 7-2 0-1 0 0-4 1-2-2 1-2-2 0 4-2-2-1 1 0-2-2 1-2-2-1 2-3-1-1 1-1-1-1 1-2-1-1 1-3 0-1-1 0-4-1-1-8 1-1 3 0-1-3 0 0-2 3-2-6 1-1 1 2 1-2 2 1 1-2 0-8-8-2 1-5-3-3 1 0-2-2 1-1-8 2-3 3 0 0 2 2 3 2-2-1 1 3 2 2-1 4-4 2 0 3 2 2-1 0-2 2 0-1 5 3 0-1-2 3-3-3 2 0-2 2-13-1-10-4-5 1-7 2-2 3 0 2-1 0-4 2 1 4-3 3-1 2-4 7-6 9-4ZM223,52l-9 7-1 3-2 2-2 6-5 6-6-4 4-9-3-2 1-4-1-4 9-5 5 1 7-1ZM388,53l-1 4-3 3-5 1-4-2-2-5 2-5 5-3 4 0 2 3ZM236,95l-3 1-1-1-1 2-3-1-2-3-2-5 3-2 1 3 1 0-1 2 2 3 1 1 1-2 1 2ZM412,81l-2 0 0 3-2-3-2 4 0-2-1 1 0-2-1 0 0-5 1 0 1 2 2 0 2-2ZM222,92l-2-1-2 2-1-3 0-3 1-4 3 2 0 5ZM260,110l-1 1-3 0 2-3-1-2 0 2-4 0 3-3-3-1 1-1-1-1 1 0 2 0 1 1-1 1 1 1 2-1-1 3ZM138,80l1 0-1 2-10 1-3 0 4-2 5 1ZM149,75l-2 4-3 1-1-1 3-1 1-2ZM192,47l-5 1 1-2 2 0ZM114,70l0 1-3-2-1-2 1 0ZM401,108l-1 2 0-1-1 1 0 1-2-2 1 0 0-2 1 1 1-1ZM119,92l0 2-2 2 0-1 0-2ZM231,44l-1 1-1-1-1-1 0-1 1 0ZM110,66l0 1-3-3 1-1ZM33,73l-1-2 1-1 1 2ZM21,119l-1 0 0-1-1 0 0-1 0-1 1-1 1 1-1 1ZM218,82l-1 0 2-2 1 0-1 2ZM380,97l0 1-2 1 1-1-1-1 1-1Z" fill-rule="evenodd" pathLength="1000"/>
+      <g stroke-linejoin="round"><use xlink:href="#coast" fill="#14536b" stroke="#49b6cd" stroke-width="13" opacity=".15"/>
+        <use xlink:href="#coast" y="5" fill="#167985" stroke="#167985" stroke-width="3"/>
+        <use xlink:href="#coast" fill="url(#land)" stroke="#b2f4d2" stroke-width="1.5"/>
+        <use class="trace" xlink:href="#coast" fill="none" stroke="#fff3a5" stroke-width="3"/>
+      </g>
+      <g transform="translate(41.1 98.7)">
+        <circle class="radar" fill="none" stroke="#ffe695" stroke-width="2" r="16"/>
+        <path stroke="#fff1be" fill="none" d="M0 0l26 -41h14"/>
+        <use xlink:href="#pin"/><circle cy="-20" r="4" fill="#fff"/>
+        <text x="46" y="-35" text-anchor="start" font-size="18" font-weight="650" stroke="#112e40" stroke-width="5" paint-order="stroke" fill="#fff7d5">Mataram</text>
+      </g>
+      <g fill="#ccffef" font-size="14" font-weight="600" letter-spacing="2" text-anchor="middle"><text x="57" y="174">LOMBOK</text><text x="279" y="179">SUMBAWA</text></g>
+    </g></g>
+    <g class="act flightdeck lane"><title>Codex menerbangkan pesawat bersama Kimi</title>
+  <g class="airplane">
+    <path fill="#8cc6ff" d="M-121 46h45v4h-45zm21 12h32v4h-32z"/>
+    <use xlink:href="#luna" transform="translate(-18 31) scale(.5)"/>
+    <use xlink:href="#pilot" transform="translate(-13 6) scale(.78)"/>
+    <path fill="#ff7248" d="M-65 24h17l19 20H84v6h15v16H79v7H-6L-65 52z"/>
+    <path fill="#ffce67" d="M-65 32h17v6h-17zm15 19H94v7H-38zM16 60h39L23 85h-39z"/>
+    <path class="prop" fill="#deedff" d="M103 28h8v58h-8z"/><path fill="#57637b" d="M96 51h18v12H96z"/>
+  </g>
+</g><g class="float" transform="translate(0 45)"><use xlink:href="#bird"/><use xlink:href="#bird" x="40" y="13"/><use xlink:href="#bird" x="76" y="-4"/></g><g class="act ship"><title>Qwen dan Mistral berlayar bersama MiniMax, dikawal DeepSeek</title>
+  <path fill="url(#sea)" d="M0 384h1400v36H0z"/><rect class="current" y="385" width="1620" height="35" fill="url(#ripples)" opacity=".64"/>
+  <g transform="translate(0 309)"><g class="ferry"><g class="ferry-inner">
+    <path class="tide" d="M-317 86h182m-56 9h130" fill="none" stroke="#84d9ef" stroke-linecap="round" stroke-width="3" stroke-dasharray="56 24"/>
+    <use xlink:href="#kitten" transform="translate(-104 14) scale(.72)"/><use xlink:href="#rider" transform="translate(42 4) scale(.69)"/>
+    <path fill="#f9e5c8" d="M-45 55V18h78v37zM-52 19v-8h91v8z"/><path fill="#3379b3" d="M-36 25h60v18h-60z"/><use xlink:href="#sound" transform="translate(-33 34) scale(.52 .32)"/>
+    <path fill="#ed6050" d="M-122 52h253l-30 31H-91z"/><path fill="#fff0c1" d="M-121 53h249v7h-242z"/><path stroke="#263e5b" stroke-width="7" stroke-dasharray="9 14" d="M-76 70H84"/>
+    <use xlink:href="#swimmer" transform="translate(-158 78) scale(-.56 .56)"/></g>
+  </g></g>
+</g><g transform="translate(225 271) scale(.72)"><use class="salute" xlink:href="#builder"/></g>
+    <g transform="translate(1270 207) scale(.9)"><use class="encourage" xlink:href="#yeti"/></g>
+    <use class="twinkle" xlink:href="#prism" transform="translate(1304 177) scale(.52)"/>
+    <g transform="translate(101 85) scale(.8)"><use class="survey" xlink:href="#bot"/></g>
+</g>
+<g fill="#eef7fa" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="550">
+    <text id="occasion" x="700" font-size="20"><tspan x="700" y="30">Hari Ulang Tahun Provinsi Nusa Tenggara Barat</tspan></text>
+    <path stroke="var(--accent)" stroke-width="2" opacity=".65" d="M43 24h80m1154 0h80"/>
+  </g>
+</g>
+</svg>
