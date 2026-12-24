@@ -1,6 +1,6 @@
-<svg class="banner" data-theme="default" data-scene="keys palace stargaze orbiting" data-motif="default" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1400" height="520" viewBox="0 0 1400 520" role="img" aria-labelledby="bannerTitle occasion bannerDesc">
+<svg class="banner" data-theme="christmas" data-scene="christmas winterSky gifts" data-motif="christmas" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1400" height="520" viewBox="0 0 1400 520" role="img" aria-labelledby="bannerTitle occasion bannerDesc">
 <title id="bannerTitle">Zwart</title>
-<desc id="bannerDesc">Codex memainkan kibor dan piringan hitam. Clawd mendirikan istana kerajaan, Grok mengantar batu. Muse mengikuti Gemini dengan teleskop. Qwen dan Mistral mengamati satelit pemancar sinyal MiniMax</desc>
+<desc id="bannerDesc">Hari Natal</desc>
 <defs>
   <!-- A repeating displacement ramp samples the centre of each two-unit pixel. -->
   <filter id="pixels" filterUnits="userSpaceOnUse" x="0" y="0" width="1400" height="520" color-interpolation-filters="sRGB">
@@ -602,7 +602,7 @@
   @keyframes third{0%,39%{stroke-dashoffset:40}60%,64%{stroke-dashoffset:0}65%,100%{stroke-dashoffset:40}}
   .success{opacity:0;animation:success 8s steps(1) infinite}
   @keyframes success{66%,94%{opacity:1}95%{opacity:0}}
-  .banner{ --sky:#263959;--sun:#5e8fb3;--accent:#5e8fb3;--travel:17919ms;--beat:1534ms;--drift:45px;--delay:-7041ms;--departure:-11386ms }
+  .banner{ --sky:#143458;--sun:#f29188;--accent:#f29188;--travel:19570ms;--beat:1284ms;--drift:54px;--delay:-8950ms;--departure:-13023ms }
 ]]></style>
 <g clip-path="url(#frame)">
 <g filter="url(#pixels)">
@@ -621,36 +621,10 @@
 <path fill="#081a2b" d="M0 348h96v-12h132v-8h124v8h88v12h192v-12h116v-8h152v12h124v-8h124v-12h120v8h132v132H0Z"/>
 <g transform="translate(0 40)" clip-path="url(#stage)">
   <g id="moon-sky" transform="translate(1205 54)"><circle r="41" fill="#abbfff" opacity=".09"/><use xlink:href="#luna"/></g>
-<use xlink:href="#wordmark"/><g transform="translate(1400 0) scale(-1 1)"><g class="act keys"><title>Codex memainkan kibor dan piringan hitam</title>
 
-  <g fill="var(--accent)" transform="translate(365 0)"><use class="spot" xlink:href="#light"/></g>
-  <g fill="var(--accent)" transform="translate(965 0)"><use class="spot" xlink:href="#light" style="animation-delay:-1.5s"/></g>
-  <g transform="translate(466 22)"><use class="jam" xlink:href="#pilot"/><path fill="#e5edff" d="M-17 57H99v23H-17z"/><path stroke="#182238" stroke-width="6" stroke-dasharray="6 8" d="M-13 63H94"/><path class="key" fill="var(--accent)" d="M2 53h19v9H2zm51 0h19v9H53z"/></g>
-  <g transform="translate(942 53)"><g class="scratch"><circle r="33" fill="#141933"/><circle r="12" fill="#fdac65"/><path stroke="#b8eaff" stroke-width="4" d="M-22-16l7 8M15 8l7 8"/></g><circle r="39" fill="none" stroke="var(--accent)" stroke-width="4"/></g>
-</g>
-<g class="act palace"><title>Clawd mendirikan istana kerajaan, Grok mengantar batu</title>
-  <g transform="translate(15 232)"><use class="scaffold" xlink:href="#foreman"/></g>
-  <g transform="translate(37 36)"><use class="delivery" xlink:href="#carrier"/></g>
-  <g transform="translate(111 294)">
-    <path fill="#96685a" d="M-5-8h112v8H-5z"/>
-    <g class="masonry"><path fill="#d9ae86" d="M0-8v-44h102v44z"/><path fill="#603e4e" d="M38-8v-24h6v-7h15v7h6v24z"/></g>
-    <g class="masonry middle"><path fill="#ffdb9f" d="M0-48v-31h25v31h51v-31h26v31zM32-48v-40h38v40z"/><path fill="#744963" d="M9-56v-14h7v14zm38-5v-17h8v17zm38 5v-14h7v14z"/></g>
-    <g class="masonry crown"><path fill="#ec5d68" d="M-4-79l16-25 17 25zm31-9 24-32 23 32zm45 9 17-25 17 25z"/><path fill="#ffdc62" d="M49-116v-23h26l-7 6 7 6H53v11z"/></g>
-  </g>
-</g>
-<g class="act stargaze"><title>Muse mengikuti Gemini dengan teleskop</title>
-  <use xlink:href="#yeti" x="1235" y="168"/>
-  <g transform="translate(1271 205)"><use class="telescope" xlink:href="#lens"/></g>
-  <g transform="translate(1372 8)"><g class="meteor"><use xlink:href="#shooting-star" transform="scale(.55)"/></g></g>
-</g>
-<g class="act orbiting"><title>Qwen dan Mistral mengamati satelit pemancar sinyal MiniMax</title>
-  <path fill="#242c42" d="M0 390h150v-8h110v9h220v-4h183v9h212v-10h337v8h188v26H0z"/>
-  <path fill="#48597a" d="M18 399h87v4H18zm245 5h128v6H263zm710-9h99v6h-99z"/>
-  <g transform="translate(182 335)"><ellipse rx="150" ry="18" cx="150" fill="none" stroke="#506f92" stroke-width="2"/><g class="saturn"><circle fill="#263651" stroke="#92d7ff" stroke-width="4" r="23"/><path fill="#74cfff" d="M-47-9h30V9h-30zm64 0h30V9H17z"/><rect x="-12" y="-14" width="24" height="28" fill="#ffe8aa"/></g></g>
-  <use xlink:href="#rider" x="722" y="318"/>
-  <g transform="translate(1260 336)"><g class="kitten-run"><use xlink:href="#kitten"/></g></g>
-  <g transform="translate(1050 360)"><use class="signal" xlink:href="#sound"/></g>
-</g></g>
+    <use xlink:href="#wordmark" transform="translate(-60 18) scale(.91)"/>
+    <g transform="translate(1143 191) scale(0.87)"><path fill="#bd8c63" d="M-9 0h18v79H-9z"/><g class="spring"><path fill="#63c395" d="M0-89l43 65H28L65 29H-65l37-53h-15z"/><path fill="#b6e697" d="M0-89l-43 65h15l-37 53h23L0-26Z"/></g><use class="twinkle" xlink:href="#sparkle" y="-82" fill="#ffd86a"/><path fill="#ff7379" d="M-17-27h11v11h-11zm41 28h11v11H24zm-62 4h11v11h-11z"/></g>
+    <rect class="flurries" width="1400" y="-146" height="566" fill="url(#flakes)"/><g transform="translate(530 62)"><g class="chime"><use xlink:href="#jingle" transform="scale(1.3)"/></g></g><path fill="#9bbdd9" d="M0 394h144v-6h156v6h396v-9h216v9h326v-6h162v32H0Z"/><g transform="translate(656 349)"><g class="gift-drop"><path fill="#e76262" d="M0 0h56v44H0z"/><path fill="#ffd675" d="M22 0h12v44H22zM-4 0h64v9H-4zM10-12h12v12H10zm24 0h12v12H34z"/></g></g><g transform="translate(1324 222)"><path fill="#416080" d="M-47 0h94v5H34v4h-68V5h-13Z" transform="translate(0 45.44)"/><path fill="#7fabb9" d="M-47 0h94v2h-94Z" transform="translate(0 45.44)"/><g class="chime" style="animation-delay:-0.00s"><use xlink:href="#yeti" transform="scale(0.710) translate(-45 -64)"/></g></g><g transform="translate(1324 72)"><g class="twinkle" style="animation-delay:-0.61s"><use xlink:href="#prism" transform="scale(0.762) translate(0 0)"/></g></g><g transform="translate(74 223)"><path fill="#416080" d="M-47 0h94v5H34v4h-68V5h-13Z" transform="translate(0 27.968)"/><path fill="#7fabb9" d="M-47 0h94v2h-94Z" transform="translate(0 27.968)"/><g class="salute-beat" style="animation-delay:-1.22s"><use xlink:href="#builder" transform="scale(0.874) translate(-48 -32)"/></g></g><g transform="translate(76 66)"><g class="survey" style="animation-delay:-1.83s"><use xlink:href="#bot" transform="scale(0.922) translate(-32 -32)"/></g></g><g transform="translate(342 67)"><path fill="#416080" d="M-47 0h94v5H34v4h-68V5h-13Z" transform="translate(0 35.412)"/><path fill="#7fabb9" d="M-47 0h94v2h-94Z" transform="translate(0 35.412)"/><g class="read" style="animation-delay:-2.44s"><use xlink:href="#pilot" transform="scale(0.908) translate(-42 -39)"/></g></g><g transform="translate(282 360)"><path fill="#416080" d="M-47 0h94v5H34v4h-68V5h-13Z" transform="translate(0 22.400000000000002)"/><path fill="#7fabb9" d="M-47 0h94v2h-94Z" transform="translate(0 22.400000000000002)"/><g class="stretch" style="animation-delay:-3.05s"><use xlink:href="#kitten" transform="scale(0.800) translate(-38 -28)"/></g></g><g transform="translate(956 351)"><path fill="#416080" d="M-47 0h94v5H34v4h-68V5h-13Z" transform="translate(0 28.8)"/><path fill="#7fabb9" d="M-47 0h94v2h-94Z" transform="translate(0 28.8)"/><g class="" style="animation-delay:-3.66s"><use xlink:href="#rider" transform="scale(0.800) translate(-37 -36)"/></g></g><g transform="translate(827 68)"><g class="bass" style="animation-delay:-4.27s"><use xlink:href="#sound" transform="scale(0.757) translate(-51 0)"/></g></g>
 </g>
 <g clip-path="url(#channel)">
   <rect y="460" width="1400" height="60" fill="url(#sea)"/>
@@ -659,6 +633,10 @@
   <g class="ocean-swim" transform="translate(0 490)"><g class="dive"><g class="diver"><use xlink:href="#swimmer" transform="scale(.67)"/><path fill="#99edff" opacity=".84" d="M51-9h7v5h-7zm20 9h10v4H71zm14-14h5v5h-5z"/></g></g></g>
 </g>
 </g>
-
+<g fill="#eef7fa">
+    <text id="occasion" visibility="hidden">Hari Natal</text>
+    <g id="headline"><path transform="translate(628.75 15) scale(2.5)" d="M0 0h1v7h-1ZM1 3h1v1h-1ZM2 3h1v1h-1ZM3 3h1v1h-1ZM4 0h1v7h-1ZM6 1h1v6h-1ZM7 0h1v1h-1ZM7 3h1v1h-1ZM8 0h1v1h-1ZM8 3h1v1h-1ZM9 0h1v1h-1ZM9 3h1v1h-1ZM10 1h1v6h-1ZM12 0h1v7h-1ZM13 0h1v1h-1ZM13 3h1v1h-1ZM14 0h1v1h-1ZM14 3h1v2h-1ZM15 0h1v1h-1ZM15 3h1v1h-1ZM15 5h1v1h-1ZM16 1h1v2h-1ZM16 6h1v1h-1ZM18 0h1v1h-1ZM18 6h1v1h-1ZM19 0h1v1h-1ZM19 6h1v1h-1ZM20 0h1v7h-1ZM21 0h1v1h-1ZM21 6h1v1h-1ZM22 0h1v1h-1ZM22 6h1v1h-1ZM28 0h1v7h-1ZM29 2h1v1h-1ZM30 3h1v1h-1ZM31 4h1v1h-1ZM32 0h1v7h-1ZM34 1h1v6h-1ZM35 0h1v1h-1ZM35 3h1v1h-1ZM36 0h1v1h-1ZM36 3h1v1h-1ZM37 0h1v1h-1ZM37 3h1v1h-1ZM38 1h1v6h-1ZM40 0h1v1h-1ZM41 0h1v1h-1ZM42 0h1v7h-1ZM43 0h1v1h-1ZM44 0h1v1h-1ZM46 1h1v6h-1ZM47 0h1v1h-1ZM47 3h1v1h-1ZM48 0h1v1h-1ZM48 3h1v1h-1ZM49 0h1v1h-1ZM49 3h1v1h-1ZM50 1h1v6h-1ZM52 0h1v7h-1ZM53 6h1v1h-1ZM54 6h1v1h-1ZM55 6h1v1h-1ZM56 6h1v1h-1Z"/></g>
+    <path fill="var(--accent)" opacity=".7" d="M44 22h80v4H44zm1232 0h80v4h-80z"/>
+  </g>
 </g>
 </svg>
